@@ -5,23 +5,23 @@
 }
 body{
     width: 1440px;
-    height: 1024px;
+    height: 3710px;
     display: flex;
     flex-direction: column;
 }
 #mainDesktop{
     position: relative;
     width: 1440px;
-    height: 1024px;
+    height: 3710px;
     background-color: #F6B104;
     margin: 0;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     overflow: hidden;
 }
 #navBar{
     z-index: 999;
-    margin-top: 28px;
     padding: 25px;
     width: 1207px;
     height: 88px;
@@ -30,6 +30,10 @@ body{
     justify-content: space-between;
     align-items: center;
     border-radius: 80px;
+    position: fixed;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
 }
 #navBar ul{
     display: flex;
@@ -169,5 +173,148 @@ body{
     left: 106px;
     top: 724px;
     z-index: 5;
-    color: #ffffff;
+    color: #ffffffe0;
+}
+#heroSection{
+    width: 1440px;
+    height: 1024px;
+}
+#aboutSection{
+    height: 2029px;
+    width: 1440px;
+    position: relative;
+    top: -20px;
+    left: 0;
+    background-color: #FFF2CC;
+}
+#footer{
+    width: 1440px;
+    height: 750px;
+    background-color: #2B1B00;
+}
+#aboutH1{
+    font-size: 40px;
+    position: relative;
+    top: 130px;
+    left: 472px;
+}
+#aboutParagraph{
+    font-size: 19px;
+    position: relative;
+    top: 130px;
+    left: 518px;
+}
+#aboutH4{
+    font-size: 23px;
+    position: relative;
+    top: 127px;
+    left: 677px;
+}
+#logoImg{
+    width: 24.44%;
+    position: relative;
+    top: 189px;
+    left: 165px;
+}
+#history{
+    font-size: 31px;
+    position: relative;
+    left: 641px;
+    top: -149px;
+}
+#historyParagraph{
+    font-size: 23px;
+    position: relative;
+    left: 641px;
+    top: -128px;
+    width: 620px;
+    text-align: left;
+}
+#mission{
+    font-size: 31px;
+    position: relative;
+    left: 641px;
+    top: -89px;
+}
+#missionParagraph{
+    font-size: 23px;
+    position: relative;
+    left: 641px;
+    top: -70px;
+    width: 620px;
+    text-align: left;
+}
+#ownerPc{
+    width: 430px;
+    height: 312px;
+    position: relative;
+    left: 176px;
+    top: 20px;
+    border-radius: 8px;
+}
+#storePc{
+    width: 635px;
+    height: 312px;
+    position: relative;
+    left: 200px;
+    top: 20px;
+    border-radius: 8px;
+}
+#hrTo{
+    position: relative;
+    width: 1226px;
+    left: 107px;
+    top: 150px;
+    background-color: black;
+}
+#reviewH1{
+    font-size: 40px;
+    position: relative;
+    top: 280px;
+    left: 495px;
+}
+#reviewParagraph{
+    font-size: 19px;
+    position: relative;
+    top: 285px;
+    left: 511px;
+}
+#reviewH4{
+    font-size: 23px;
+    position: relative;
+    top: 278px;
+    left: 564px;
+}
+#ratePercent{
+    font-size: 30px;
+    position: relative;
+    top: 315px;
+    left: 637px;
+}
+#starContainer {
+    display: flex;
+    gap: 12px;
+    color: #ff2929;
+    font-size: 43px;
+    position: relative;
+    left: 540px;
+    top: 325px;
+}
+#starContainer i {
+    cursor: pointer;
+    border-radius: 5px;
+}   
+#rateButton {
+    width: 196px;
+    height: 67px;
+    background-color: #302000;
+    color: #F5C542;
+    border: none;
+    border-radius: 9px;
+    font-size: 21px;
+    font-weight: bold;
+    box-shadow: 3px 4px 6px rgba(0,0,0,0.3);
+    position: relative;
+    left: 621px;
+    top: 350px;
 }
