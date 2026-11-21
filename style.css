@@ -168,12 +168,13 @@ body{
     z-index: 10;
 }
 #aboutSection{
-    height: 100dvh;
+    height: 200dvh;
     height: 100vh;
-    min-height: 2029px;
+    min-height: 1700px;
     background-color: #FFF1C9;
     display: grid;
-    grid-template-rows: repeat(2, 40%);
+    grid-template-rows: repeat(2, 55% 45%);
+    overflow-block: hidden;
 }
 #topaboutSection{
     width: 100%;
@@ -203,13 +204,15 @@ body{
     width: 53%;
     margin-top: 55px;
 }
+#mainLogoContainer{
+    display: flex;
+}
 #mainLogo{
     max-width: 280px;
     width: 100%;
-    height: auto;
-    position: relative;
-    top: 15%;
-    left: 65%;
+    height: 100%;
+    max-height: 350px;
+    margin-left: auto;
     transform: translateX(-35%);
 }
 #rightaboutMiddle h3{
@@ -270,13 +273,196 @@ body{
     flex-direction: column;
     width: 100%;
     align-items: center;
+    position: relative;
 }
 #customerReviewMiddle{
     display: flex;
     flex-direction: column;
     width: 100%;
     align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+#starContainer {
+    display: flex;
+    gap: 12px;
+    color: #ff2929;
+    font-size: 43px;
+    position: relative;
+}
+#starContainer i {
+    cursor: pointer;
+    border-radius: 5px;
+}   
+#rateButton {
+    max-width: 126px;
+    margin-top: 10px;
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    background-color: #302000;
+    color: #F5C542;
+    border: none;
+    border-radius: 9px;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 3px 4px 6px rgba(0,0,0,0.3);
+    position: relative;
+}
+footer {
+    height: 83vh;
+    height: 83dvh;
+    max-height: 1500px;
+    position: relative;
+    background: #2B1B00;      
+}
+
+.footer-curve {
+    position: absolute;
+    top: -94px;                 /* height of the svg minus 1px overlap to avoid a hairline gap */
+    left: 0;
+    width: 100%;
+    height: 95px;
+    display: block;
+    fill: #2B1B00;              /* same as .footer background */
+}
+#upperFooter{
+    display: flex;
+}
+#upperFooterLeft{
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+#upperFooterRight{
+    width: 60%;
+    padding: 35px 0 0 100px;
+}
+#upperFooterLeft img{
+    max-width: 250px;
+    width: 100%;
+    height: auto;
+    margin-left: auto;
+}
+#upperFooterLeft ul{
+    display: flex;
+    list-style: none;
+    gap:17px;
+    font-size: 28px;
+}
+#upperFooterLeft h2{
+    margin-top: 15px;
+    color: #F5AF01
+}
+#upperFooterLeftBottom{
+    margin-left: auto;
+    display: flex;
+    width: fit-content;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 60px; 
+    gap: 10px;
+}
+#upperFooterRight h2{
+    color: #F5AF01;
+    font-size: clamp(20px , 3.5vh , 26px);
+    margin-bottom: 5px;
+}
+#upperFooterRight p{
+    color: #ffffff;
+}
+#visitText{
+    color: #ffffffcc;
+    width: 50%;
+    margin-bottom: 30px;
+    font-family: "Poppins", sans-serif;
+}
+#timeText{
+    color: #ffffffcc;
+    width: 40%;
+    margin-bottom: 30px;
+    font-family: "Poppins", sans-serif;
+}
+#ttsButton{
+    max-width: 126px;
+    margin-top: 10px;
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    background-color: #F5AF01;
+    color: #2B1B00;
+    border: none;
+    border-radius: 9px;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 3px 4px 6px rgba(0,0,0,0.3);
+    position: relative;
+}
+#bottomFooter{
+    padding-top: 60px;
+    height: 39%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+#bottomFooter h2{
+    font-size: clamp(20px , 3.5vh , 26px);
+    color: #F5AF01;
+}
+#bottomFooter ul{
+    display: flex;
+    list-style: none;
+    gap: 180px;
+    padding: 10px;
+    color: #ffffffcc;
+    font-size: clamp(12px , 3.5vh , 18px);
+}
+#firsthr{
+    margin-top: 20px;
+}
+#bottomFooter hr{
+    width: 80%;
+    border:.5px solid #775C30;
+}
+#rs{
+    color: #ffffffcc;
+    margin-top: 30px;
+}
+.fa-brands{
+    background-color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 32px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+.commentBox{
+    width: 404px;
+    height: 230px;
+    background-color: #FFFFFF;
+    border-radius: 5px;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+    padding: 45px;
 }
 #carousel{
     display: flex;
+    gap: 85px;
+    /* max-width: 2500px;
+    width: 100%; */
+    overflow: hidden;
+    position: absolute;
+    bottom: 170px;
+    left: 20px;
+}
+.commentBoxTop{
+    display: flex;
+    justify-content: space-between;
 }
