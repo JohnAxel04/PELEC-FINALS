@@ -267,6 +267,7 @@ body{
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-top: -100px;
 }
 #bottomaboutSection{
     display: flex;
@@ -281,7 +282,7 @@ body{
     width: 100%;
     align-items: center;
     gap: 14px;
-    margin-top: 20px;
+    margin-top: 40px;
 }
 
 #starContainer {
@@ -315,7 +316,8 @@ footer {
     height: 83dvh;
     max-height: 1500px;
     position: relative;
-    background: #2B1B00;      
+    background: #2B1B00; 
+    top: -70px;     
 }
 
 .footer-curve {
@@ -459,10 +461,34 @@ footer {
     width: 100%; */
     overflow: hidden;
     position: absolute;
-    bottom: 170px;
+    bottom: 270px;
     left: 20px;
+    animation: slideCarousel 20s infinite linear;
+}
+@keyframes slideCarousel {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
 }
 .commentBoxTop{
     display: flex;
     justify-content: space-between;
+    margin-bottom: 20px;
+}
+.carouselHr{
+    margin-bottom: 5px;
+}
+.carouselH3{
+    margin-bottom: 10px;
+    font-weight: 100;
+}
+.rating-stars {
+    display: flex;
+    gap: 5px;
+    color: #ff2929;
+    font-size: 17px;
 }
