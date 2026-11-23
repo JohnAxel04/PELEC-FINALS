@@ -86,11 +86,11 @@ body{
     padding: 20% 15%;
 }
 #heroLeft h3{
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
     font-family: "Anton", sans-serif;
-    color: #f2f0f0c7;
+    color: #ffffffde;
     margin-bottom: 0;
     line-height: 1;
     letter-spacing: 3px;
@@ -127,23 +127,27 @@ body{
 }
 #heroLeft h4{
     font-size: clamp(18px, 2vw, 28.8px);
-    color: #f2f0f0c7;
+    color: #ffffffde;
     font-family: "Anton", sans-serif;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.5px;
 }
-#menuBtn{
-    max-width: 280px;
-    width: 38%;
+#menuBtn {
+    width: 100%;
+    max-width: none;
     padding: 15px 0;
-    margin: 10px 0;
+    margin: 0;
     border: none;
     outline: none;
-    background-color: #FFF2CC;
+    transition: color 0.4s ease;
+    background: transparent;
     border-radius: 10px;
-    font-size: clamp(13px, 1.1vw, 16px);
+    font-size: clamp(17px, 1.3vw, 24px);
     font-family: "Poppins", sans-serif;
     font-weight: 650;
     color: #302000;
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
 }
 #heroLeft p{
     color: #ffffff;
@@ -155,6 +159,11 @@ body{
     background-color: hsla(46, 61%, 24%, 0.5);
     border-radius: 7px;
     padding: 2% 2%;
+    font-family: "Poppins";
+    
+}
+#closeHighlight p{
+    font-size: 1rem;
 }
 /* wave bottom of the hero */
 .wave {
@@ -491,4 +500,33 @@ footer {
     gap: 5px;
     color: #ff2929;
     font-size: 17px;
+}
+#mainBtnDiv{
+    margin: 10px 0 5px 0;
+    display: inline-block;
+    width: 230px;
+    height: fit-content;
+    position: relative;
+    overflow: hidden;
+    background-color: #FFF2CC;
+    border-radius: 10px;
+}
+#circle{
+    position: absolute;
+    width: 150%;
+    height: 250%;
+    border-radius: 50%;
+    background-color: #302000;
+    transform-origin: left top;
+    z-index: 1;
+    top: -40px;
+    left: -50px;
+    transform: scale(0);
+    transition: transform 1s ease;
+}
+#mainBtnDiv:hover #circle{
+    transform: scale(1.5);
+}
+#mainBtnDiv:hover #menuBtn {
+    color: #FFD04A;
 }
