@@ -18,10 +18,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <script src="https://kit.fontawesome.com/f2c3e3595f.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <script src="script.js"></script>
 </head>
 <body>
-    <div id="mainDesktop">
+    <div id="mainDesktop" style="display: none;">
         <nav id="navBar">
             <img src="/images/navLogo.png" alt="">
             <ul>
@@ -342,6 +343,118 @@
                 <p id="rs">© 2026 BesprenJonny’s. All rights reserved. </p>
             </div>
         </footer>
+    </div>
+    <div id="menuDiv">
+        <div id="friesHolder">
+            <ul>
+                <li class="fries"></li>
+                <li class="fries"></li>
+                <li class="fries"></li>
+                <li class="fries"></li>
+                <li class="fries"></li>
+                <li class="fries"></li>
+                <li class="fries"></li>
+                <li class="fries"></li>
+                <li class="fries"></li>
+                <li class="fries"></li>
+            </ul>
+        </div>
+        <div id="menuTop">
+            <div id="menuTxt">
+               <p>Menu</p> 
+            </div>
+            <h1 id="highlight">HIGHLIGHTS</h1>
+        </div>
+        <div id="menuItem1">
+            <div class="menuItemClass">
+                <img id="chickenItem" src="/images/chicken.png" alt="">
+                <div class="menubottom">
+                    <div class="productnameDiv">
+                        <h1 class="productName">Fried Chicken</h1>
+                        <h6 class="productSize"></h6>
+                    </div>
+                    <p class="productP">2 Piece Chicken with Unli Gravy, Sauce and Ice Tea</p>
+                    <h1 class="price">₱85.00</h1>
+                    <div class="menuMainBtn">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="menuItemClass">
+                <img id="yakuladeImg" src="/images/Chilled_Lemonade_with_Lemon_and_Ice-removebg-preview.png" alt="">
+                <div class="menubottom">
+                    <div class="productnameDiv">
+                        <h1 class="productName">Yakulade</h1>
+                        <h6 class="productSize">22oz</h6>
+                    </div>
+                    <p class="productP" id="lemonadeP">Lemonade with Yakult</p>
+                    <h1 class="price" id="lemonPrice">₱49.00</h1>
+                    <div class="menuMainBtn">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="menuItemClass">
+                <img id="dirtyImg" src="/images/dirty.png" alt="">
+                <div class="menubottom">
+                    <div class="productnameDiv">
+                        <h1 class="productName">Dirty Matcha</h1>
+                        <h6 class="productSize">22oz</h6>
+                    </div>
+                    <p class="productP">Creamy matcha with a bold espresso shot</p>
+                    <h1 class="price">₱49.00</h1>
+                    <div class="menuMainBtn">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="menuItem2">
+            <div class="menuItemClass">
+                <img id="mochaImg" src="/images/icedmocha.png" alt="">
+                <div class="menubottom">
+                    <div class="productnameDiv">
+                        <h1 class="productName">Iced Mocha</h1>
+                        <h6 class="productSize">22oz</h6>
+                    </div>
+                    <p class="productP">Iced coffee with a sweet mocha flavor</p>
+                    <h1 class="price">₱85.00</h1>
+                    <div class="menuMainBtn">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="menuItemClass">
+                <img id="latteImg" src="/images/icedlatte.png" alt="">
+                <div class="menubottom">
+                    <div class="productnameDiv">
+                        <h1 class="productName">Iced Latte</h1>
+                        <h6 class="productSize">22oz</h6>
+                    </div>
+                    <p class="productP">Smooth iced coffee with a creamy milk flavor</p>
+                    <h1 class="price">₱49.00</h1>
+                    <div class="menuMainBtn">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="menuItemClass">
+                <img id="caramelImg" src="/images/Caramel Marble Iced Latte.png" alt="">
+                <div class="menubottom">
+                    <div class="productnameDiv">
+                        <h1 class="productName" id="caramelName">Caramel Macchiato</h1>
+                        <h6 class="productSize">22oz</h6>
+                    </div>
+                    <p class="productP">Iced coffee with a sweet caramel flavor</p>
+                    <h1 class="price">₱49.00</h1>
+                    <div class="menuMainBtn">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </body>
 </html>
