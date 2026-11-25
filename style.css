@@ -10,6 +10,8 @@ body{
 #mainDesktop{
     height: 100dvh;
     background-color: #F6B104;
+    position: relative;
+    z-index: 1;
 }
 #heroSection{
     width: 100%;
@@ -539,12 +541,7 @@ footer {
     z-index: 1;
     margin-top: 20%;
 }
-#friesHolder{
-    width: 100%;
-    position: absolute;
-    z-index: 5;
-    top: -135px;
-}
+
 #friesHolder ul{
     display: flex;
     list-style: none;
@@ -557,14 +554,7 @@ footer {
     height: 20vh;
     background-color: #2B1B00;
 }
-#menuTop{
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    padding-top: 150px;
-}
+
 #highlight{
     font-size: 10rem;
     font-family: "Anton", sans-serif;
@@ -586,15 +576,7 @@ footer {
     font-family: "Inter", sans-serif;
     font-weight: 600;
 }
-#menuItem1{
-    height: 100vh;
-    display: flex;
-    align-items: end;
-    justify-content: center;
-    gap: 4%;
-    padding-bottom: 50px;
-    
-}
+
 #menuItem1 div:first-child{
     margin-bottom: 40px;
 }
@@ -738,4 +720,68 @@ footer {
 }
 #lemonPrice{
     top: -5px;
+}
+#mainMenu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+    height: 100dvh;
+    overflow: none;
+    transform: translateY(100%);
+    visibility: hidden;
+
+    transition: transform 0.8s ease,
+                visibility 0.8s ease;
+}
+
+#mainMenu.showMenu {
+    transform: translateY(0);
+    visibility: visible;
+}
+#mainMenu.moveUpMore {
+    transform: translateY(-300px);
+}
+#mainMenu.moveUpMoreMore{
+    transform: translateY(-600px);
+}
+#friesHolder{
+    width: 100%;
+    position: absolute;
+    z-index: 5;
+    top: -135px
+}
+#menuTop{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-top: 150px;
+    transform: translateY(100%);
+    transition: transform .5s ease;
+}
+#menuTop.scrolled {
+    transform: translateY(-100px) scale(0.8);
+}
+#menuTop.moveUpMore2{
+    transform: translateY(-100px);
+}
+#menuTop.shrink{
+    transform: translateY(-120px) scale(.4);
+}
+#menuItem1{
+    height: 100vh;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 4%;
+    padding-bottom: 50px;
+    transform: translateY(100%);
+    transition: transform .5s ease;
+}
+#menuItem1.goUp{
+    transform: translateY(-375px);
 }
