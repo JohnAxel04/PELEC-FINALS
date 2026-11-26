@@ -3,15 +3,26 @@
     padding: 0;
     box-sizing: border-box;
 }
+html {
+    scroll-behavior: smooth;
+    overflow-y: auto;
+}
+#aboutSection,
+#loc {
+    scroll-margin-top: 20px;
+}
 body{
-    min-height: 100vh;  
-    height: 100dvh;
+    min-height: 100vh;
+    height: auto;
 }
 #mainDesktop{
-    height: 100dvh;
+    overflow: visible;
+    min-height: 100dvh;
+    height: auto;
     background-color: #F6B104;
     position: relative;
     z-index: 1;
+    
 }
 #heroSection{
     width: 100%;
@@ -49,7 +60,21 @@ body{
     display: flex;
     gap: 12px;
     list-style: none;
+    
+    font-family: "Inter", sans-serif;
+    
+}
+#navBar ul li a{
+    transition: color .25s ease, transform .25s ease;
+    display: inline-block;
+    cursor: pointer;
+    font-size: clamp(5px,1vw,14px);
+    text-decoration: none;
     color: #F5C542;
+}
+#navBar ul li a:hover{
+    color: #FFD051;
+    transform: scale(1.1);
 }
 #talkButton{
     width: 10%;
@@ -60,6 +85,7 @@ body{
     background-color: #F5C542;
     font-size: .9rem;
     font-weight: 700;
+    font-family: "Inter", sans-serif;
 }
 #bgPicture{
     position: absolute;
@@ -80,12 +106,18 @@ body{
     transform: rotate(5deg);
 }
 /* leftside of hero */
-#heroLeft{
+#heroLeft {
     position: relative;
     z-index: 5;
+
     display: flex;
     flex-direction: column;
-    padding: 20% 15%;
+    justify-content: center;
+
+    padding: 0 10%;
+    width: 100%;
+    height: 100%;
+
 }
 #heroLeft h3{
     font-size: 2.2rem;
@@ -121,17 +153,19 @@ body{
 }
 #h4Hightlight{
     width: fit-content;
-    max-width: 75%;
+    max-width: 65%;
     background-color: hsla(46, 61%, 24%, 0.5);
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
     padding: 0 10px 10px 20px;
 }
+
 #heroLeft h4{
-    font-size: clamp(18px, 2vw, 28.8px);
+    font-size: clamp(16px, 2vw, 28px);
     color: #ffffffde;
     font-family: "Anton", sans-serif;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
+    font-weight: 600;
 }
 #menuBtn {
     width: 100%;
@@ -163,9 +197,6 @@ body{
     padding: 2% 2%;
     font-family: "Poppins";
     
-}
-#closeHighlight p{
-    font-size: 1rem;
 }
 /* wave bottom of the hero */
 .wave {
@@ -251,7 +282,6 @@ body{
 #aboutPicture img:first-child{
     width: 27%;
     max-width: 430px;
-    
     height: 50%;
     max-height: 312px;
     border-radius: 10px;
@@ -263,6 +293,7 @@ body{
     max-height: 312px;
     border-radius: 10px;
 }
+
 #divider{
     width: 80%;
     height: 0;
@@ -279,6 +310,13 @@ body{
     flex-direction: column;
     align-items: center;
     margin-top: -100px;
+}
+.commentBox p{
+    font-family: "Poppins";
+    font-size: clamp(12px , 2.3vh ,16px);
+}
+#hanielCommment{
+    font-size: clamp(12px , 2vh ,16px);
 }
 #bottomaboutSection{
     display: flex;
@@ -323,14 +361,13 @@ body{
     position: relative;
 }
 footer {
-    height: 83vh;
     height: 83dvh;
     max-height: 1500px;
     position: relative;
-    background: #2B1B00; 
-    top: -70px;     
+    top: 0;
+    margin-top: -70px;
+    background: #2B1B00;
 }
-
 .footer-curve {
     position: absolute;
     top: -94px;                 /* height of the svg minus 1px overlap to avoid a hairline gap */
@@ -474,7 +511,7 @@ footer {
     position: absolute;
     bottom: 270px;
     left: 20px;
-    animation: slideCarousel 20s infinite linear;
+    animation: slideCarousel 46s infinite linear;
 }
 @keyframes slideCarousel {
     from {
@@ -532,15 +569,7 @@ footer {
 #mainBtnDiv:hover #menuBtn {
     color: #FFD04A;
 }
-#menuDiv{
-    top: 320px;
-    height: 257.5vh;
-    width: 100%;
-    background-color: #2B1B00;
-    position: relative;
-    z-index: 1;
-    margin-top: 20%;
-}
+
 
 #friesHolder ul{
     display: flex;
@@ -583,14 +612,7 @@ footer {
 #menuItem1 div:last-child{
     margin-bottom: 40px;
 }
-#menuItem2{
-    height: 100vh;
-    display: flex;
-    align-items: end;
-    justify-content: center;
-    gap: 4%;
-    padding-bottom: 50px;
-}
+
 .menuItemClass{
     width: 100%;
     max-width: 300px;
@@ -705,14 +727,14 @@ footer {
 }
 .menuMainBtn{
     position: absolute;
-    width: 20%;
-    height: 30%;
+    width: 17%;
+    height: 25%;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
     right: 20px;
-    bottom: -12px;
+    bottom: -8px;
     border: 1.5px solid #FFC800;
 }
 .menuMainBtn i{
@@ -726,17 +748,18 @@ footer {
     top: 0;
     left: 0;
     z-index: 1000;
-
     width: 100%;
     height: 100dvh;
-    overflow: none;
     transform: translateY(100%);
     visibility: hidden;
 
     transition: transform 0.8s ease,
                 visibility 0.8s ease;
 }
-
+#mainMenu:not(.showMenu) #menuItem1 {
+    visibility: hidden;
+    transition: visibility 0s linear .12s;
+}
 #mainMenu.showMenu {
     transform: translateY(0);
     visibility: visible;
@@ -746,6 +769,22 @@ footer {
 }
 #mainMenu.moveUpMoreMore{
     transform: translateY(-600px);
+}
+#menuDiv{
+    top: 320px;
+    height: 120vh;
+    width: 100%;
+    background-color: #2B1B00;
+    position: relative;
+    z-index: 1;
+    margin-top: 20%;
+    /* transform: translateY(100%); */
+    transition: transform .5s ease;
+    border-bottom-left-radius: 10%;
+    border-bottom-right-radius: 10%;
+}
+#menuDiv.exitUp{
+    transform: translateY(-800px);
 }
 #friesHolder{
     width: 100%;
@@ -762,6 +801,7 @@ footer {
     padding-top: 150px;
     transform: translateY(100%);
     transition: transform .5s ease;
+    z-index: 888;
 }
 #menuTop.scrolled {
     transform: translateY(-100px) scale(0.8);
@@ -770,7 +810,7 @@ footer {
     transform: translateY(-100px);
 }
 #menuTop.shrink{
-    transform: translateY(-120px) scale(.4);
+    transform: translateY(-145px) scale(.5);
 }
 #menuItem1{
     height: 100vh;
@@ -783,5 +823,73 @@ footer {
     transition: transform .5s ease;
 }
 #menuItem1.goUp{
-    transform: translateY(-375px);
+    transform: translateY(-55vh);
+}
+#menuItem1.upNextBtn{
+    transform: translateY(-145vh) scale(.8);
+}
+#menuItem2{
+    height: 100vh;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 4%;
+    padding-bottom: 50px;
+    transform: translateY(100%);
+    transition: transform .5s ease;
+}
+#menuItem2.downNextBtn{
+    transform: translateY(-155vh);
+}
+#buttonMenu{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 5%;
+    padding-top: 200px;
+    right: 40px;
+    transform: translateY(100%);
+    transition: transform .5s ease;
+    z-index: 1000;
+}
+#buttonMenu.goingUp{
+    transform: translateY(-290px);
+}
+#buttonMenu button{
+    font-size: 1.5rem;
+    font-weight: 100;
+    width: 100%;
+    height: 8vh;
+    border-radius: 25%;
+    border: solid 1.5px #FFC000;
+    outline: none;
+    background-color: #302000;
+    color: #FFC000;
+    z-index: 1000;
+    cursor: pointer;
+}
+#exitButton{
+    position: absolute;
+    width: 5%;
+    height: 7.5%;
+    overflow: hidden;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    background-color: #FFC800;
+    margin-top: 300px;
+    right: 45px;
+    transform: translateY(100%);
+    transition: transform .5s ease;
+    z-index: 50;
+    cursor: pointer;
+}
+#exitButton.upUp{
+    transform: translateY(-645px);
+}
+#exitbtnImg{
+    width: 45%;
+    transform: scaleX(-1);
+    opacity: .7;
 }
