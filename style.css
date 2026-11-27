@@ -1,74 +1,89 @@
+/* =====================================================================
+   RESPONSIVE DESKTOP SCALING
+   ---------------------------------------------------------------------
+   The whole design is built on a 1440px Figma frame.
+   1rem = 10 "design pixels" at 1440px wide, and it grows/shrinks with
+   the screen width. So: 20px in Figma  ->  2rem here.
+   Below 1024px wide the scale stops shrinking (page scrolls sideways)
+   because the phone/tablet layouts will take over there.
+
+   --vh = "1vh" of the design, based on a 900px tall Figma viewport.
+   Change it (e.g. 1rem for 1000px tall) if your frame height differs.
+   ===================================================================== */
+:root {
+    --vh: 0.9rem;
+}
+html {
+    font-size: calc(max(100vw, 1024px) / 144);
+    scroll-behavior: smooth;
+    overflow-y: auto;
+}
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-html {
-    scroll-behavior: smooth;
-    overflow-y: auto;
-}
 #aboutSection,
 #loc {
-    scroll-margin-top: 20px;
+    scroll-margin-top: 2rem;
 }
 body{
     min-height: 100vh;
     height: auto;
+    font-size: 1.6rem; /* restores the normal 16px base text size */
 }
 #mainDesktop{
     overflow: visible;
+    overflow-x: clip; /* stops the wide carousel / scrollbar from causing sideways scroll */
     min-height: 100dvh;
     height: auto;
     background-color: #F6B104;
     position: relative;
     z-index: 1;
-    
 }
 #heroSection{
     width: 100%;
     height: 100vh;
     height: 100dvh;
+    min-height: 60rem; /* hero content never gets squashed on short, wide screens */
     background: transparent;
     position: relative;
     overflow: hidden;
     display: grid;
     grid-template-columns: repeat(2, 50%);
-    
 }
 
 #navBar{
-    height: 9vh;
+    height: calc(var(--vh) * 9);
     width: 80%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     position: fixed;
-    top: 20px;
+    top: 2rem;
     background-color: #302000;
     left: 50%;
     transform: translateX(-50%);
-    border-radius: 80px;
+    border-radius: 8rem;
     padding: 0 2%;
     z-index: 999;
-    
 }
 #navBar img{
-    width: 10%; 
+    width: 10%;
     max-width: 9%;
 }
 #navBar ul{
     display: flex;
-    gap: 12px;
+    gap: 1.2rem;
     list-style: none;
-    
     font-family: "Inter", sans-serif;
-    
 }
 #navBar ul li a{
     transition: color .25s ease, transform .25s ease;
     display: inline-block;
     cursor: pointer;
-    font-size: clamp(5px,1vw,14px);
+    font-size: 1.4rem;
     text-decoration: none;
     color: #F5C542;
 }
@@ -81,26 +96,24 @@ body{
     height: 50%;
     border: none;
     outline: none;
-    border-radius: 80px;
+    border-radius: 8rem;
     background-color: #F5C542;
-    font-size: .9rem;
+    font-size: 1.44rem;
     font-weight: 700;
     font-family: "Inter", sans-serif;
 }
 #bgPicture{
     position: absolute;
     z-index: 1;
-    bottom: 20px;
+    bottom: 2rem;
     right: 0;
-    max-width: 2121px;
     width: 100%;
     object-fit: cover;
 }
 #foodPicture{
     position: absolute;
     z-index: 5;
-    max-width: 705px;
-    width: 55%;
+    width: 70.5rem;
     right: -2.5%;
     bottom: 9%;
     transform: rotate(5deg);
@@ -109,44 +122,41 @@ body{
 #heroLeft {
     position: relative;
     z-index: 5;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
-
     padding: 0 10%;
     width: 100%;
     height: 100%;
-
 }
 #heroLeft h3{
-    font-size: 2.2rem;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
+    font-size: 3.52rem;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
     font-family: "Anton", sans-serif;
     color: #ffffffde;
     margin-bottom: 0;
     line-height: 1;
-    letter-spacing: 3px;
+    letter-spacing: .3rem;
 }
 #kainHightlight{
-    padding: 20px 15px 0 20px;
+    padding: 2rem 1.5rem 0 2rem;
     background-color: hsla(46, 61%, 24%, 0.5);
     width: fit-content;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
 }
 #bespren{
     display: flex;
     color: #ffffff;
     background-color: hsla(46, 61%, 24%, 0.5);
-    font-size: clamp(36px, 4vw, 57.6px);
+    font-size: 5.76rem;
     height: auto;
-    gap: 3px;
+    gap: .3rem;
     width: fit-content;
-    padding: 5px 15px;
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
+    padding: .5rem 1.5rem;
+    border-top-right-radius: 1rem;
+    border-bottom-right-radius: 1rem;
     font-family: "Anton", sans-serif;
     font-weight: 200;
     line-height: 1;
@@ -155,29 +165,29 @@ body{
     width: fit-content;
     max-width: 65%;
     background-color: hsla(46, 61%, 24%, 0.5);
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-    padding: 0 10px 10px 20px;
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    padding: 0 1rem 1rem 2rem;
 }
 
 #heroLeft h4{
-    font-size: clamp(16px, 2vw, 28px);
+    font-size: 2.8rem;
     color: #ffffffde;
     font-family: "Anton", sans-serif;
-    letter-spacing: 2px;
+    letter-spacing: .2rem;
     font-weight: 600;
 }
 #menuBtn {
     width: 100%;
     max-width: none;
-    padding: 15px 0;
+    padding: 1.5rem 0;
     margin: 0;
     border: none;
     outline: none;
     transition: color 0.4s ease;
     background: transparent;
-    border-radius: 10px;
-    font-size: clamp(17px, 1.3vw, 24px);
+    border-radius: 1rem;
+    font-size: 1.87rem;
     font-family: "Poppins", sans-serif;
     font-weight: 650;
     color: #302000;
@@ -187,36 +197,32 @@ body{
 }
 #heroLeft p{
     color: #ffffff;
-    font-size: clamp(12px, 1vw, 16px);
+    font-size: 1.44rem;
 }
 #closeHighlight{
     width: fit-content;
-    margin-top: 5px;
+    margin-top: .5rem;
     background-color: hsla(46, 61%, 24%, 0.5);
-    border-radius: 7px;
+    border-radius: .7rem;
     padding: 2% 2%;
     font-family: "Poppins";
-    
 }
 /* wave bottom of the hero */
 .wave {
     position: absolute;
     left: 0;
-    bottom: -12px;          /* avoids a thin gap line */
+    bottom: -1.2rem;        /* avoids a thin gap line */
     width: 100%;
-    height: 140px;         /* wave height on desktop */
+    height: 14rem;
     display: block;
     pointer-events: none;
     z-index: 10;
 }
 #aboutSection{
-    height: 200dvh;
-    height: 100vh;
-    min-height: 1700px;
+    height: 170rem;
     background-color: #FFF1C9;
     display: grid;
-    grid-template-rows: repeat(2, 55% 45%);
-    overflow-block: hidden;
+    grid-template-rows: 55% 45%;
 }
 #topaboutSection{
     width: 100%;
@@ -241,30 +247,30 @@ body{
 #rightaboutMiddle{
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 3rem;
     justify-content: center;
     width: 53%;
-    margin-top: 55px;
+    margin-top: 5.5rem;
 }
 #mainLogoContainer{
     display: flex;
 }
 #mainLogo{
-    max-width: 280px;
+    max-width: 28rem;
     width: 100%;
     height: 100%;
-    max-height: 350px;
+    max-height: 35rem;
     margin-left: auto;
     transform: translateX(-35%);
 }
 #rightaboutMiddle h3{
-    font-size: clamp(20px, 1.7vw , 30px);
-    word-spacing: 1px;
+    font-size: 2.45rem;
+    word-spacing: .1rem;
 }
 #rightaboutMiddle p{
-    font-size: clamp(17px, 1vw , 20px);
-    margin-top: 5px;
-    word-spacing: 1px;
+    font-size: 1.7rem;
+    margin-top: .5rem;
+    word-spacing: .1rem;
 }
 #rightaboutMiddle div:first-child{
     width: 68%;
@@ -275,32 +281,31 @@ body{
 #aboutPicture{
     display: flex;
     justify-content: center;
-    gap: 25px;
-    margin-top: 50px;
+    gap: 2.5rem;
+    margin-top: 5rem;
     flex-wrap: wrap;
 }
 #aboutPicture img:first-child{
     width: 27%;
-    max-width: 430px;
+    max-width: 43rem;
     height: 50%;
-    max-height: 312px;
-    border-radius: 10px;
+    max-height: 31.2rem;
+    border-radius: 1rem;
 }
 #aboutPicture img:last-child{
     width: 35%;
-    max-width: 635px;
+    max-width: 63.5rem;
     height: 50%;
-    max-height: 312px;
-    border-radius: 10px;
+    max-height: 31.2rem;
+    border-radius: 1rem;
 }
 
 #divider{
     width: 80%;
     height: 0;
     position: relative;
-    top: -50px;
+    top: -5rem;
     left: 50%;
-    
     transform: translateX(-50%);
     border: 1px solid #302000;
 }
@@ -309,14 +314,14 @@ body{
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: -100px;
+    margin-top: -10rem;
 }
 .commentBox p{
     font-family: "Poppins";
-    font-size: clamp(12px , 2.3vh ,16px);
+    font-size: 1.6rem;
 }
 #hanielCommment{
-    font-size: clamp(12px , 2vh ,16px);
+    font-size: 1.6rem;
 }
 #bottomaboutSection{
     display: flex;
@@ -330,50 +335,49 @@ body{
     flex-direction: column;
     width: 100%;
     align-items: center;
-    gap: 14px;
-    margin-top: 40px;
+    gap: 1.4rem;
+    margin-top: 4rem;
 }
 
 #starContainer {
     display: flex;
-    gap: 12px;
+    gap: 1.2rem;
     color: #ff2929;
-    font-size: 43px;
+    font-size: 4.3rem;
     position: relative;
 }
 #starContainer i {
     cursor: pointer;
-    border-radius: 5px;
-}   
+    border-radius: .5rem;
+}
 #rateButton {
-    max-width: 126px;
-    margin-top: 10px;
+    max-width: 12.6rem;
+    margin-top: 1rem;
     width: 100%;
     height: auto;
-    padding: 10px;
+    padding: 1rem;
     background-color: #302000;
     color: #F5C542;
     border: none;
-    border-radius: 9px;
-    font-size: 1rem;
+    border-radius: .9rem;
+    font-size: 1.6rem;
     font-weight: bold;
-    box-shadow: 3px 4px 6px rgba(0,0,0,0.3);
+    box-shadow: .3rem .4rem .6rem rgba(0,0,0,0.3);
     position: relative;
 }
 footer {
-    height: 83dvh;
-    max-height: 1500px;
+    height: auto;              /* was 80rem */
     position: relative;
     top: 0;
-    margin-top: -70px;
+    margin-top: -7rem;
     background: #2B1B00;
 }
 .footer-curve {
     position: absolute;
-    top: -94px;                 /* height of the svg minus 1px overlap to avoid a hairline gap */
+    top: -9.4rem;               /* svg height minus 1px overlap to avoid a hairline gap */
     left: 0;
     width: 100%;
-    height: 95px;
+    height: 9.5rem;
     display: block;
     fill: #2B1B00;              /* same as .footer background */
 }
@@ -388,10 +392,10 @@ footer {
 }
 #upperFooterRight{
     width: 60%;
-    padding: 35px 0 0 100px;
+    padding: 3.5rem 0 0 10rem;
 }
 #upperFooterLeft img{
-    max-width: 250px;
+    max-width: 25rem;
     width: 100%;
     height: auto;
     margin-left: auto;
@@ -399,11 +403,11 @@ footer {
 #upperFooterLeft ul{
     display: flex;
     list-style: none;
-    gap:17px;
-    font-size: 28px;
+    gap: 1.7rem;
+    font-size: 2.8rem;
 }
 #upperFooterLeft h2{
-    margin-top: 15px;
+    margin-top: 1.5rem;
     color: #F5AF01
 }
 #upperFooterLeftBottom{
@@ -412,13 +416,13 @@ footer {
     width: fit-content;
     flex-direction: column;
     align-items: center;
-    margin-right: 60px; 
-    gap: 10px;
+    margin-right: 6rem;
+    gap: 1rem;
 }
 #upperFooterRight h2{
     color: #F5AF01;
-    font-size: clamp(20px , 3.5vh , 26px);
-    margin-bottom: 5px;
+    font-size: 2.6rem;
+    margin-bottom: .5rem;
 }
 #upperFooterRight p{
     color: #ffffff;
@@ -426,49 +430,49 @@ footer {
 #visitText{
     color: #ffffffcc;
     width: 50%;
-    margin-bottom: 30px;
+    margin-bottom: 3rem;
     font-family: "Poppins", sans-serif;
 }
 #timeText{
     color: #ffffffcc;
     width: 40%;
-    margin-bottom: 30px;
+    margin-bottom: 3rem;
     font-family: "Poppins", sans-serif;
 }
 #ttsButton{
-    max-width: 126px;
-    margin-top: 10px;
+    max-width: 12.6rem;
+    margin-top: 1rem;
     width: 100%;
     height: auto;
-    padding: 10px;
+    padding: 1rem;
     background-color: #F5AF01;
     color: #2B1B00;
     border: none;
-    border-radius: 9px;
-    font-size: 1rem;
+    border-radius: .9rem;
+    font-size: 1.6rem;
     font-weight: bold;
-    box-shadow: 3px 4px 6px rgba(0,0,0,0.3);
+    box-shadow: .3rem .4rem .6rem rgba(0,0,0,0.3);
     position: relative;
 }
 #bottomFooter{
-    padding-top: 60px;
-    height: 39%;
+    padding: 6rem 0 4rem;      /* bottom padding is the space under the copyright text */
+    height: auto;              /* was 39% */
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 #bottomFooter h2{
-    font-size: clamp(20px , 3.5vh , 26px);
+    font-size: 2.6rem;
     color: #F5AF01;
 }
 #bottomFooter ul{
     display: flex;
     list-style: none;
-    gap: 180px;
-    padding: 10px;
+    gap: 18rem;
+    padding: 1rem;
     color: #ffffffcc;
-    font-size: clamp(12px , 3.5vh , 18px);
+    font-size: 1.8rem;
 }
 #bottomFooter ul li a{
     text-decoration: none;
@@ -482,46 +486,44 @@ footer {
     transform: scale(1.1);
 }
 #firsthr{
-    margin-top: 20px;
+    margin-top: 2rem;
 }
 #bottomFooter hr{
     width: 80%;
-    border:.5px solid #775C30;
+    border: .5px solid #775C30;
 }
 #rs{
     color: #ffffffcc;
-    margin-top: 30px;
+    margin-top: 3rem;
 }
 .fa-brands{
     background-color: white;
-    width: 30px;
-    height: 30px;
+    width: 3rem;
+    height: 3rem;
     border-radius: 50%;
-    font-size: 32px;
+    font-size: 3.2rem;
     display: inline-flex;
     justify-content: center;
     align-items: center;
 }
 .commentBox{
-    width: 404px;
-    height: 230px;
+    width: 40.4rem;
+    height: 23rem;
     background-color: #FFFFFF;
-    border-radius: 5px;
-    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
-    margin: 10px 0;
+    border-radius: .5rem;
+    box-shadow: .5rem .5rem .5rem rgba(0, 0, 0, 0.2);
+    margin: 1rem 0;
     display: flex;
     flex-direction: column;
-    padding: 45px;
+    padding: 4.5rem;
 }
 #carousel{
     display: flex;
-    gap: 85px;
-    /* max-width: 2500px;
-    width: 100%; */
+    gap: 8.5rem;
     overflow: hidden;
     position: absolute;
-    bottom: 270px;
-    left: 20px;
+    bottom: 27rem;
+    left: 2rem;
     animation: slideCarousel 46s infinite linear;
 }
 @keyframes slideCarousel {
@@ -536,30 +538,30 @@ footer {
 .commentBoxTop{
     display: flex;
     justify-content: space-between;
-    margin-bottom: 20px;
+    margin-bottom: 2rem;
 }
 .carouselHr{
-    margin-bottom: 5px;
+    margin-bottom: .5rem;
 }
 .carouselH3{
-    margin-bottom: 10px;
+    margin-bottom: 1rem;
     font-weight: 100;
 }
 .rating-stars {
     display: flex;
-    gap: 5px;
+    gap: .5rem;
     color: #ff2929;
-    font-size: 17px;
+    font-size: 1.7rem;
 }
 #mainBtnDiv{
-    margin: 10px 0 5px 0;
+    margin: 1rem 0 .5rem 0;
     display: inline-block;
-    width: 230px;
+    width: 23rem;
     height: fit-content;
     position: relative;
     overflow: hidden;
     background-color: #FFF2CC;
-    border-radius: 10px;
+    border-radius: 1rem;
 }
 #circle{
     position: absolute;
@@ -569,8 +571,8 @@ footer {
     background-color: #302000;
     transform-origin: left top;
     z-index: 1;
-    top: -40px;
-    left: -50px;
+    top: -4rem;
+    left: -5rem;
     transform: scale(0);
     transition: transform 1s ease;
 }
@@ -582,21 +584,21 @@ footer {
 }
 
 
+/* =========================== MENU OVERLAY =========================== */
 #friesHolder ul{
     display: flex;
     list-style: none;
-    
 }
 .fries{
     border-top-left-radius: 50%;
     border-top-right-radius: 50%;
     width: 10%;
-    height: 20vh;
+    height: calc(var(--vh) * 20);
     background-color: #2B1B00;
 }
 
 #highlight{
-    font-size: 10rem;
+    font-size: 16rem;
     font-family: "Anton", sans-serif;
     color: #FFC800;
 }
@@ -604,43 +606,40 @@ footer {
     position: absolute;
     width: fit-content;
     background-color: #FFC800;
-    padding: 3px 30px;
-    top: 150px;
-    left:260px;
-    border-radius: 10px;
+    padding: .3rem 3rem;
+    top: 15rem;
+    left: 26rem;
+    border-radius: 1rem;
     transform: rotate(-30deg);
 }
 #menuTxt p{
-    font-size: 2rem;
+    font-size: 3.2rem;
     color: #2B1B00;
     font-family: "Inter", sans-serif;
     font-weight: 600;
 }
 
 #menuItem1 div:first-child{
-    margin-bottom: 40px;
+    margin-bottom: 4rem;
 }
 #menuItem1 div:last-child{
-    margin-bottom: 40px;
+    margin-bottom: 4rem;
 }
 
 .menuItemClass{
     width: 100%;
-    max-width: 300px;
+    max-width: 30rem;
     height: 100%;
-    max-height: 450px;
+    max-height: 45rem;
     background-color: #3D2805;
-    border-radius: 10px;
+    border-radius: 1rem;
     position: relative;
-    /* display: flex;
-    flex-direction: column;
-    justify-content: flex-end; */
 }
 #chickenItem{
     width: 90%;
     transform: rotate(-14deg);
     position: absolute;
-    top: -20px;
+    top: -2rem;
 }
 .menubottom{
     width: 92%;
@@ -655,15 +654,14 @@ footer {
 .productnameDiv{
     display: flex;
     align-items: center;
-    gap: 2px;
-    /* padding-top: 20px; */
+    gap: .2rem;
 }
 .productP{
     position: relative;
-    top: -40px;
+    top: -4rem;
     font-family: "Poppins";
     color: #fff4d6b9;
-    font-size: .9rem;
+    font-size: 1.44rem;
     width: 90%;
 }
 .productName{
@@ -677,7 +675,7 @@ footer {
 }
 .price{
     position: relative;
-    bottom: 28px;
+    bottom: 2.8rem;
     font-family: "anton";
     font-weight: 200;
     color: #FFF4D6;
@@ -701,7 +699,7 @@ footer {
 }
 .productSize{
     color: #FFF4D6;
-    font-size: .8rem;
+    font-size: 1.28rem;
     position: relative;
     top: 18%;
     font-weight: 200;
@@ -728,13 +726,13 @@ footer {
     transform: rotate(-15deg);
 }
 #menuItem2 div:first-child{
-    margin-bottom: 40px;
+    margin-bottom: 4rem;
 }
 #menuItem2 div:last-child{
-    margin-bottom: 40px;
+    margin-bottom: 4rem;
 }
 #caramelName{
-    font-size: 1.9rem;
+    font-size: 3.04rem;
 }
 .menuMainBtn{
     position: absolute;
@@ -744,15 +742,15 @@ footer {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    right: 20px;
-    bottom: -8px;
+    right: 2rem;
+    bottom: -.8rem;
     border: 1.5px solid #FFC800;
 }
 .menuMainBtn i{
     color: #FFC800;
 }
 #lemonPrice{
-    top: -5px;
+    top: -.5rem;
 }
 #mainMenu {
     position: fixed;
@@ -776,32 +774,31 @@ footer {
     visibility: visible;
 }
 #mainMenu.moveUpMore {
-    transform: translateY(-300px);
+    transform: translateY(-30rem);
 }
 #mainMenu.moveUpMoreMore{
-    transform: translateY(-600px);
+    transform: translateY(-60rem);
 }
 #menuDiv{
-    top: 320px;
-    height: 120vh;
+    top: 32rem;
+    height: calc(var(--vh) * 120);
     width: 100%;
     background-color: #2B1B00;
     position: relative;
     z-index: 1;
     margin-top: 20%;
-    /* transform: translateY(100%); */
     transition: transform .5s ease;
     border-bottom-left-radius: 10%;
     border-bottom-right-radius: 10%;
 }
 #menuDiv.exitUp{
-    transform: translateY(-800px);
+    transform: translateY(-80rem);
 }
 #friesHolder{
     width: 100%;
     position: absolute;
     z-index: 5;
-    top: -135px
+    top: -13.5rem;
 }
 #menuTop{
     width: 100%;
@@ -809,69 +806,69 @@ footer {
     align-items: center;
     justify-content: center;
     position: relative;
-    padding-top: 150px;
+    padding-top: 15rem;
     transform: translateY(100%);
     transition: transform .5s ease;
     z-index: 888;
 }
 #menuTop.scrolled {
-    transform: translateY(-100px) scale(0.8);
+    transform: translateY(-10rem) scale(0.8);
 }
 #menuTop.moveUpMore2{
-    transform: translateY(-100px);
+    transform: translateY(-10rem);
 }
 #menuTop.shrink{
-    transform: translateY(-145px) scale(.5);
+    transform: translateY(-14.5rem) scale(.5);
 }
 #menuItem1{
-    height: 100vh;
+    height: calc(var(--vh) * 100);
     display: flex;
     align-items: end;
     justify-content: center;
     gap: 4%;
-    padding-bottom: 50px;
+    padding-bottom: 5rem;
     transform: translateY(100%);
     transition: transform .5s ease;
 }
 #menuItem1.goUp{
-    transform: translateY(-55vh);
+    transform: translateY(calc(var(--vh) * -55));
 }
 #menuItem1.upNextBtn{
-    transform: translateY(-145vh) scale(.8);
+    transform: translateY(calc(var(--vh) * -145)) scale(.8);
 }
 #menuItem2{
-    height: 100vh;
+    height: calc(var(--vh) * 100);
     display: flex;
     align-items: end;
     justify-content: center;
     gap: 4%;
-    padding-bottom: 50px;
+    padding-bottom: 5rem;
     transform: translateY(100%);
     transition: transform .5s ease;
 }
 #menuItem2.downNextBtn{
-    transform: translateY(-155vh);
+    transform: translateY(calc(var(--vh) * -155));
 }
 #buttonMenu{
     position: absolute;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 1rem;
     width: 5%;
-    padding-top: 200px;
-    right: 40px;
+    padding-top: 20rem;
+    right: 4rem;
     transform: translateY(100%);
     transition: transform .5s ease;
     z-index: 1000;
 }
 #buttonMenu.goingUp{
-    transform: translateY(-290px);
+    transform: translateY(-29rem);
 }
 #buttonMenu button{
-    font-size: 1.5rem;
+    font-size: 2.4rem;
     font-weight: 100;
     width: 100%;
-    height: 8vh;
+    height: calc(var(--vh) * 8);
     border-radius: 25%;
     border: solid 1.5px #FFC000;
     outline: none;
@@ -889,21 +886,23 @@ footer {
     border: none;
     outline: none;
     background-color: #FFC800;
-    margin-top: 300px;
-    right: 45px;
+    margin-top: 30rem;
+    right: 4.5rem;
     transform: translateY(100%);
     transition: transform .5s ease;
     z-index: 50;
     cursor: pointer;
 }
 #exitButton.upUp{
-    transform: translateY(-645px);
+    transform: translateY(-64.5rem);
 }
 #exitbtnImg{
     width: 45%;
     transform: scaleX(-1);
     opacity: .7;
 }
+
+/* =========================== CONTACT FORM =========================== */
 #contactDiv{
     width: 100%;
     height: 100vh;
@@ -917,8 +916,8 @@ footer {
     position: relative;
     background-color: #F6E9CB;
     width: 35%;
-    height: 70vh;
-    border-radius: 10px;
+    height: calc(var(--vh) * 70);
+    border-radius: 1rem;
     padding: 3%;
     display: flex;
     flex-direction: column;
@@ -926,69 +925,68 @@ footer {
 #centerContainer h1{
     font-family: "anton";
     font-weight: 400;
-    font-size: clamp(30px,2vw,36px);
+    font-size: 3rem;
     color: #352000;
 }
 #centerContainer p{
     font-family: "Poppins";
     font-weight: 400;
-    font-size: clamp(14.5px,1vw,20px);
+    font-size: 1.45rem;
     color: #352000;
-    margin: 5px 0;
+    margin: .5rem 0;
 }
 #centerContainer input{
     border: none;
     outline: none;
-    height: 6vh;
-    padding-left: 10px;
-    border-radius: 7px;
+    height: calc(var(--vh) * 6);
+    padding-left: 1rem;
+    border-radius: .7rem;
     background-color: #D9D9D9;
-    margin-bottom: 8px;
+    margin-bottom: .8rem;
 }
 #messageContainer{
     border: none;
     outline: none;
-    height: 15vh;
+    height: calc(var(--vh) * 15);
     width: 100%;
-    padding: 10px;
-    border-radius: 7px;
+    padding: 1rem;
+    border-radius: .7rem;
     background-color: #D9D9D9;
-    margin-bottom: 8px;
+    margin-bottom: .8rem;
     resize: vertical;
     box-sizing: border-box;
     font-family: "Poppins";
-    font-size: clamp(5px,.95vw,14px);
-    
+    font-size: 1.37rem;
 }
 #messageContainer::placeholder{
     color: rgba(53, 32, 0, 0.5);
 }
 #centerContainer input::placeholder{
     color: rgba(53, 32, 0, 0.5);
-    font-size: clamp(10px,.95vw,14px);
+    font-size: 1.37rem;
     font-family: "Poppins";
 }
 #submitBtn{
     background-color: #FFD447;
-    border-radius: 6px;
+    border-radius: .6rem;
     width: 30%;
-    height: 5vh;
+    height: calc(var(--vh) * 5);
     border: none;
     outline: none;
     position: relative;
-    margin-top: 12px;
+    margin-top: 1.2rem;
     left: 50%;
     transform: translateX(-50%);
-    font-size: clamp(13px,1vw,18px);
+    font-size: 1.44rem;
     font-family: "Poppins";
     font-weight: 600;
     color: #352000;
-    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.527);
+    box-shadow: 0 .3rem .5rem rgba(0, 0, 0, 0.527);
 }
 #contactExitBtn{
     position: absolute;
     width: 12%;
-    height: 8vh;
+    aspect-ratio: 1 / 1; /* always a perfect circle */
     border: none;
     outline: none;
     border-radius: 50%;
