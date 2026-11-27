@@ -99,7 +99,7 @@ body{
 #foodPicture{
     position: absolute;
     z-index: 5;
-    max-width: 705px;
+    max-width: 1005px;
     width: 55%;
     right: -2.5%;
     bottom: 9%;
