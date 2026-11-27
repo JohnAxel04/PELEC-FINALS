@@ -99,9 +99,9 @@ body{
 #foodPicture{
     position: absolute;
     z-index: 5;
-    max-width: 850px;
+    max-width: 705px;
     width: 55%;
-    right: 0;
+    right: -2.5%;
     bottom: 9%;
     transform: rotate(5deg);
 }
@@ -469,6 +469,17 @@ footer {
     padding: 10px;
     color: #ffffffcc;
     font-size: clamp(12px , 3.5vh , 18px);
+}
+#bottomFooter ul li a{
+    text-decoration: none;
+    color: #F5AF01;
+    transition: color .25s ease, transform .25s ease;
+    cursor: pointer;
+    display: inline-block;
+}
+#bottomFooter ul li a:hover{
+    color: #FFD051;
+    transform: scale(1.1);
 }
 #firsthr{
     margin-top: 20px;
@@ -890,6 +901,103 @@ footer {
 }
 #exitbtnImg{
     width: 45%;
+    transform: scaleX(-1);
+    opacity: .7;
+}
+#contactDiv{
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(34, 30, 30, 0.404);
+}
+#centerContainer{
+    position: relative;
+    background-color: #F6E9CB;
+    width: 35%;
+    height: 70vh;
+    border-radius: 10px;
+    padding: 3%;
+    display: flex;
+    flex-direction: column;
+}
+#centerContainer h1{
+    font-family: "anton";
+    font-weight: 400;
+    font-size: clamp(30px,2vw,36px);
+    color: #352000;
+}
+#centerContainer p{
+    font-family: "Poppins";
+    font-weight: 400;
+    font-size: clamp(14.5px,1vw,20px);
+    color: #352000;
+    margin: 5px 0;
+}
+#centerContainer input{
+    border: none;
+    outline: none;
+    height: 6vh;
+    padding-left: 10px;
+    border-radius: 7px;
+    background-color: #D9D9D9;
+    margin-bottom: 8px;
+}
+#messageContainer{
+    border: none;
+    outline: none;
+    height: 15vh;
+    width: 100%;
+    padding: 10px;
+    border-radius: 7px;
+    background-color: #D9D9D9;
+    margin-bottom: 8px;
+    resize: vertical;
+    box-sizing: border-box;
+    font-family: "Poppins";
+    font-size: clamp(5px,.95vw,14px);
+    
+}
+#messageContainer::placeholder{
+    color: rgba(53, 32, 0, 0.5);
+}
+#centerContainer input::placeholder{
+    color: rgba(53, 32, 0, 0.5);
+    font-size: clamp(10px,.95vw,14px);
+    font-family: "Poppins";
+}
+#submitBtn{
+    background-color: #FFD447;
+    border-radius: 6px;
+    width: 30%;
+    height: 5vh;
+    border: none;
+    outline: none;
+    position: relative;
+    margin-top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(13px,1vw,18px);
+    font-family: "Poppins";
+    font-weight: 600;
+    color: #352000;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.527);
+}
+#contactExitBtn{
+    position: absolute;
+    width: 12%;
+    height: 8vh;
+    border: none;
+    outline: none;
+    border-radius: 50%;
+    right: 5%;
+    top: 4%;
+    background-color: #F2D15B;
+}
+#contactExitBtn img{
+    width: 50%;
     transform: scaleX(-1);
     opacity: .7;
 }

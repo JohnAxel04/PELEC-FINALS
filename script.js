@@ -143,7 +143,7 @@ function smoothScrollTo(target, duration = 1500) {
     requestAnimationFrame(animation);
 }
 
-document.querySelectorAll('#navItem a[href^="#"]').forEach(link => {
+document.querySelectorAll('#navItem a[href^="#"], #loc a[href^="#"]').forEach(link => {
     link.addEventListener("click", function(e) {
         e.preventDefault();
 
