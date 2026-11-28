@@ -71,7 +71,7 @@
         outline: none;
         cursor: pointer;
         position: relative;
-        z-index: 2;
+        z-index: 5;
     }
     #hamburger span{
         display: block;
@@ -81,9 +81,15 @@
         background: #5B3D0D;
         transition: transform .4s ease, opacity .2s ease, width .4s ease, background-color .4s ease;
     }
+    /* open state: yellow chip with a dark X, easy to spot */
+    #navBar.open #hamburger{
+        background: #F5C542;
+        border-radius: calc(var(--t) * 10);
+        box-shadow: 0 0 0 calc(var(--t) * 12) #F5C542;   /* makes the chip bigger than the button */
+    }
     #navBar.open #hamburger span{
-        width: calc(var(--t) * 52);
-        background: #D5A759;
+        width: calc(var(--t) * 44);
+        background: #302000;
     }
     #navBar.open #hamburger span:nth-child(1){
         transform: translateY(calc(var(--t) * 24.5)) rotate(40deg);

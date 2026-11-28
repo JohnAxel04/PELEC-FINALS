@@ -1,0 +1,882 @@
+/* =====================================================================
+   PHONE LAYOUT  (Figma frame: 375 x 812)
+   ---------------------------------------------------------------------
+   Load this AFTER tablet.css:
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="tablet.css">
+   <link rel="stylesheet" href="phone.css">
+
+   --p = "1 Figma pixel" of the phone frame. At 375px wide, 1 --p = 1px,
+   and it grows/shrinks with the screen width. So 30px in the phone
+   Figma = calc(var(--p) * 30).
+   Applies from 599px down (tablet.css handles 600px - 1023px).
+   ===================================================================== */
+
+/* outside the phone size: the phone-only extras stay hidden */
+#aboutPicWrap{ display: contents; }   /* no box on desktop/tablet = layout exactly as before */
+#aboutPrev, #aboutNext,
+#drinkPrev, #drinkNext,
+#drinkDots{ display: none; }
+#timeText em{ font-style: normal; }
+
+@media (max-width: 599px){
+
+    :root{
+        --p: calc(max(100vw, 320px) / 375);
+    }
+
+    body{
+        font-size: calc(var(--p) * 16);
+    }
+
+    /* ============================ NAV / HAMBURGER ============================ */
+    #navBar{
+        height: calc(var(--p) * 72);
+        align-items: center;
+        padding: 0 calc(var(--p) * 23) 0 calc(var(--p) * 25);
+    }
+    #navBar img{
+        width: calc(var(--p) * 90);
+        margin-top: 0;
+    }
+
+    #hamburger{
+        width: calc(var(--p) * 44);
+        height: calc(var(--p) * 34);
+        margin-top: 0;
+    }
+    #hamburger span{
+        height: calc(var(--p) * 4);
+        border-radius: calc(var(--p) * 2);
+    }
+    #navBar.open #hamburger{
+        border-radius: calc(var(--p) * 7);
+        box-shadow: 0 0 0 calc(var(--p) * 7) #F5C542;
+    }
+    #navBar.open #hamburger span{
+        width: calc(var(--p) * 28);
+    }
+    #navBar.open #hamburger span:nth-child(1){
+        transform: translateY(calc(var(--p) * 15)) rotate(40deg);
+    }
+    #navBar.open #hamburger span:nth-child(3){
+        transform: translateY(calc(var(--p) * -15)) rotate(-40deg);
+    }
+
+    /* the slide-in panel */
+    #navItem{
+        width: calc(var(--p) * 270 + 6px);
+        height: 100dvh;
+        padding: calc(var(--p) * 70) 0 0 calc(var(--p) * 24);
+    }
+    #navItem::after{
+        left: calc(var(--p) * 92);
+        top: 66%;
+        width: calc(var(--p) * 105);
+        height: calc(var(--p) * 80);
+    }
+    #navItem li{
+        height: calc(var(--p) * 54);
+    }
+    #navBar ul li a{
+        font-size: calc(var(--p) * 22);
+    }
+    #navTalkItem{
+        margin-top: calc(var(--p) * 12);
+    }
+    #navTalkMobile{
+        gap: calc(var(--p) * 7);
+        width: calc(var(--p) * 180);
+        height: calc(var(--p) * 46);
+        border-radius: calc(var(--p) * 7);
+        font-size: calc(var(--p) * 17);
+        box-shadow: 0 calc(var(--p) * 3) calc(var(--p) * 6) rgba(0, 0, 0, 0.25);
+    }
+    #navTalkMobile i{
+        font-size: calc(var(--p) * 16);
+    }
+
+    /* ================================== HERO ================================== */
+    #heroSection{
+        height: calc(var(--p) * 748);
+    }
+    #heroLeft{
+        padding: calc(var(--p) * 97) 0 0 0;
+    }
+    #kainHightlight{
+        margin-left: calc(var(--p) * 46);
+        padding: calc(var(--p) * 14) calc(var(--p) * 11) calc(var(--p) * 2) calc(var(--p) * 11);
+        border-radius: calc(var(--p) * 8) calc(var(--p) * 8) 0 0;
+    }
+    #heroLeft h3{
+        font-size: calc(var(--p) * 20);
+        line-height: calc(var(--p) * 20);
+        letter-spacing: calc(var(--p) * .5);
+    }
+    #bespren{
+        font-size: calc(var(--p) * 46);       /* the letters are h1 = 2em = 92px */
+        gap: calc(var(--p) * 2);
+        padding: calc(var(--p) * 4) calc(var(--p) * 21);
+        border-radius: calc(var(--p) * 8);
+    }
+    #h4Hightlight{
+        padding: 0 calc(var(--p) * 14) calc(var(--p) * 14) calc(var(--p) * 14);
+        border-radius: 0 0 calc(var(--p) * 8) calc(var(--p) * 8);
+    }
+    #heroLeft h4{
+        font-size: calc(var(--p) * 20);
+        line-height: calc(var(--p) * 30);
+        letter-spacing: calc(var(--p) * 1);
+    }
+    #mainBtnDiv{
+        width: calc(var(--p) * 179);
+        height: calc(var(--p) * 47);
+        margin: calc(var(--p) * 14) 0 0 0;
+        border-radius: calc(var(--p) * 8);
+        box-shadow: calc(var(--p) * 3) calc(var(--p) * 3) calc(var(--p) * 3) rgba(0, 0, 0, 0.3);
+    }
+    #menuBtn{
+        font-size: calc(var(--p) * 17);
+        border-radius: calc(var(--p) * 8);
+    }
+    #closeHighlight{
+        margin-top: calc(var(--p) * 19);
+        padding: calc(var(--p) * 9) calc(var(--p) * 11);
+        border-radius: calc(var(--p) * 6);
+    }
+    #heroLeft p{
+        font-size: calc(var(--p) * 15);
+        line-height: calc(var(--p) * 18);
+    }
+    #bgPicture{
+        height: calc(var(--p) * 408);
+    }
+    #foodPicture{
+        width: calc(var(--p) * 395);
+        right: calc(var(--p) * -14);
+        bottom: calc(var(--p) * 24);
+    }
+    .wave{
+        height: calc(var(--p) * 52);
+        bottom: calc(var(--p) * -1);
+    }
+
+    /* ================================== ABOUT ================================== */
+    #aboutSection{
+        margin-top: calc(var(--p) * -2);
+    }
+    #aboutHeader{
+        margin-top: calc(var(--p) * 58);
+    }
+    #aboutHeader h3,
+    #customerReview h3{
+        gap: calc(var(--p) * 6);
+        font-size: calc(var(--p) * 13);
+        line-height: calc(var(--p) * 16);
+    }
+    #customerReview h3{
+        font-size: calc(var(--p) * 11);
+    }
+    #aboutHeader h3::before,
+    #aboutHeader h3::after,
+    #customerReview h3::before,
+    #customerReview h3::after{
+        width: calc(var(--p) * 17);
+        height: calc(var(--p) * 1.2);
+    }
+    #aboutHeader h1{
+        font-size: calc(var(--p) * 24);
+        line-height: calc(var(--p) * 24);
+        margin-top: calc(var(--p) * 2);
+    }
+    #customerReview h1{
+        font-size: calc(var(--p) * 22);
+        line-height: calc(var(--p) * 24);
+        margin-top: calc(var(--p) * 1);
+    }
+    #aboutHeader h5,
+    #customerReview h5{
+        font-size: calc(var(--p) * 10);
+        line-height: calc(var(--p) * 14);
+        margin-top: calc(var(--p) * 0);
+    }
+
+    #mainLogoContainer{
+        width: calc(var(--p) * 165) !important;
+        margin-top: calc(var(--p) * 29);
+    }
+    #rightaboutMiddle{
+        width: calc(var(--p) * 331);
+        margin-top: calc(var(--p) * 30);
+        gap: calc(var(--p) * 26);
+    }
+    #rightaboutMiddle h3{
+        font-size: calc(var(--p) * 16);
+        line-height: calc(var(--p) * 22);
+        letter-spacing: calc(var(--p) * .5);
+    }
+    #rightaboutMiddle p{
+        font-size: calc(var(--p) * 14);
+        line-height: calc(var(--p) * 20);
+        margin-top: calc(var(--p) * 9);
+    }
+    #rightaboutMiddle div:last-child p{
+        font-size: calc(var(--p) * 12);
+        line-height: calc(var(--p) * 18);
+    }
+
+    /* picture slider: one picture at a time, arrows on each side */
+    #aboutPicWrap{
+        display: block;
+        position: relative;
+        width: 100%;
+    }
+    #aboutPicture{
+        display: block;
+        position: relative;
+        width: 100%;
+        height: calc(var(--p) * 140);
+        margin-top: calc(var(--p) * 38);
+        gap: 0;
+    }
+    #aboutPicture img:first-child,
+    #aboutPicture img:last-child{
+        position: absolute;
+        top: 0;
+        left: calc(var(--p) * 44);
+        width: calc(var(--p) * 287);
+        max-width: none;
+        height: calc(var(--p) * 140);
+        max-height: none;
+        object-fit: cover;
+        border-radius: calc(var(--p) * 6);
+        transition: transform .5s ease, opacity .5s ease;
+    }
+    /* slide 0 = owner picture, slide 1 = store picture */
+    #aboutPicture img:first-child{
+        transform: none;
+        opacity: 1;
+    }
+    #aboutPicture img:last-child{
+        transform: translateX(calc(var(--p) * 70));
+        opacity: 0;
+        pointer-events: none;
+    }
+    #aboutPicture[data-slide="1"] img:first-child{
+        transform: translateX(calc(var(--p) * -70));
+        opacity: 0;
+        pointer-events: none;
+    }
+    #aboutPicture[data-slide="1"] img:last-child{
+        transform: none;
+        opacity: 1;
+        pointer-events: auto;
+    }
+    #aboutPrev,
+    #aboutNext{
+        display: block;
+        position: absolute;
+        top: calc(var(--p) * (38 + 70));
+        transform: translateY(-50%);
+        width: calc(var(--p) * 16);
+        height: calc(var(--p) * 44);
+        padding: 0;
+        background: none;
+        border: none;
+        outline: none;
+        color: #302000;
+        cursor: pointer;
+        z-index: 5;
+    }
+    #aboutPrev{ left: calc(var(--p) * 22); }
+    #aboutNext{ right: calc(var(--p) * 22); transform: translateY(-50%) scaleX(-1); }
+    #aboutPrev svg,
+    #aboutNext svg{
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    #divider{
+        width: calc(var(--p) * 343);
+        margin: calc(var(--p) * 45) auto 0;
+    }
+
+    /* ================================ REVIEWS ================================ */
+    #bottomaboutSection{
+        padding-bottom: calc(var(--p) * 98);
+    }
+    #customerReview{
+        margin-top: calc(var(--p) * 18);
+    }
+    #customerReviewMiddle{
+        margin-top: calc(var(--p) * 14);
+    }
+    #customerReviewMiddle h2{
+        font-size: calc(var(--p) * 15);
+        line-height: calc(var(--p) * 20);
+    }
+    #starContainer{
+        gap: calc(var(--p) * 9);
+        font-size: calc(var(--p) * 25);
+        margin: calc(var(--p) * 12) 0 calc(var(--p) * 4) 0;
+    }
+    #rateButton{
+        width: calc(var(--p) * 87);
+        height: calc(var(--p) * 30);
+        margin-top: calc(var(--p) * 7);
+        border-radius: calc(var(--p) * 7);
+        font-size: calc(var(--p) * 12);
+        box-shadow: calc(var(--p) * 2) calc(var(--p) * 3) calc(var(--p) * 4) rgba(0, 0, 0, 0.3);
+    }
+    #carousel{
+        gap: calc(var(--p) * 30);
+        margin-top: calc(var(--p) * 30);
+    }
+    .commentBox{
+        width: calc(var(--p) * 230);
+        height: calc(var(--p) * 126);
+        margin: calc(var(--p) * 5) 0;
+        padding: calc(var(--p) * 19) calc(var(--p) * 21) calc(var(--p) * 10) calc(var(--p) * 21);
+        border-radius: calc(var(--p) * 6);
+        box-shadow: calc(var(--p) * 3) calc(var(--p) * 3) calc(var(--p) * 4) rgba(255, 150, 90, 0.3);
+    }
+    .commentBoxTop{
+        height: calc(var(--p) * 18);
+    }
+    .commentBox h2{
+        font-size: calc(var(--p) * 12);
+        line-height: calc(var(--p) * 18);
+    }
+    .rating-stars{
+        gap: calc(var(--p) * 2);
+        font-size: calc(var(--p) * 8.5);
+    }
+    .carouselHr{
+        margin: calc(var(--p) * 8) 0 0 0;
+    }
+    .carouselH3{
+        font-size: calc(var(--p) * 9.5);
+        line-height: calc(var(--p) * 13);
+        margin: calc(var(--p) * 2) 0 calc(var(--p) * 4) 0;
+    }
+    .commentBox p,
+    #hanielCommment{
+        font-size: calc(var(--p) * 9);
+        line-height: calc(var(--p) * 12.5);
+    }
+
+    /* ================================== FOOTER ================================== */
+    footer{
+        height: auto;
+    }
+    .footer-curve{
+        height: calc(var(--p) * 55 + 3px);
+        top: calc(var(--p) * -54);
+    }
+
+    /* one single column: logo, visit, hours, contact, button */
+    #upperFooter{
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: calc(var(--p) * 5) 0 0 calc(var(--p) * 44);
+    }
+    #upperFooterLeft,
+    #upperFooterRight{
+        display: contents;
+    }
+    #upperFooterLeft img{
+        order: 1;
+        width: calc(var(--p) * 121);
+        margin: 0 0 0 calc(var(--p) * 3);
+    }
+    #upperFooterRight h2:first-of-type{
+        order: 2;
+        margin-top: calc(var(--p) * 39);
+    }
+    #visitText{
+        order: 3;
+        width: calc(var(--p) * 200);
+        margin: calc(var(--p) * 4) 0 0 0;
+        font-size: calc(var(--p) * 13);
+        line-height: calc(var(--p) * 19.5);
+    }
+    #upperFooterRight h2:nth-of-type(2){
+        order: 4;
+        margin-top: calc(var(--p) * 11);
+    }
+    #timeText{
+        order: 5;
+        width: auto;
+        margin: calc(var(--p) * 4) 0 0 0;
+        font-size: calc(var(--p) * 13);
+        line-height: calc(var(--p) * 24);
+    }
+    #timeText em{
+        display: block;
+        font-style: italic;
+    }
+    #upperFooterLeftBottom{
+        order: 6;
+        align-self: flex-start;
+        align-items: flex-start;
+        margin: calc(var(--p) * 4) 0 0 0;
+        gap: calc(var(--p) * 4);
+    }
+    #upperFooterLeft h2,
+    #upperFooterRight h2{
+        font-size: calc(var(--p) * 15);
+        line-height: calc(var(--p) * 22);
+    }
+    #upperFooterLeft ul{
+        gap: calc(var(--p) * 12);
+        font-size: calc(var(--p) * 20);
+    }
+    .fa-brands{
+        width: calc(var(--p) * 20);
+        height: calc(var(--p) * 20);
+        font-size: calc(var(--p) * 22);
+    }
+    #ttsButton{
+        order: 7;
+        width: calc(var(--p) * 291);
+        height: calc(var(--p) * 32);
+        margin: calc(var(--p) * 37) 0 0 calc(var(--p) * -4);
+        border-radius: calc(var(--p) * 5);
+        font-size: calc(var(--p) * 13);
+    }
+
+    #bottomFooter{
+        margin-top: calc(var(--p) * 18);
+        padding: 0 0 calc(var(--p) * 23) 0;
+    }
+    #bottomFooter h2{
+        font-size: calc(var(--p) * 15);
+        line-height: calc(var(--p) * 22);
+    }
+    #firsthr{
+        margin-top: calc(var(--p) * 8);
+    }
+    #bottomFooter hr{
+        width: calc(var(--p) * 291);
+    }
+    #bottomFooter ul{
+        width: calc(var(--p) * 291);
+        justify-content: space-around;
+        gap: 0;
+        padding: calc(var(--p) * 6) 0;
+        font-size: calc(var(--p) * 13);
+        line-height: calc(var(--p) * 18);
+    }
+    #bottomFooter ul li{
+        flex: 1;
+        text-align: center;
+    }
+    #rs{
+        margin-top: calc(var(--p) * 16);
+        font-size: calc(var(--p) * 10);
+        line-height: calc(var(--p) * 14);
+    }
+
+    /* =============================== MENU OVERLAY ===============================
+       Same 3-step animation as tablet. When it is open there are two views:
+         view 0 = HIGHLIGHTS: only the Fried Chicken card (big)
+         view 1 = the 5 drinks, one at a time (arrows / dots / swipe), the
+                  Fried Chicken card shrinks and goes to the top
+       The up/down buttons switch views (script.js sets --view and --d).
+       ============================================================================ */
+    #mainMenu{
+        --view: 0;       /* 0 = highlights, 1 = drinks */
+        --d: 0;          /* which drink is in the middle (0 - 4) */
+    }
+    #mainMenu.showMenu{
+        transform: translateY(calc(100dvh - var(--p) * 648));
+    }
+    #mainMenu.moveUpMore{
+        transform: translateY(calc(100dvh * .565 - var(--p) * 640));   /* brown part = 43% of the screen */
+    }
+    #mainMenu.moveUpMoreMore{
+        transform: translateY(calc(var(--p) * -640));
+    }
+
+    #menuDiv{
+        top: calc(var(--p) * 640);
+        height: calc(100dvh + var(--p) * 200);
+    }
+
+    #friesHolder{
+        top: calc(var(--p) * -22);
+    }
+    .fries{
+        height: calc(var(--p) * 22 + 2px);
+        border-radius: calc(var(--p) * 22) calc(var(--p) * 22) 0 0;
+    }
+
+    /* "Menu" tag + HIGHLIGHTS title */
+    #menuTop,
+    #menuTop.scrolled,
+    #menuTop.moveUpMore2,
+    #menuTop.shrink{
+        top: calc(var(--p) * 45);
+        transform: translateY(calc(var(--p) * -200 * var(--view, 0)));
+        opacity: calc(1 - var(--view, 0));
+    }
+    #menuTop.moveUpMore2{
+        transform: translateY(calc(var(--p) * 18)) scale(1.2);
+    }
+    #menuTop.shrink{
+        transform: translateY(calc(var(--p) * -200 * var(--view, 0)));
+    }
+    #highlight{
+        font-size: calc(var(--p) * 56);
+        text-shadow: calc(var(--p) * 3) calc(var(--p) * 3) calc(var(--p) * 4) rgba(0, 0, 0, 0.6);
+    }
+    #menuTxt{
+        top: calc(var(--p) * -12);
+        left: calc(var(--p) * 61);
+        padding: calc(var(--p) * 2) calc(var(--p) * 7);
+        border-radius: calc(var(--p) * 4);
+        transform: rotate(-50deg);
+    }
+    #menuTxt p{
+        font-size: calc(var(--p) * 9);
+    }
+
+    /* exit button (top right) */
+    #exitButton{
+        width: calc(var(--p) * 40);
+        height: calc(var(--p) * 40);
+        top: calc(var(--p) * 22);
+        right: calc(var(--p) * 12);
+    }
+
+    /* up / down buttons (bottom right) */
+    #buttonMenu{
+        bottom: calc(var(--p) * 224);   /* 200 = how far the panel hangs below the screen */
+        right: calc(var(--p) * 10);
+        gap: calc(var(--p) * 6);
+    }
+    #buttonMenu button{
+        width: calc(var(--p) * 40);
+        height: calc(var(--p) * 40);
+        font-size: calc(var(--p) * 18);
+    }
+
+    /* ----- cards -----
+       Default geometry = a drink card (253 x 387).
+       Card number (--i): 0 = Fried Chicken, 1..5 = the drinks. */
+    #menuItem1 > .menuItemClass:nth-child(1){ --i: 0; }
+    #menuItem1 > .menuItemClass:nth-child(2){ --i: 1; }
+    #menuItem1 > .menuItemClass:nth-child(3){ --i: 2; }
+    #menuItem2 > .menuItemClass:nth-child(1){ --i: 3; }
+    #menuItem2 > .menuItemClass:nth-child(2){ --i: 4; }
+    #menuItem2 > .menuItemClass:nth-child(3){ --i: 5; }
+
+    .menuItemClass{
+        left: calc(var(--p) * 61);
+        top: calc(var(--p) * 203);
+        width: calc(var(--p) * 253);
+        height: calc(var(--p) * 387);
+        border-radius: calc(var(--p) * 12);
+        transform-origin: 50% 50%;
+        /* slide sideways by how far this drink is from the current one; slide up in view 1 */
+        transform: translate(
+            calc(var(--p) * 275 * (var(--i, 1) - 1 - var(--d, 0))),
+            calc(var(--p) * 450 * (1 - var(--view, 0)))
+        );
+        opacity: var(--o, 1);
+        transition: transform .6s cubic-bezier(.4, 0, .2, 1), opacity .45s ease;
+    }
+    /* only the current drink is visible, and only in view 1 */
+    #menuItem1 > .menuItemClass:nth-child(n+2),
+    #menuItem2 > .menuItemClass{
+        --o: calc(var(--view, 0) * (1 - min(max(var(--i) - 1 - var(--d, 0), 1 + var(--d, 0) - var(--i)), 1)));
+    }
+    /* Fried Chicken card: big in view 0, small at the top in view 1 */
+    #menuItem1 > .menuItemClass:nth-child(1){
+        left: calc(var(--p) * 37);
+        top: calc(var(--p) * 219);
+        width: calc(var(--p) * 301);
+        height: calc(var(--p) * 386);
+        transform-origin: 50% 100%;
+        transform: translateY(calc(var(--p) * -498 * var(--view, 0))) scale(calc(1 - .5 * var(--view, 0)));
+    }
+
+    /* first drink (Yakulade): small at the bottom in view 0, full size in view 1 */
+    #menuItem1 > .menuItemClass:nth-child(2){
+        --o: calc(1 - min(var(--d, 0), 1));
+        transform-origin: 50% 0;
+        transform: translate(
+            calc(var(--p) * 275 * (0 - var(--d, 0))),
+            calc(var(--p) * 437 * (1 - var(--view, 0)))
+        ) scale(calc(.5 + .5 * var(--view, 0)));
+    }
+
+    /* inside a drink card */
+    .productnameDiv{
+        left: calc(var(--p) * 18);
+        top: calc(var(--p) * 218);
+        gap: calc(var(--p) * 6);
+    }
+    .productName{
+        font-size: calc(var(--p) * 32);
+        line-height: calc(var(--p) * 38);
+    }
+    #caramelName{
+        font-size: calc(var(--p) * 26);
+    }
+    .productSize{
+        font-size: calc(var(--p) * 15);
+    }
+    .productP,
+    #lemonadeP{
+        top: calc(var(--p) * 259);
+        left: calc(var(--p) * 18);
+        width: calc(var(--p) * 195);
+        font-size: calc(var(--p) * 14);
+        line-height: calc(var(--p) * 21);
+    }
+    #lemonadeP{
+        width: calc(var(--p) * 140);
+        font-size: calc(var(--p) * 15);
+        line-height: calc(var(--p) * 24);
+    }
+    .price,
+    #lemonPrice{
+        left: calc(var(--p) * 18);
+        top: calc(var(--p) * 316);
+        font-size: calc(var(--p) * 36);
+        line-height: calc(var(--p) * 40);
+    }
+    .menuMainBtn{
+        width: calc(var(--p) * 40);
+        height: calc(var(--p) * 40);
+        right: calc(var(--p) * 18);
+        bottom: calc(var(--p) * 36);
+    }
+    .menuMainBtn i{
+        font-size: calc(var(--p) * 18);
+    }
+    #yakuladeImg{ top: calc(var(--p) * -32); }
+    #dirtyImg{ top: calc(var(--p) * -16); }
+    #mochaImg{ top: calc(var(--p) * -3); }
+    #latteImg{ top: calc(var(--p) * -32); }
+    #caramelImg{ top: calc(var(--p) * -10); }
+
+    /* inside the Fried Chicken card (301 x 386) */
+    #chickenItem{
+        width: 79%;
+        left: 6%;
+        top: calc(var(--p) * -71);
+    }
+    #menuItem1 > .menuItemClass:nth-child(1) .productnameDiv{
+        left: calc(var(--p) * 22);
+        top: calc(var(--p) * 198);
+    }
+    #menuItem1 > .menuItemClass:nth-child(1) .productName{
+        font-size: calc(var(--p) * 31);
+    }
+    #menuItem1 > .menuItemClass:nth-child(1) .productP{
+        left: calc(var(--p) * 22);
+        top: calc(var(--p) * 246);
+        width: calc(var(--p) * 220);
+        font-size: calc(var(--p) * 14);
+        line-height: calc(var(--p) * 24);
+    }
+    #menuItem1 > .menuItemClass:nth-child(1) .price{
+        left: calc(var(--p) * 22);
+    }
+    #menuItem1 > .menuItemClass:nth-child(1) .menuMainBtn{
+        width: calc(var(--p) * 42);
+        height: calc(var(--p) * 42);
+        right: calc(var(--p) * 24);
+        bottom: calc(var(--p) * 34);
+    }
+
+    /* previous / next drink arrows + dots (only in view 1) */
+    #drinkPrev,
+    #drinkNext{
+        display: block;
+        position: absolute;
+        top: calc(var(--p) * 367);
+        width: calc(var(--p) * 14);
+        height: calc(var(--p) * 60);
+        padding: 0;
+        background: none;
+        border: none;
+        outline: none;
+        color: #FFF4D6;
+        cursor: pointer;
+        z-index: 20;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .4s ease;
+    }
+    #drinkPrev{ left: calc(var(--p) * 26); }
+    #drinkNext{ right: calc(var(--p) * 26); transform: scaleX(-1); }
+    #drinkPrev svg,
+    #drinkNext svg{
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    #drinkDots{
+        display: flex;
+        position: absolute;
+        top: calc(var(--p) * 607);
+        left: 0;
+        width: 100%;
+        justify-content: center;
+        gap: calc(var(--p) * 5);
+        z-index: 20;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .4s ease;
+    }
+    #drinkDots span{
+        width: calc(var(--p) * 9);
+        height: calc(var(--p) * 9);
+        border-radius: 50%;
+        background: rgba(255, 200, 0, 0.3);
+        cursor: pointer;
+        transition: background-color .3s ease;
+    }
+    #drinkDots span.active{
+        background: #FFC800;
+    }
+    #mainMenu.drinksView #drinkPrev,
+    #mainMenu.drinksView #drinkNext,
+    #mainMenu.drinksView #drinkDots{
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* "More favorites coming soon!" only shows in view 1 */
+    #menuSoon{
+        top: calc(var(--p) * 722);
+        font-size: calc(var(--p) * 22);
+        letter-spacing: calc(var(--p) * 1);
+        line-height: calc(var(--p) * 30);
+        transform: none;
+        opacity: var(--view, 0);
+    }
+
+    /* ================================ POPUPS ================================ */
+    /* Talk to Us */
+    #centerContainer{
+        width: calc(var(--p) * 335);
+        height: auto;
+        max-height: 94dvh;
+        overflow-y: auto;
+        padding: calc(var(--p) * 28) calc(var(--p) * 22) calc(var(--p) * 28);
+        border-radius: calc(var(--p) * 14);
+    }
+    #centerContainer h1{
+        font-size: calc(var(--p) * 28);
+        line-height: calc(var(--p) * 30);
+    }
+    #centerContainer p{
+        font-size: calc(var(--p) * 14);
+        line-height: calc(var(--p) * 20);
+        margin: 0 0 calc(var(--p) * 6) 0;
+    }
+    #centerContainer p:nth-of-type(1){ margin-top: calc(var(--p) * 18); }
+    #centerContainer p:nth-of-type(2){ margin-top: calc(var(--p) * 14); }
+    #centerContainer p:nth-of-type(3){ margin-top: calc(var(--p) * 14); }
+    #centerContainer input{
+        height: calc(var(--p) * 44);
+        padding-left: calc(var(--p) * 14);
+        border-radius: calc(var(--p) * 8);
+        font-size: calc(var(--p) * 14);
+    }
+    #centerContainer input::placeholder{
+        font-size: calc(var(--p) * 14);
+    }
+    #messageContainer{
+        height: calc(var(--p) * 110);
+        padding: calc(var(--p) * 12) calc(var(--p) * 14);
+        border-radius: calc(var(--p) * 8);
+        font-size: calc(var(--p) * 14);
+    }
+    #submitBtn{
+        width: calc(var(--p) * 120);
+        height: calc(var(--p) * 42);
+        margin-top: calc(var(--p) * 22);
+        border-radius: calc(var(--p) * 8);
+        font-size: calc(var(--p) * 16);
+    }
+    #contactExitBtn{
+        width: calc(var(--p) * 40);
+        top: calc(var(--p) * 18);
+        right: calc(var(--p) * 18);
+    }
+
+    /* Rate Us */
+    #rateContainer{
+        width: calc(var(--p) * 335);
+        height: auto;
+        max-height: 94dvh;
+        overflow-y: auto;
+        padding: calc(var(--p) * 28) calc(var(--p) * 22) calc(var(--p) * 26);
+        border-radius: calc(var(--p) * 14);
+    }
+    #rateTitle{
+        font-size: calc(var(--p) * 30);
+        line-height: calc(var(--p) * 32);
+    }
+    #rateSub{
+        font-size: calc(var(--p) * 13);
+        line-height: calc(var(--p) * 20);
+        margin-top: calc(var(--p) * 8);
+    }
+    #rateStars{
+        gap: calc(var(--p) * 8);
+        margin: calc(var(--p) * 14) 0 0 0;
+    }
+    .rateStar{
+        font-size: calc(var(--p) * 40);
+    }
+    #rateQuestion{
+        font-size: calc(var(--p) * 13);
+        line-height: calc(var(--p) * 18);
+        margin-top: calc(var(--p) * 10);
+    }
+    #rateNameRow{
+        margin-top: calc(var(--p) * 20);
+    }
+    #rateNameRow label,
+    #rateCommentLabel{
+        font-size: calc(var(--p) * 14);
+        line-height: calc(var(--p) * 20);
+    }
+    #rateName{
+        height: calc(var(--p) * 42);
+        margin-top: calc(var(--p) * 6);
+        padding: 0 calc(var(--p) * 14);
+        border-radius: calc(var(--p) * 8);
+        font-size: calc(var(--p) * 14);
+    }
+    #rateCommentLabel{
+        margin-top: calc(var(--p) * 16);
+    }
+    #rateComment{
+        height: calc(var(--p) * 100);
+        margin-top: calc(var(--p) * 6);
+        padding: calc(var(--p) * 12) calc(var(--p) * 14);
+        border-radius: calc(var(--p) * 8);
+        font-size: calc(var(--p) * 14);
+    }
+    #rateSubmit{
+        width: calc(var(--p) * 120);
+        height: calc(var(--p) * 42);
+        margin-top: calc(var(--p) * 20);
+        border-radius: calc(var(--p) * 8);
+        font-size: calc(var(--p) * 16);
+    }
+    #rateExitBtn{
+        top: calc(var(--p) * 16);
+        right: calc(var(--p) * 16);
+        width: calc(var(--p) * 38);
+    }
+}

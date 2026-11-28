@@ -2,7 +2,8 @@
    BJFC script
    - original page code (carousel, menu overlay, smooth scroll)
    - tablet: menu shows 2 cards per row with up/down buttons
-   - tablet: hamburger panel
+   - phone: menu has 2 views (highlights / drinks) + about picture slider
+   - tablet + phone: hamburger panel
    - Talk to Us popup + Rate Us popup
    ====================================================================== */
 
@@ -24,8 +25,10 @@ const exitButton = document.getElementById("exitButton");
 const upBtnz = document.getElementById("upBtnz");
 const downBtnz = document.getElementById("downBtnz");
 
-// true when the tablet layout (tablet.css) is active
-const isTablet = () => window.matchMedia("(max-width: 1023px)").matches;
+// which layout is active (tablet.css / phone.css use the same breakpoints)
+const isPhone = () => window.matchMedia("(max-width: 599px)").matches;
+const isTablet = () => window.matchMedia("(min-width: 600px) and (max-width: 1023px)").matches;
+const isCompact = () => window.matchMedia("(max-width: 1023px)").matches;   // tablet or phone
 
 upBtnz.disabled = true;
 upBtnz.style.opacity = ".3";
@@ -59,9 +62,77 @@ document.querySelectorAll(".menuItemClass").forEach((card, i) => {
         if (isTablet() && row !== currentRow) {
             setRow(row);
         }
+        // phone: tapping the small card (next / Fried Chicken) switches the view
+        if (isPhone()) {
+            if (i === 1 && phoneView === 0) setView(1);
+            if (i === 0 && phoneView === 1) setView(0);
+        }
     });
 });
 setRow(0);
+
+
+/* ---------------- PHONE MENU: highlights view + drinks view ----------------
+   phoneView 0 = HIGHLIGHTS (Fried Chicken card is big)
+   phoneView 1 = drinks, one at a time (Fried Chicken card goes small at the top)
+   drink       = which drink is in the middle (0 - 4)
+   phone.css reads --view and --d to move the cards.
+------------------------------------------------------------------------------ */
+const drinkPrev = document.getElementById("drinkPrev");
+const drinkNext = document.getElementById("drinkNext");
+const drinkDots = document.querySelectorAll("#drinkDots span");
+const DRINK_COUNT = 5;
+let phoneView = 0;
+let drink = 0;
+
+function setView(v) {
+    phoneView = v;
+    if (v === 0) setDrink(0);
+    mainMenu.style.setProperty("--view", v);
+    mainMenu.classList.toggle("drinksView", v === 1);
+
+    upBtnz.disabled = v === 0;
+    upBtnz.style.opacity = v === 0 ? ".3" : "1";
+    downBtnz.disabled = v === 1;
+    downBtnz.style.opacity = v === 1 ? ".3" : "1";
+}
+
+function setDrink(n) {
+    drink = Math.max(0, Math.min(DRINK_COUNT - 1, n));
+    mainMenu.style.setProperty("--d", drink);
+
+    drinkDots.forEach((dot, i) => dot.classList.toggle("active", i === drink));
+    if (drinkPrev) drinkPrev.style.opacity = "";   // let the css decide (visible in the drinks view)
+    if (drinkNext) drinkNext.style.opacity = "";
+    if (drinkPrev) drinkPrev.dataset.end = drink === 0;
+    if (drinkNext) drinkNext.dataset.end = drink === DRINK_COUNT - 1;
+}
+setDrink(0);
+
+if (drinkPrev) drinkPrev.addEventListener("click", () => setDrink(drink - 1));
+if (drinkNext) drinkNext.addEventListener("click", () => setDrink(drink + 1));
+drinkDots.forEach((dot, i) => dot.addEventListener("click", () => setDrink(i)));
+
+// swipe on the phone menu: left/right = next/previous drink, up/down = switch view
+let touchX = 0;
+let touchY = 0;
+mainMenu.addEventListener("touchstart", (e) => {
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+}, { passive: true });
+
+mainMenu.addEventListener("touchend", (e) => {
+    if (!isPhone() || !mainMenu.classList.contains("moveUpMoreMore")) return;
+
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        if (phoneView === 1) setDrink(drink + (dx < 0 ? 1 : -1));
+    } else if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) {
+        setView(dy < 0 ? 1 : 0);
+    }
+}, { passive: true });
 
 
 exitButton.addEventListener("click", () => {
@@ -101,11 +172,19 @@ exitButton.addEventListener("click", () => {
 
         // tablet: go back to the first row
         setRow(0);
+
+        // phone: back to the highlights view, first drink
+        setView(0);
+        setDrink(0);
     }, 850);
 
 });
 
 upBtnz.addEventListener("click", () => {
+    if (isPhone()) {
+        setView(0);
+        return;
+    }
     if (isTablet()) {
         setRow(currentRow - 1);
         return;
@@ -127,6 +206,10 @@ upBtnz.addEventListener("click", () => {
 });
 
 downBtnz.addEventListener("click", () => {
+    if (isPhone()) {
+        setView(1);
+        return;
+    }
     if (isTablet()) {
         setRow(currentRow + 1);
         return;
@@ -151,8 +234,8 @@ menuBtn.addEventListener("click", function() {
     mainDesktop.style.overflow = "hidden";
     mainMenu.classList.add("showMenu");               // step 1: only the bumps
 
-    const t1 = isTablet() ? 1800 : 1200;              // step 2 delay
-    const t2 = isTablet() ? 3600 : 2300;              // step 3 delay
+    const t1 = isCompact() ? 1800 : 1200;             // step 2 delay
+    const t2 = isCompact() ? 3600 : 2300;             // step 3 delay
 
     setTimeout(function() {
         mainMenu.classList.add("moveUpMore");         // step 2: HIGHLIGHTS grows
@@ -166,15 +249,18 @@ menuBtn.addEventListener("click", function() {
         buttonMenu.classList.add("goingUp");
         exitButton.classList.add("upUp");
     }, t2);
-});
+}); 
 
-document.querySelectorAll(".commentBox p").forEach(p => {
-    const lineHeight = parseFloat(getComputedStyle(p).lineHeight);
+// desktop only: make long comments a bit smaller (tablet.css / phone.css size them on small screens)
+if (window.innerWidth > 1023) {
+    document.querySelectorAll(".commentBox p").forEach(p => {
+        const lineHeight = parseFloat(getComputedStyle(p).lineHeight);
 
-    if (p.scrollHeight > lineHeight * 2) {
-        p.style.fontSize = "1.2rem";
-    }
-});
+        if (p.scrollHeight > lineHeight * 2) {
+            p.style.fontSize = "1.2rem";
+        }
+    });
+}
 function smoothScrollTo(target, duration = 1500) {
     const startPosition = window.scrollY;
     const targetPosition = target.getBoundingClientRect().top + window.scrollY - 20;
@@ -219,6 +305,34 @@ document.querySelectorAll('#navItem a[href^="#"], #loc a[href^="#"]').forEach(li
         }
     });
 });
+
+
+/* ===================== PHONE: ABOUT PICTURE SLIDER ===================== */
+const aboutPicture = document.getElementById("aboutPicture");
+const aboutPrev = document.getElementById("aboutPrev");
+const aboutNext = document.getElementById("aboutNext");
+const aboutPicWrap = document.getElementById("aboutPicWrap");
+let aboutSlide = 0;
+
+function setSlide(n) {
+    if (!aboutPicture) return;
+    aboutSlide = (n + 2) % 2;                 // 2 pictures: owner + store
+    aboutPicture.dataset.slide = aboutSlide;
+}
+
+if (aboutPrev) aboutPrev.addEventListener("click", () => setSlide(aboutSlide - 1));
+if (aboutNext) aboutNext.addEventListener("click", () => setSlide(aboutSlide + 1));
+
+// swipe the pictures with a finger
+if (aboutPicWrap) {
+    let sx = 0;
+    aboutPicWrap.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    aboutPicWrap.addEventListener("touchend", (e) => {
+        if (!isPhone()) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) setSlide(aboutSlide + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+}
 
 
 /* ======================= TALK TO US POPUP ======================= */
@@ -354,7 +468,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 
-/* ===================== TABLET HAMBURGER PANEL ===================== */
+/* ===================== TABLET + PHONE HAMBURGER PANEL ===================== */
 const navBar = document.getElementById("navBar");
 const hamburger = document.getElementById("hamburger");
 const navTalkMobile = document.getElementById("navTalkMobile");

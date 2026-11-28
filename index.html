@@ -6,6 +6,7 @@
     <title>BJFC</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="tablet.css">
+    <link rel="stylesheet" href="phone.css">
     <!-- <script>
         function fitDesktop() {
             const scale = window.innerWidth / 1440;
@@ -103,9 +104,17 @@
                         </div>
                     </div>
                 </div>
-                <div id="aboutPicture">
-                    <img src="images/ownerPc.jpg" alt="">
-                    <img src="images/storePc.png" alt="">
+                <div id="aboutPicWrap">
+                    <button type="button" id="aboutPrev" aria-label="Previous picture">
+                        <svg viewBox="0 0 12 44" fill="none"><path d="M10.5 1C8 12 3 17 1.5 22C3 27 8 32 10.5 43" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </button>
+                    <button type="button" id="aboutNext" aria-label="Next picture">
+                        <svg viewBox="0 0 12 44" fill="none"><path d="M10.5 1C8 12 3 17 1.5 22C3 27 8 32 10.5 43" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </button>
+                    <div id="aboutPicture" data-slide="0">
+                        <img src="images/ownerPc.jpg" alt="">
+                        <img src="images/storePc.png" alt="">
+                    </div>
                 </div>
                 <hr id="divider">
             </div>
@@ -332,7 +341,7 @@
                     <h2>Visit Us</h2>
                     <p id="visitText">Better living subdivision Brgy. Isabang, Lucena City , Quezon, Philippines 4301</p>
                     <h2>Opening Hours</h2>
-                    <p id="timeText">8:00am - 5:00pm Monday - Saturday</p>
+                    <p id="timeText">8:00am - 5:00pm <em>Monday - Saturday</em></p>
                     <Button id="ttsButton">Talk To Us</Button>
                 </div>
             </div>
@@ -378,6 +387,13 @@
                 <button id="upBtnz"><i class="fa-solid fa-angle-up"></i></button>
                 <button id="downBtnz"><i class="fa-solid fa-angle-down"></i></button>
             </div>
+            <button type="button" id="drinkPrev" aria-label="Previous drink">
+                <svg viewBox="0 0 14 60" fill="none"><path d="M12 1C9 16 3 24 1.5 30C3 36 9 44 12 59" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" id="drinkNext" aria-label="Next drink">
+                <svg viewBox="0 0 14 60" fill="none"><path d="M12 1C9 16 3 24 1.5 30C3 36 9 44 12 59" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <div id="drinkDots"><span></span><span></span><span></span><span></span><span></span></div>
             <div id="menuItem1">
                 <div class="menuItemClass">
                     <img id="chickenItem" src="images/chicken.png" alt="">
