@@ -904,19 +904,22 @@ footer {
 
 /* =========================== CONTACT FORM =========================== */
 #contactDiv{
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
     align-items: center;
     justify-content: center;
     background-color: rgba(34, 30, 30, 0.404);
+}
+#contactDiv.show{
+    display: flex;
 }
 #centerContainer{
     position: relative;
     background-color: #F6E9CB;
     width: 35%;
-    height: calc(var(--vh) * 70);
+    height: calc(var(--vh) * 60);
     border-radius: 1rem;
     padding: 3%;
     display: flex;
@@ -995,6 +998,147 @@ footer {
     background-color: #F2D15B;
 }
 #contactExitBtn img{
+    width: 50%;
+    transform: scaleX(-1);
+    opacity: .7;
+}
+/* =========================== RATE US POPUP =========================== */
+#rateDiv{
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(34, 30, 30, 0.404);
+}
+#rateDiv.show{
+    display: flex;
+}
+#rateContainer{
+    position: relative;
+    background-color: #F6E9CB;
+    width: 45%;
+    height: calc(var(--vh) * 60);   /* same size as #centerContainer */
+    border-radius: 1rem;
+    padding: 3rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #352000;
+}
+#rateTitle{
+    font-family: "anton";
+    font-weight: 400;
+    font-size: 3rem;
+    text-align: center;
+}
+#rateSub,
+#rateQuestion{
+    font-family: "Poppins";
+    font-size: 1.4rem;
+    text-align: center;
+}
+#rateSub{
+    margin-top: .4rem;
+}
+#rateStars{
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    margin: 2rem 0 1rem;
+}
+.rateStar{
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    color: #ff2929;
+    font-size: 4.4rem;
+    line-height: 1;
+    transition: transform .15s ease;
+}
+.rateStar:hover{
+    transform: scale(1.12);
+}
+#rateStars.shake{
+    animation: rateShake .4s;
+}
+@keyframes rateShake{
+    25%{ transform: translateX(-.6rem); }
+    75%{ transform: translateX(.6rem); }
+}
+#rateNameRow{
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    margin-top: 2.4rem;
+}
+#rateNameRow label,
+#rateCommentLabel{
+    font-family: "Poppins";
+    font-size: 1.45rem;
+    white-space: nowrap;
+}
+#rateCommentLabel{
+    margin-top: 1.4rem;
+}
+#rateName,
+#rateComment{
+    border: none;
+    outline: none;
+    border-radius: .7rem;
+    background-color: #D9D9D9;
+    font-family: "Poppins";
+    font-size: 1.37rem;
+    color: #352000;
+    padding: 0 1rem;
+}
+#rateName{
+    flex: 1;
+    min-width: 0;
+    height: 3.6rem;
+}
+#rateComment{
+    width: 100%;
+    height: 9rem;
+    margin-top: .6rem;
+    padding: 1rem;
+    resize: none;
+}
+#rateName::placeholder,
+#rateComment::placeholder{
+    color: rgba(53, 32, 0, 0.5);
+}
+#rateSubmit{
+    align-self: center;
+    width: 9.6rem;
+    height: 3.6rem;
+    margin-top: 2.4rem;
+    background-color: #FFD447;
+    border: none;
+    outline: none;
+    border-radius: .6rem;
+    font-family: "Poppins";
+    font-size: 1.44rem;
+    font-weight: 600;
+    color: #352000;
+    box-shadow: 0 .3rem .5rem rgba(0, 0, 0, 0.527);
+    cursor: pointer;
+}
+#rateExitBtn{
+    position: absolute;
+    top: 2.2rem;
+    right: 2.4rem;
+    width: 4rem;
+    aspect-ratio: 1 / 1;
+    border: none;
+    outline: none;
+    border-radius: 50%;
+    background-color: #F2D15B;
+    cursor: pointer;
+}
+#rateExitBtn img{
     width: 50%;
     transform: scaleX(-1);
     opacity: .7;

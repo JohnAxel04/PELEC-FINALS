@@ -1,0 +1,1011 @@
+/* =====================================================================
+   TABLET LAYOUT  (Figma frame: 768px wide)
+   ---------------------------------------------------------------------
+   Load this AFTER style.css:
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="tablet.css">
+
+   --t = "1 Figma pixel" of the tablet frame. At 768px wide, 1 --t = 1px,
+   and it grows/shrinks with the screen width. So 30px in the tablet
+   Figma = calc(var(--t) * 30).
+   Applies from 1023px down to 600px wide (phone styles come later).
+   ===================================================================== */
+
+/* desktop: the hamburger, its extra menu item and the "coming soon" text stay hidden */
+#hamburger,
+#navTalkItem,
+#menuSoon{
+    display: none;
+}
+
+@media (max-width: 1023px){
+
+    :root{
+        --t: calc(max(100vw, 600px) / 768);
+    }
+
+    body{
+        font-size: calc(var(--t) * 16);
+    }
+
+    /* ============================ NAV / HAMBURGER ============================ */
+    #navBar{
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        height: calc(var(--t) * 125);
+        padding: 0 calc(var(--t) * 32);
+        background: transparent;
+        border-radius: 0;
+        align-items: flex-start;
+        pointer-events: none;      /* the empty bar doesn't block clicks on the page */
+    }
+    #navBar img{
+        width: calc(var(--t) * 138);
+        max-width: none;
+        height: auto;
+        margin-top: calc(var(--t) * 19);
+        transition: opacity .3s ease;
+    }
+    #navBar.open img{
+        opacity: 0;
+    }
+    #talkButton{
+        display: none;
+    }
+
+    /* hamburger button (turns into an X when the panel is open) */
+    #hamburger{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        width: calc(var(--t) * 71);
+        height: calc(var(--t) * 54);
+        margin-top: calc(var(--t) * 45);
+        padding: 0;
+        background: none;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        position: relative;
+        z-index: 2;
+    }
+    #hamburger span{
+        display: block;
+        width: 100%;
+        height: calc(var(--t) * 5);
+        border-radius: calc(var(--t) * 3);
+        background: #5B3D0D;
+        transition: transform .4s ease, opacity .2s ease, width .4s ease, background-color .4s ease;
+    }
+    #navBar.open #hamburger span{
+        width: calc(var(--t) * 52);
+        background: #D5A759;
+    }
+    #navBar.open #hamburger span:nth-child(1){
+        transform: translateY(calc(var(--t) * 24.5)) rotate(40deg);
+    }
+    #navBar.open #hamburger span:nth-child(2){
+        opacity: 0;
+    }
+    #navBar.open #hamburger span:nth-child(3){
+        transform: translateY(calc(var(--t) * -24.5)) rotate(-40deg);
+    }
+
+    /* dark layer over the page while the panel is open (click it to close) */
+    #navBar::after{
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .4s ease, visibility .4s;
+        z-index: 0;
+    }
+    #navBar img,
+    #hamburger,
+    #navItem{
+        pointer-events: auto;
+    }
+    #navBar.open::after{
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+    html.navLock{
+        overflow: hidden;
+    }
+
+    /* the links become a panel that slides in from the right */
+    #navItem{
+        position: fixed;
+        top: 0;
+        right: -6px;
+        width: calc(var(--t) * 388 + 6px);
+        padding-right: 6px;
+        height: calc(var(--t) * 999);
+        padding: calc(var(--t) * 95.5) 0 0 calc(var(--t) * 37);
+        flex-direction: column;
+        gap: 0;
+        background: #302000;
+        -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 388 999' preserveAspectRatio='none'><path d='M0 0C1.3 1.7 6.0 6.7 8 10C10.0 13.3 11.0 16.7 12 20C13.0 23.3 13.3 26.7 14 30C14.7 33.3 15.3 36.7 16 40C16.7 43.3 17.5 46.7 18 50C18.5 53.3 18.0 50.0 19 60C20.0 70.0 22.8 93.3 24 110C25.2 126.7 25.3 143.3 26 160C26.7 176.7 27.5 193.3 28 210C28.5 226.7 28.7 243.3 29 260C29.3 276.7 29.8 293.3 30 310C30.2 326.7 29.8 343.3 30 360C30.2 376.7 30.8 393.3 31 410C31.2 426.7 30.8 443.3 31 460C31.2 476.7 31.8 493.3 32 510C32.2 526.7 31.8 543.3 32 560C32.2 576.7 32.8 593.3 33 610C33.2 626.7 32.8 643.3 33 660C33.2 676.7 33.5 693.3 34 710C34.5 726.7 35.3 743.3 36 760C36.7 776.7 37.2 793.3 38 810C38.8 826.7 39.7 843.3 41 860C42.3 876.7 43.8 893.3 46 910C48.2 926.7 50.8 946.7 54 960C57.2 973.3 60.7 983.7 65 990C69.3 996.3 77.5 996.7 80 998C82.7 995.3 90.7 989.3 96 982C101.3 974.7 106.7 962.8 112 954C117.3 945.2 122.7 936.3 128 929C133.3 921.7 138.7 915.5 144 910C149.3 904.5 154.7 899.7 160 896C165.3 892.3 170.7 890.2 176 888C181.3 885.8 186.7 883.7 192 883C197.3 882.3 202.7 883.2 208 884C213.3 884.8 218.7 886.2 224 888C229.3 889.8 234.7 892.2 240 895C245.3 897.8 250.7 901.3 256 905C261.3 908.7 266.7 913.0 272 917C277.3 921.0 282.7 925.0 288 929C293.3 933.0 298.7 937.2 304 941C309.3 944.8 314.7 948.5 320 952C325.3 955.5 330.7 959.3 336 962C341.3 964.7 346.7 966.3 352 968C357.3 969.7 362.0 971.5 368 972C374.0 972.5 384.7 971.2 388 971L388 0Z'/></svg>") no-repeat 0 0 / 100% 100%;
+        mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 388 999' preserveAspectRatio='none'><path d='M0 0C1.3 1.7 6.0 6.7 8 10C10.0 13.3 11.0 16.7 12 20C13.0 23.3 13.3 26.7 14 30C14.7 33.3 15.3 36.7 16 40C16.7 43.3 17.5 46.7 18 50C18.5 53.3 18.0 50.0 19 60C20.0 70.0 22.8 93.3 24 110C25.2 126.7 25.3 143.3 26 160C26.7 176.7 27.5 193.3 28 210C28.5 226.7 28.7 243.3 29 260C29.3 276.7 29.8 293.3 30 310C30.2 326.7 29.8 343.3 30 360C30.2 376.7 30.8 393.3 31 410C31.2 426.7 30.8 443.3 31 460C31.2 476.7 31.8 493.3 32 510C32.2 526.7 31.8 543.3 32 560C32.2 576.7 32.8 593.3 33 610C33.2 626.7 32.8 643.3 33 660C33.2 676.7 33.5 693.3 34 710C34.5 726.7 35.3 743.3 36 760C36.7 776.7 37.2 793.3 38 810C38.8 826.7 39.7 843.3 41 860C42.3 876.7 43.8 893.3 46 910C48.2 926.7 50.8 946.7 54 960C57.2 973.3 60.7 983.7 65 990C69.3 996.3 77.5 996.7 80 998C82.7 995.3 90.7 989.3 96 982C101.3 974.7 106.7 962.8 112 954C117.3 945.2 122.7 936.3 128 929C133.3 921.7 138.7 915.5 144 910C149.3 904.5 154.7 899.7 160 896C165.3 892.3 170.7 890.2 176 888C181.3 885.8 186.7 883.7 192 883C197.3 882.3 202.7 883.2 208 884C213.3 884.8 218.7 886.2 224 888C229.3 889.8 234.7 892.2 240 895C245.3 897.8 250.7 901.3 256 905C261.3 908.7 266.7 913.0 272 917C277.3 921.0 282.7 925.0 288 929C293.3 933.0 298.7 937.2 304 941C309.3 944.8 314.7 948.5 320 952C325.3 955.5 330.7 959.3 336 962C341.3 964.7 346.7 966.3 352 968C357.3 969.7 362.0 971.5 368 972C374.0 972.5 384.7 971.2 388 971L388 0Z'/></svg>") no-repeat 0 0 / 100% 100%;
+        transform: translateX(105%);
+        visibility: hidden;
+        transition: transform .4s cubic-bezier(.22, .61, .36, 1), visibility .4s;
+        z-index: 999;
+    }
+    #navBar.open #navItem{
+        transform: none;
+        visibility: visible;
+    }
+    #navItem::after{
+        content: "";
+        position: absolute;
+        left: calc(var(--t) * 139);
+        top: calc(var(--t) * 732);
+        width: calc(var(--t) * 147);
+        height: calc(var(--t) * 110);
+        background: url("/images/logo.png") center / contain no-repeat;
+    }
+    #navItem li{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: calc(var(--t) * 86);
+    }
+    #navBar ul li a{
+        padding: 0;
+        font-family: "Inter", sans-serif;
+        font-size: calc(var(--t) * 29);
+        font-weight: 700;
+        color: #F5C542;
+        line-height: 1;
+    }
+    #navBar ul li a:hover{
+        transform: none;
+        color: #FFD051;
+    }
+    #navTalkItem{
+        display: flex;
+        height: auto;
+        margin-top: calc(var(--t) * 15.5);
+    }
+    #navTalkMobile{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--t) * 9);
+        width: calc(var(--t) * 271);
+        height: calc(var(--t) * 69);
+        border: none;
+        border-radius: calc(var(--t) * 8);
+        background: #F5C542;
+        color: #302000;
+        font-family: "Inter", sans-serif;
+        font-size: calc(var(--t) * 26);
+        font-weight: 700;
+        box-shadow: 0 calc(var(--t) * 4) calc(var(--t) * 8) rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+    }
+    #navTalkMobile i{
+        font-size: calc(var(--t) * 22);
+    }
+
+    /* ================================== HERO ================================== */
+    #heroSection{
+        height: calc(var(--t) * 975);
+        min-height: 0;
+        grid-template-columns: 1fr;
+    }
+    #heroLeft{
+        padding: calc(var(--t) * 153) 0 0 0;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    #kainHightlight{
+        align-self: flex-start;
+        margin-left: calc(var(--t) * 160);
+        padding: calc(var(--t) * 22) calc(var(--t) * 22) calc(var(--t) * 4) calc(var(--t) * 20);
+        border-radius: calc(var(--t) * 10) calc(var(--t) * 10) 0 0;
+    }
+    #heroLeft h3{
+        font-size: calc(var(--t) * 30);
+        line-height: calc(var(--t) * 30);
+        letter-spacing: calc(var(--t) * 1);
+    }
+
+    #bespren{
+        font-size: calc(var(--t) * 64);      /* the letters are h1 = 2em = 128px */
+        gap: calc(var(--t) * 3);
+        padding: calc(var(--t) * 13) calc(var(--t) * 40);
+        border-radius: calc(var(--t) * 10);
+    }
+
+    #h4Hightlight{
+        max-width: none;
+        padding: 0 calc(var(--t) * 26) calc(var(--t) * 32) calc(var(--t) * 21);
+        border-radius: 0 0 calc(var(--t) * 10) calc(var(--t) * 10);
+    }
+    #heroLeft h4{
+        font-size: calc(var(--t) * 28);
+        line-height: calc(var(--t) * 42);
+        letter-spacing: calc(var(--t) * 2);
+    }
+
+    #mainBtnDiv{
+        width: calc(var(--t) * 280);
+        height: calc(var(--t) * 73);
+        margin: calc(var(--t) * 34) 0 0 0;
+        border-radius: calc(var(--t) * 10);
+        box-shadow: calc(var(--t) * 5) calc(var(--t) * 5) calc(var(--t) * 4) rgba(0, 0, 0, 0.3);
+    }
+    #menuBtn{
+        height: 100%;
+        padding: 0;
+        font-size: calc(var(--t) * 24);
+        border-radius: calc(var(--t) * 10);
+    }
+
+    #closeHighlight{
+        margin-top: calc(var(--t) * 31);
+        padding: calc(var(--t) * 14) calc(var(--t) * 18);
+        border-radius: calc(var(--t) * 8);
+        position: relative;
+        z-index: 50;
+    }
+    #heroLeft p{
+        font-size: calc(var(--t) * 16);
+        line-height: calc(var(--t) * 22);
+    }
+
+    #bgPicture{
+        width: 100%;
+        height: calc(var(--t) * 508);
+        right: 0;
+        left: 0;
+        bottom: 0;
+        object-fit: cover;
+        object-position: right bottom;   /* sauces stay visible on the left */
+    }
+    #foodPicture{
+        width: calc(var(--t) * 650);
+        max-width: none;
+        right: calc(var(--t) * 0);
+        bottom: calc(var(--t) * 40);
+    }
+    .wave{
+        height: calc(var(--t) * 100);
+        bottom: calc(var(--t) * -1);
+    }
+
+    /* ================================== ABOUT ================================== */
+    #aboutSection{
+        height: auto;
+        min-height: 0;
+        display: block;
+        margin-top: calc(var(--t) * -2);
+    }
+    #topaboutSection{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* shared look of both section headers */
+    #aboutHeader h3,
+    #customerReview h3{
+        display: flex;
+        align-items: center;
+        gap: calc(var(--t) * 8);
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 20);
+        font-weight: 600;
+        line-height: calc(var(--t) * 24);
+        color: #000;
+    }
+    #customerReview h3{
+        color: #302000;
+    }
+    #aboutHeader h3::before,
+    #aboutHeader h3::after,
+    #customerReview h3::before,
+    #customerReview h3::after{
+        content: "";
+        width: calc(var(--t) * 33);
+        height: calc(var(--t) * 1.5);
+        background: currentColor;
+    }
+    #aboutHeader h1,
+    #customerReview h1{
+        font-size: calc(var(--t) * 38);
+        font-weight: 400;
+        line-height: calc(var(--t) * 38);
+    }
+    #aboutHeader h5,
+    #customerReview h5{
+        font-size: calc(var(--t) * 16);
+        font-weight: 400;
+        line-height: calc(var(--t) * 24);
+    }
+
+    #aboutHeader{
+        position: static;
+        transform: none;
+        margin-top: calc(var(--t) * 73);
+    }
+
+    #aboutMiddle{
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        width: 100%;
+    }
+    #mainLogoContainer{
+        width: calc(var(--t) * 227) !important;   /* beats the inline width: 47% */
+        margin-top: calc(var(--t) * 51);
+    }
+    #mainLogo{
+        width: 100%;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        margin-left: 0;
+        transform: none;
+    }
+    #rightaboutMiddle{
+        width: calc(var(--t) * 630);
+        margin-top: calc(var(--t) * 59);
+        gap: calc(var(--t) * 59);
+        text-align: center;
+    }
+    #rightaboutMiddle div:first-child,
+    #rightaboutMiddle div:last-child{
+        width: 100%;
+    }
+    #rightaboutMiddle h3{
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 24);
+        font-weight: 600;
+        line-height: calc(var(--t) * 32);
+        letter-spacing: calc(var(--t) * 1);
+        word-spacing: 0;
+    }
+    #rightaboutMiddle p{
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 20);
+        font-weight: 500;
+        line-height: calc(var(--t) * 30);
+        margin-top: calc(var(--t) * 25);
+        word-spacing: 0;
+    }
+
+    #aboutPicture{
+        flex-wrap: nowrap;
+        gap: calc(var(--t) * 20);
+        margin-top: calc(var(--t) * 73);
+        width: 100%;
+    }
+    #aboutPicture img:first-child{
+        width: calc(var(--t) * 248);
+        max-width: none;
+        height: calc(var(--t) * 180);
+        max-height: none;
+        object-fit: cover;
+        border-radius: calc(var(--t) * 12);
+    }
+    #aboutPicture img:last-child{
+        width: calc(var(--t) * 363);
+        max-width: none;
+        height: calc(var(--t) * 180);
+        max-height: none;
+        object-fit: cover;
+        border-radius: calc(var(--t) * 12);
+    }
+
+    #divider{
+        position: static;
+        transform: none;
+        width: calc(var(--t) * 651);
+        margin: calc(var(--t) * 43) auto 0;
+    }
+
+    /* ================================ REVIEWS ================================ */
+    #bottomaboutSection{
+        padding-bottom: calc(var(--t) * 139);   /* cream space above the footer curve */
+    }
+    #customerReview{
+        margin-top: calc(var(--t) * 39);
+    }
+    #customerReview h1{
+        margin-top: calc(var(--t) * 2);
+    }
+    #customerReview h5{
+        margin-top: calc(var(--t) * 3);
+    }
+    #customerReviewMiddle{
+        gap: 0;
+        margin-top: calc(var(--t) * 20);
+    }
+    #customerReviewMiddle h2{
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 24);
+        font-weight: 500;
+        line-height: calc(var(--t) * 32);
+    }
+    #starContainer{
+        gap: calc(var(--t) * 14);
+        font-size: calc(var(--t) * 47);
+        margin-top: calc(var(--t) * 11);
+    }
+    /* last star is only partly "filled" (4.6 out of 5) */
+    #starContainer i:last-child{
+        -webkit-mask-image: linear-gradient(to right, #000 62%, rgba(0, 0, 0, 0.25) 62%);
+        mask-image: linear-gradient(to right, #000 62%, rgba(0, 0, 0, 0.25) 62%);
+    }
+    #rateButton{
+        width: calc(var(--t) * 168);
+        max-width: none;
+        height: calc(var(--t) * 57);
+        margin-top: calc(var(--t) * 40);
+        padding: 0;
+        border-radius: calc(var(--t) * 10);
+        background-color: #3D2805;
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 22);
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    /* the carousel now sits in the normal flow, right under the button */
+    #carousel{
+        position: relative;
+        bottom: auto;
+        left: 0;
+        align-self: flex-start;
+        width: max-content;
+        gap: calc(var(--t) * 82);
+        margin-top: calc(var(--t) * 56);
+    }
+    .commentBox{
+        width: calc(var(--t) * 409);
+        height: calc(var(--t) * 240);
+        margin: calc(var(--t) * 10) 0;
+        padding: calc(var(--t) * 49) calc(var(--t) * 38) calc(var(--t) * 40) calc(var(--t) * 40);
+        border-radius: calc(var(--t) * 8);
+        box-shadow: calc(var(--t) * 6) calc(var(--t) * 4) calc(var(--t) * 5) rgba(255, 150, 90, 0.3);
+    }
+    .commentBoxTop{
+        align-items: center;
+        height: calc(var(--t) * 30);
+        margin-bottom: 0;
+    }
+    .commentBox h2{
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 20);
+        font-weight: 600;
+        line-height: calc(var(--t) * 30);
+    }
+    .rating-stars{
+        gap: calc(var(--t) * 5);
+        font-size: calc(var(--t) * 14);
+    }
+    .carouselHr{
+        margin: calc(var(--t) * 18) 0 0 0;
+        border: 0;
+        border-top: 1px solid #a99aa0;
+    }
+    .carouselH3{
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 15);
+        font-weight: 500;
+        line-height: calc(var(--t) * 22);
+        margin: calc(var(--t) * 6) 0 calc(var(--t) * 17) 0;
+    }
+    .commentBox p,
+    #hanielCommment{
+        font-size: calc(var(--t) * 12);
+        line-height: calc(var(--t) * 20);
+    }
+
+    /* ================================== FOOTER ================================== */
+    footer{
+        height: calc(var(--t) * 607);
+        margin-top: 0;
+    }
+    .footer-curve{
+        height: calc(var(--t) * 100 + 3px);   /* +3px overlaps the footer, hides the line */
+        top: calc(var(--t) * -99);
+    }
+    #upperFooter{
+        height: calc(var(--t) * 439);
+    }
+
+    /* left: logo + contact icons */
+    #upperFooterLeft{
+        width: calc(var(--t) * 368);
+        justify-content: flex-start;
+        padding-top: calc(var(--t) * 27);
+    }
+    #upperFooterLeft img{
+        width: calc(var(--t) * 242);
+        max-width: none;
+        height: auto;
+        margin: 0 auto;
+    }
+    #upperFooterLeftBottom{
+        align-self: center;
+        margin: calc(var(--t) * 65) 0 0 0;
+        gap: calc(var(--t) * 15);
+    }
+    #upperFooterLeft h2{
+        margin-top: 0;
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 22);
+        font-weight: 600;
+        line-height: calc(var(--t) * 32);
+    }
+    #upperFooterLeft ul{
+        align-items: center;
+        gap: calc(var(--t) * 20);
+        font-size: calc(var(--t) * 30);
+    }
+    .fa-brands{
+        width: calc(var(--t) * 31);
+        height: calc(var(--t) * 31);
+        background-color: #fff;
+        border: none;
+        font-size: calc(var(--t) * 33);
+    }
+
+    /* right: address, hours, button */
+    #upperFooterRight{
+        width: calc(100% - var(--t) * 368);
+        padding: calc(var(--t) * 31) 0 0 0;
+    }
+    #upperFooterRight h2{
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 22);
+        font-weight: 600;
+        line-height: calc(var(--t) * 32);
+    }
+    #visitText{
+        width: calc(var(--t) * 290);
+        margin: calc(var(--t) * 14) 0 calc(var(--t) * 15) 0;
+        font-size: calc(var(--t) * 17);
+        line-height: calc(var(--t) * 28);
+    }
+    #timeText{
+        width: calc(var(--t) * 190);
+        margin: calc(var(--t) * 16) 0 calc(var(--t) * 32) 0;
+        font-size: calc(var(--t) * 17);
+        line-height: calc(var(--t) * 24);
+    }
+    #ttsButton{
+        width: calc(var(--t) * 175);
+        max-width: none;
+        height: calc(var(--t) * 44);
+        margin: 0;
+        padding: 0;
+        border-radius: calc(var(--t) * 8);
+        box-shadow: none;
+        font-family: "Inter", sans-serif;
+        font-size: calc(var(--t) * 16);
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    /* bottom: quick menu + copyright */
+    #bottomFooter{
+        padding: 0;
+        height: auto;
+        justify-content: flex-start;
+    }
+    #bottomFooter h2{
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 22);
+        font-weight: 600;
+        line-height: calc(var(--t) * 32);
+    }
+    #firsthr{
+        margin-top: calc(var(--t) * 13);
+    }
+    #bottomFooter hr{
+        width: calc(var(--t) * 640);
+        border: 0;
+        border-top: 1px solid #775C30;
+    }
+    #bottomFooter ul{
+        width: calc(var(--t) * 640);
+        justify-content: flex-start;
+        gap: calc(var(--t) * 144);
+        padding: calc(var(--t) * 10) 0 calc(var(--t) * 10) calc(var(--t) * 84);
+        font-size: calc(var(--t) * 18);
+        line-height: calc(var(--t) * 24);
+    }
+    #bottomFooter ul li a{
+        color: #fff;
+        font-family: "Poppins", sans-serif;
+    }
+    #bottomFooter ul li a:hover{
+        color: #F5AF01;
+    }
+    #rs{
+        margin-top: calc(var(--t) * 30);
+        font-size: calc(var(--t) * 14);
+    }
+
+    /* =============================== MENU OVERLAY ===============================
+       Same animation as desktop: it slides up, waits, then slides up again.
+       Cards are shown 2 per row. The row in the middle is big, the rows above
+       and below are small (the up/down buttons change which row is big).
+       Positions below are in "Figma pixels" of the 768 x 1024 frame.
+       ============================================================================ */
+    #mainMenu{
+        --cur: 0;                              /* current row, changed by the up/down buttons */
+        transition: transform .7s ease, visibility .7s ease;
+    }
+    #mainMenu.showMenu{
+        transform: translateY(calc(100dvh - var(--t) * 726));
+    }
+    /* step 2: panel rises, HIGHLIGHTS shows */
+    #mainMenu.moveUpMore{
+        transform: translateY(calc(var(--t) * -300));
+    }
+    /* step 3: full menu */
+    #mainMenu.moveUpMoreMore{
+        transform: translateY(calc(var(--t) * -798));
+    }
+    /* cards stay hidden until the last step */
+    #mainMenu:not(.moveUpMoreMore) .menuItemClass{
+        opacity: 0;
+    }
+
+    #menuDiv{
+        position: absolute;
+        top: calc(var(--t) * 714);
+        left: 0;
+        width: 100%;
+        height: calc(100dvh + var(--t) * 200);
+        margin: 0;
+        border-radius: 0;
+        transform: none;
+        transition: none;
+    }
+    #menuDiv.exitUp{
+        transform: none;
+    }
+
+    /* the round bumps on top of the panel */
+    #friesHolder{
+        top: calc(var(--t) * -38.4);
+    }
+    .fries{
+        height: calc(var(--t) * 38.4 + 2px);   /* +2px overlaps the panel: no light line under the bumps */
+        border-radius: calc(var(--t) * 38.4) calc(var(--t) * 38.4) 0 0;
+    }
+
+    /* "Menu" tag + HIGHLIGHTS title */
+    #menuTop,
+    #menuTop.scrolled,
+    #menuTop.moveUpMore2,
+    #menuTop.shrink{
+        position: absolute;
+        left: 0;
+        top: calc(var(--t) * 186);
+        width: 100%;
+        padding: 0;
+        transform: translateY(calc(var(--t) * -430 * min(var(--cur, 0), 1)));
+        opacity: calc(1 - min(var(--cur, 0), 1));
+        transition: transform .6s ease, opacity .5s ease;
+    }
+    /* step 2: title grows big */
+    #menuTop.moveUpMore2{
+        transform: translateY(calc(var(--t) * 40)) scale(1.6);
+    }
+    /* step 3: back to normal size, then the panel moves up */
+    #menuTop.shrink{
+        transform: translateY(calc(var(--t) * -430 * min(var(--cur, 0), 1)));
+    }
+    #highlight{
+        font-size: calc(var(--t) * 75);
+        line-height: 1;
+        text-shadow: calc(var(--t) * 4) calc(var(--t) * 4) calc(var(--t) * 6) rgba(0, 0, 0, 0.6);
+    }
+    #menuTxt{
+        top: calc(var(--t) * -27);
+        left: calc(var(--t) * 190);
+        padding: calc(var(--t) * 3) calc(var(--t) * 13);
+        border-radius: calc(var(--t) * 7);
+        transform: rotate(-22deg);
+    }
+    #menuTxt p{
+        font-size: calc(var(--t) * 16);
+        font-style: italic;
+        font-weight: 700;
+    }
+
+    /* close button + up/down buttons (they rise in at the end of the animation) */
+    #exitButton{
+        width: calc(var(--t) * 73);
+        height: calc(var(--t) * 73);
+        top: calc(var(--t) * 129);
+        right: calc(var(--t) * 40);
+        margin: 0;
+        background-color: #F2D15B;
+        transform: translateY(100dvh);
+        transition: transform .5s ease, background-color .2s ease;
+    }
+    #exitButton.upUp{
+        transform: none;
+    }
+    #exitButton:hover{
+        background-color: #E5534B;
+    }
+    /* up/down buttons sit in the header, left of the title, so they are always on screen */
+    #buttonMenu{
+        top: auto;
+        bottom: calc(var(--t) * 116 + 15px);
+        left: auto;
+        right: 20px;
+        width: auto;
+        flex-direction: column;
+        padding-top: 0;
+        gap: 5px;
+        transform: translateY(100dvh);
+    }
+    #buttonMenu.goingUp{
+        transform: none;
+    }
+    #buttonMenu button{
+        width: calc(var(--t) * 56);
+        height: calc(var(--t) * 56);
+        font-size: calc(var(--t) * 24);
+    }
+
+    /* the 6 cards become 3 rows of 2 */
+    #menuItem1,
+    #menuItem2{
+        display: contents;
+    }
+    .menuItemClass{
+        position: absolute;
+        left: calc(var(--t) * (45 + 358 * var(--col, 0)));
+        top: calc(var(--t) * 370);
+        width: calc(var(--t) * 335);
+        height: calc(var(--t) * 428);
+        max-width: none;
+        max-height: none;
+        margin: 0 !important;
+        border-radius: calc(var(--t) * 12);
+        /* off = (card row) - (current row): 0 = big, 1 = small below, -1 = small above */
+        transform:
+            translateY(calc(var(--t) * (440 * min(var(--row, 0) - var(--cur, 0), 0) + 465 * max(var(--row, 0) - var(--cur, 0), 0))))
+            scale(calc(1 - 0.45 * min(max(var(--row, 0) - var(--cur, 0), var(--cur, 0) - var(--row, 0)), 1)));
+        transform-origin: calc(var(--t) * (346.5 - 358 * var(--col, 0))) calc(var(--t) * 214);
+        transition: transform .6s cubic-bezier(.4, 0, .2, 1);
+    }
+    /* which row / column each card belongs to */
+    #menuItem1 > .menuItemClass:nth-child(1){ --row: 0; --col: 0; }
+    #menuItem1 > .menuItemClass:nth-child(2){ --row: 0; --col: 1; }
+    #menuItem1 > .menuItemClass:nth-child(3){ --row: 1; --col: 0; }
+    #menuItem2 > .menuItemClass:nth-child(1){ --row: 1; --col: 1; }
+    #menuItem2 > .menuItemClass:nth-child(2){ --row: 2; --col: 0; }
+    #menuItem2 > .menuItemClass:nth-child(3){ --row: 2; --col: 1; }
+
+    /* inside a card */
+    .menubottom{
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        bottom: 0;
+    }
+    .productnameDiv{
+        position: absolute;
+        left: calc(var(--t) * 24);
+        top: calc(var(--t) * 257);
+        align-items: baseline;
+        gap: calc(var(--t) * 6);
+    }
+    .productName{
+        font-size: calc(var(--t) * 32);
+        line-height: calc(var(--t) * 36);
+        white-space: nowrap;
+    }
+    #caramelName{
+        font-size: calc(var(--t) * 28);
+    }
+    .productSize{
+        position: static;
+        top: auto;
+        font-size: calc(var(--t) * 17);
+        line-height: 1;
+        font-weight: 300;
+    }
+    .productP,
+    #lemonadeP{
+        position: absolute;
+        top: calc(var(--t) * 299);
+        left: calc(var(--t) * 24);
+        width: calc(var(--t) * 235);          /* stops before the arrow button */
+        font-size: calc(var(--t) * 14);
+        line-height: calc(var(--t) * 22);
+    }
+    .price,
+    #lemonPrice{
+        position: absolute;
+        left: calc(var(--t) * 24);
+        top: calc(var(--t) * 352);
+        bottom: auto;
+        font-size: calc(var(--t) * 32);
+        line-height: calc(var(--t) * 36);
+    }
+    .menuMainBtn{
+        width: calc(var(--t) * 50);
+        height: calc(var(--t) * 50);
+        right: calc(var(--t) * 24);
+        bottom: calc(var(--t) * 24);
+    }
+    .menuMainBtn i{
+        font-size: calc(var(--t) * 20);
+    }
+    #chickenItem{ width: 79%; left: 6%; top: calc(var(--t) * -12); }
+    #yakuladeImg{ width: 58%; }
+    #dirtyImg{ width: 52%; }
+    #mochaImg{ width: 51%; }
+    #latteImg{ width: 63%; }
+    #caramelImg{ width: 54%; }
+
+    /* text that shows under the last row */
+    #menuSoon{
+        display: block;
+        position: absolute;
+        left: 0;
+        top: calc(var(--t) * 905);
+        width: 100%;
+        text-align: center;
+        font-family: "Anton", sans-serif;
+        font-size: calc(var(--t) * 40);
+        font-weight: 400;
+        letter-spacing: calc(var(--t) * 1.5);
+        line-height: calc(var(--t) * 48);
+        color: #B8953A;
+        transform: translateY(calc(var(--t) * 600 * (1 - max(var(--cur, 0) - 1, 0))));
+        opacity: max(var(--cur, 0) - 1, 0);
+        transition: transform .6s ease, opacity .5s ease;
+    }
+
+    /* ================================ POPUPS ================================
+       Both popups are 650 x 794 on tablet.
+       ======================================================================== */
+    /* Talk to Us */
+    #centerContainer{
+        width: calc(var(--t) * 650);
+        height: calc(var(--t) * 794);
+        padding: calc(var(--t) * 76) calc(var(--t) * 45) 0;
+        border-radius: calc(var(--t) * 20);
+    }
+    #centerContainer h1{
+        font-size: calc(var(--t) * 46);
+        line-height: calc(var(--t) * 46);
+    }
+    #centerContainer p{
+        font-size: calc(var(--t) * 20);
+        line-height: calc(var(--t) * 28);
+        margin: 0 0 calc(var(--t) * 16) 0;
+    }
+    #centerContainer p:nth-of-type(1){ margin-top: calc(var(--t) * 34); }
+    #centerContainer p:nth-of-type(2){ margin-top: calc(var(--t) * 27); }
+    #centerContainer p:nth-of-type(3){ margin-top: calc(var(--t) * 30); }
+    #centerContainer input{
+        height: calc(var(--t) * 66);
+        padding-left: calc(var(--t) * 25);
+        border-radius: calc(var(--t) * 12);
+        margin-bottom: 0;
+        font-family: "Poppins", sans-serif;
+        font-size: calc(var(--t) * 17);
+        color: #352000;
+    }
+    #centerContainer input::placeholder{
+        font-size: calc(var(--t) * 17);
+    }
+    #messageContainer{
+        height: calc(var(--t) * 162);
+        padding: calc(var(--t) * 22) calc(var(--t) * 25);
+        border-radius: calc(var(--t) * 12);
+        margin: 0;
+        font-size: calc(var(--t) * 17);
+        color: #352000;
+    }
+    #submitBtn{
+        width: calc(var(--t) * 165);
+        height: calc(var(--t) * 59);
+        margin-top: calc(var(--t) * 46);
+        border-radius: calc(var(--t) * 10);
+        font-size: calc(var(--t) * 22);
+    }
+    #contactExitBtn{
+        width: calc(var(--t) * 76);
+        top: calc(var(--t) * 37);
+        right: calc(var(--t) * 39);
+    }
+
+    /* Rate Us */
+    #rateContainer{
+        width: calc(var(--t) * 650);
+        height: calc(var(--t) * 794);
+        padding: calc(var(--t) * 63) calc(var(--t) * 45) 0;
+        border-radius: calc(var(--t) * 20);
+        justify-content: flex-start;
+    }
+    #rateTitle{
+        font-size: calc(var(--t) * 45);
+        line-height: calc(var(--t) * 45);
+    }
+    #rateSub{
+        font-size: calc(var(--t) * 19);
+        line-height: calc(var(--t) * 28);
+        margin-top: calc(var(--t) * 16);
+    }
+    #rateStars{
+        gap: calc(var(--t) * 20);
+        margin: calc(var(--t) * 18) 0 0 0;
+    }
+    .rateStar{
+        font-size: calc(var(--t) * 72);
+    }
+    #rateQuestion{
+        font-size: calc(var(--t) * 17);
+        line-height: calc(var(--t) * 24);
+        margin-top: calc(var(--t) * 14);
+    }
+    #rateNameRow{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-top: calc(var(--t) * 36);
+    }
+    #rateNameRow label,
+    #rateCommentLabel{
+        font-size: calc(var(--t) * 18);
+        line-height: calc(var(--t) * 26);
+    }
+    #rateName{
+        flex: none;
+        width: 100%;
+        height: calc(var(--t) * 65);
+        margin-top: calc(var(--t) * 11);
+        padding: 0 calc(var(--t) * 24);
+        border-radius: calc(var(--t) * 12);
+        font-size: calc(var(--t) * 18);
+    }
+    #rateCommentLabel{
+        margin-top: calc(var(--t) * 34);
+    }
+    #rateComment{
+        height: calc(var(--t) * 159);
+        margin-top: calc(var(--t) * 11);
+        padding: calc(var(--t) * 22) calc(var(--t) * 24);
+        border-radius: calc(var(--t) * 12);
+        font-size: calc(var(--t) * 18);
+    }
+    #rateSubmit{
+        width: calc(var(--t) * 169);
+        height: calc(var(--t) * 60);
+        margin-top: calc(var(--t) * 33);
+        border-radius: calc(var(--t) * 10);
+        font-size: calc(var(--t) * 24);
+    }
+    #rateExitBtn{
+        top: calc(var(--t) * 34);
+        right: calc(var(--t) * 38);
+        width: calc(var(--t) * 70);
+    }
+}
