@@ -257,6 +257,26 @@
         font-size: calc(var(--t) * 24);
         border-radius: calc(var(--t) * 10);
     }
+    /* hover fill: big enough to cover the whole button and sweep in from the left */
+    #circle{
+        width: 300%;
+        height: 600%;
+        top: -250%;
+        left: -50%;
+        transform-origin: 0 50%;
+    }
+    #mainBtnDiv:active #circle{
+        transform: scale(1);
+    }
+    @media (hover: hover){
+        #mainBtnDiv:hover #circle{
+            transform: scale(1);
+        }
+    }
+    #mainBtnDiv{
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
 
     #closeHighlight{
         margin-top: calc(var(--t) * 31);
@@ -518,6 +538,10 @@
         font-size: calc(var(--t) * 12);
         line-height: calc(var(--t) * 20);
     }
+    #hanielCommment{
+        font-size: calc(var(--t) * 10);
+        line-height: calc(var(--t) * 16);
+    }
 
     /* ================================== FOOTER ================================== */
     footer{
@@ -746,13 +770,13 @@
         margin: 0;
         background-color: #F2D15B;
         transform: translateY(100dvh);
-        transition: transform .5s ease, background-color .2s ease;
+        transition: transform .5s ease, background-color .25s ease, scale .25s ease;
     }
     #exitButton.upUp{
         transform: none;
     }
     #exitButton:hover{
-        background-color: #E5534B;
+        background-color: #C92D3D;
     }
     /* up/down buttons sit in the header, left of the title, so they are always on screen */
     #buttonMenu{

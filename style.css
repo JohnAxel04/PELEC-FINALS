@@ -251,17 +251,21 @@ body{
     justify-content: center;
     width: 53%;
     margin-top: 5.5rem;
+    font-family: "Poppins";
 }
 #mainLogoContainer{
     display: flex;
 }
 #mainLogo{
-    max-width: 28rem;
+    max-width: 34rem;      /* was 28rem - change this number to make it wider/narrower */
     width: 100%;
-    height: 100%;
-    max-height: 35rem;
+    height: auto;          /* keeps the logo's real proportions (it was being squeezed) */
+    align-self: flex-start; /* don't stretch the logo to the height of the row */
+    max-height: none;
+    object-fit: contain;
     margin-left: auto;
-    transform: translateX(-35%);
+    transform: translateX(-20%);
+    margin-top: 4%;
 }
 #rightaboutMiddle h3{
     font-size: 2.45rem;
@@ -476,7 +480,7 @@ footer {
 }
 #bottomFooter ul li a{
     text-decoration: none;
-    color: #F5AF01;
+    color: #FFFFFF;
     transition: color .25s ease, transform .25s ease;
     cursor: pointer;
     display: inline-block;
@@ -576,11 +580,22 @@ footer {
     transform: scale(0);
     transition: transform 1s ease;
 }
-#mainBtnDiv:hover #circle{
+#circle{
+    pointer-events: none;   /* the fill can never block a click */
+}
+#mainBtnDiv:active #circle{
     transform: scale(1.5);
 }
-#mainBtnDiv:hover #menuBtn {
+#mainBtnDiv:active #menuBtn {
     color: #FFD04A;
+}
+@media (hover: hover){
+    #mainBtnDiv:hover #circle{
+        transform: scale(1.5);
+    }
+    #mainBtnDiv:hover #menuBtn {
+        color: #FFD04A;
+    }
 }
 
 
@@ -889,7 +904,7 @@ footer {
     margin-top: 30rem;
     right: 4.5rem;
     transform: translateY(100%);
-    transition: transform .5s ease;
+    transition: transform .5s ease, background-color .25s ease, scale .25s ease;
     z-index: 50;
     cursor: pointer;
 }
@@ -1306,4 +1321,149 @@ footer {
 }
 #popGotIt:focus-visible{
     box-shadow: 0 0 0 calc(4 * var(--pu)) rgba(255, 244, 214, 0.7);
+}
+
+/* ================================================================
+   BUTTON HOVER EFFECTS  (desktop; tablet.css / phone.css inherit)
+   - Talk To Us / Rate Us : color change + grow
+   - Exit buttons         : yellow -> red + grow
+   - Menu up/down buttons : same tint + grow as the food-card arrow
+   The exit and up/down buttons use the separate "scale" property
+   (not "transform") so their slide-in animations are not touched.
+   ================================================================ */
+#talkButton,
+#navTalkMobile,
+#ttsButton,
+#rateButton{
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color .3s ease,
+        transform .3s cubic-bezier(.34, 1.56, .64, 1),
+        box-shadow .3s ease;
+    will-change: transform;
+}
+#contactExitBtn,
+#rateExitBtn{
+    cursor: pointer;
+    transition: background-color .25s ease, scale .25s ease;
+}
+#buttonMenu button{
+    transition: background-color .2s ease, scale .2s ease, opacity .2s ease;
+}
+
+@media (hover: hover){
+    /* navbar buttons: gold -> deeper gold */
+    #talkButton:hover,
+    #navTalkMobile:hover{
+        background-color: #E0AC08;
+        transform: scale(1.1);
+        box-shadow: 0 .35em .8em rgba(224, 172, 8, .35);
+    }
+    /* footer button: gold -> soft light yellow */
+    #ttsButton:hover{
+        background-color: #F2CB4A;
+        transform: scale(1.1);
+        box-shadow: 0 .35em .8em rgba(242, 203, 74, .3);
+    }
+    /* Rate Us: dark brown -> slightly lighter brown */
+    #rateButton:hover{
+        background-color: #4B3208;
+        transform: scale(1.1);
+        box-shadow: 0 .35em .8em rgba(0, 0, 0, .35);
+    }
+    /* exit buttons: yellow -> red */
+    #exitButton:hover,
+    #contactExitBtn:hover,
+    #rateExitBtn:hover{
+        background-color: #C92D3D;
+        scale: 1.1;
+    }
+    /* menu up / down buttons (not while disabled) */
+    #buttonMenu button:not(:disabled):hover{
+        background-color: rgba(255, 200, 0, 0.18);
+        scale: 1.1;
+    }
+}
+
+/* press feedback */
+#talkButton:active,
+#navTalkMobile:active,
+#ttsButton:active,
+#rateButton:active{
+    transform: scale(.97);
+    transition-duration: .1s;
+}
+#exitButton:active,
+#contactExitBtn:active,
+#rateExitBtn:active,
+#buttonMenu button:not(:disabled):active{
+    scale: .95;
+}
+#buttonMenu button:disabled{
+    cursor: default;
+}
+
+/* keyboard accessibility */
+#talkButton:focus-visible,
+#navTalkMobile:focus-visible,
+#ttsButton:focus-visible,
+#rateButton:focus-visible,
+#exitButton:focus-visible,
+#contactExitBtn:focus-visible,
+#rateExitBtn:focus-visible,
+#buttonMenu button:focus-visible{
+    outline: .15em solid #F5C542;
+    outline-offset: .2em;
+}
+
+@media (prefers-reduced-motion: reduce){
+    #talkButton, #navTalkMobile, #ttsButton, #rateButton{
+        transition: background-color .2s ease;
+    }
+    #talkButton:hover, #navTalkMobile:hover, #ttsButton:hover, #rateButton:hover,
+    #talkButton:active, #navTalkMobile:active, #ttsButton:active, #rateButton:active{
+        transform: none;
+    }
+    #exitButton, #contactExitBtn, #rateExitBtn, #buttonMenu button{
+        scale: none !important;
+    }
+}
+
+/* ================================================================
+   MENU: keep everything on screen on short laptop screens
+   The menu was designed for a 900px tall window (--vh = 0.9rem).
+   On a shorter window (1366x768 laptop, browser bars) the cards ran
+   off the bottom, so --vh now never exceeds the real window height.
+   The up/down + exit buttons stay square / round at any size.
+   ================================================================ */
+@media (min-width: 1024px){
+    #mainMenu{
+        --vh: min(0.9rem, 1dvh);
+    }
+    #buttonMenu button,
+    #exitButton{
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* long "Comment" text in the customer review cards */
+#hanielCommment{
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+/* ================================================================
+   MENU ITEM POPUP (desktop): same size as the Talk To Us popup
+   (Talk To Us is ~35vw wide x 54rem tall). --base is how big
+   1 Figma pixel is; smaller number = smaller popup.
+   ================================================================ */
+@media (min-width: 1024px){
+    #itemPopupCard{
+        --base: 0.0625rem;                    /* Fried Chicken popup */
+    }
+    #itemPopupCard[data-kind="drink"]{
+        --base: 0.0705rem;                    /* the 5 drink popups  */
+    }
 }

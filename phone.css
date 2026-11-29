@@ -160,6 +160,26 @@
         font-size: calc(var(--p) * 17);
         border-radius: calc(var(--p) * 8);
     }
+    /* hover fill: big enough to cover the whole button and sweep in from the left */
+    #circle{
+        width: 300%;
+        height: 600%;
+        top: -250%;
+        left: -50%;
+        transform-origin: 0 50%;
+    }
+    #mainBtnDiv:active #circle{
+        transform: scale(1);
+    }
+    @media (hover: hover){
+        #mainBtnDiv:hover #circle{
+            transform: scale(1);
+        }
+    }
+    #mainBtnDiv{
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
     #closeHighlight{
         margin-top: calc(var(--p) * 19);
         padding: calc(var(--p) * 9) calc(var(--p) * 11);
@@ -389,6 +409,10 @@
     #hanielCommment{
         font-size: calc(var(--p) * 9);
         line-height: calc(var(--p) * 12.5);
+    }
+    #hanielCommment{
+        font-size: calc(var(--p) * 7.5);
+        line-height: calc(var(--p) * 10.5);
     }
 
     /* ================================== FOOTER ================================== */
