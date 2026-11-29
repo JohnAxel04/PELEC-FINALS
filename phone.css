@@ -27,6 +27,23 @@
 
     body{
         font-size: calc(var(--p) * 16);
+        overflow-x: clip;
+    }
+    #menuDiv,
+    #friesHolder,
+    footer,
+    .footer-curve{
+        width: calc(100% + 2px);
+    }
+    #hamburger{
+        position: relative;
+        z-index: 9999;               /* above the slide-in panel */
+    }
+    #navBar.open #hamburger{
+        background: #F5C542;         /* yellow square so the X stands out */
+    }
+    #navBar.open #hamburger span{
+        background: #302000;         /* dark X lines */
     }
 
     /* ============================ NAV / HAMBURGER ============================ */
@@ -45,24 +62,28 @@
         height: calc(var(--p) * 34);
         margin-top: 0;
     }
-    #hamburger span{
-        height: calc(var(--p) * 4);
-        border-radius: calc(var(--p) * 2);
+    #hamburger{
+        transition: height .3s ease, border-radius .3s ease, background-color .25s ease, box-shadow .25s ease;
     }
     #navBar.open #hamburger{
-        border-radius: calc(var(--p) * 7);
-        box-shadow: 0 0 0 calc(var(--p) * 7) #F5C542;
+        height: calc(var(--p) * 44);          /* same as width, so it is a real circle */
+        border-radius: 50%;
     }
     #navBar.open #hamburger span{
         width: calc(var(--p) * 28);
     }
     #navBar.open #hamburger span:nth-child(1){
-        transform: translateY(calc(var(--p) * 15)) rotate(40deg);
+        transform: translateY(calc(var(--p) * 20)) rotate(40deg);
     }
     #navBar.open #hamburger span:nth-child(3){
-        transform: translateY(calc(var(--p) * -15)) rotate(-40deg);
+        transform: translateY(calc(var(--p) * -20)) rotate(-40deg);
     }
 
+    #navBar.open #hamburger:hover,
+    #navBar.open #hamburger:active{
+        background: #FFD65A;
+        box-shadow: 0 0 0 calc(var(--p) * 10) #FFD65A, 0 calc(var(--p) * 4) calc(var(--p) * 12) rgba(0, 0, 0, 0.35);
+    }
     /* the slide-in panel */
     #navItem{
         width: calc(var(--p) * 270 + 6px);
@@ -149,12 +170,16 @@
         line-height: calc(var(--p) * 18);
     }
     #bgPicture{
-        height: calc(var(--p) * 408);
+        height: calc(var(--p) * 407);
+        width: 100%;
+        object-fit: cover;
+        object-position: 95.7% 50%;   /* shows the same slice as Figma */
     }
     #foodPicture{
-        width: calc(var(--p) * 395);
-        right: calc(var(--p) * -14);
-        bottom: calc(var(--p) * 24);
+        width: calc(var(--p) * 517.52);
+        right: calc(var(--p) * -50.52);
+        bottom: calc(var(--p) * 6);
+        transform: rotate(-1deg);
     }
     .wave{
         height: calc(var(--p) * 52);
@@ -494,7 +519,7 @@
         transform: translateY(calc(100dvh - var(--p) * 648));
     }
     #mainMenu.moveUpMore{
-        transform: translateY(calc(100dvh * .565 - var(--p) * 640));   /* brown part = 43% of the screen */
+        transform: translateY(calc(100dvh * .63 - var(--p) * 640));   /* brown part = 37% of the screen */
     }
     #mainMenu.moveUpMoreMore{
         transform: translateY(calc(var(--p) * -640));
@@ -545,22 +570,25 @@
 
     /* exit button (top right) */
     #exitButton{
-        width: calc(var(--p) * 40);
-        height: calc(var(--p) * 40);
+        width: calc(var(--p) * 48);
+        height: calc(var(--p) * 48);
         top: calc(var(--p) * 22);
         right: calc(var(--p) * 12);
     }
 
     /* up / down buttons (bottom right) */
     #buttonMenu{
-        bottom: calc(var(--p) * 224);   /* 200 = how far the panel hangs below the screen */
+    /* Highlights view: 220 (lower, clear of the card)
+       Drinks view:     264 (higher, clear of "More favorites coming soon!") */
+        bottom: calc(var(--p) * (220 + 44 * var(--view, 0)));
         right: calc(var(--p) * 10);
-        gap: calc(var(--p) * 6);
+        gap: calc(var(--p) * 8);
+        transition: bottom .5s ease;
     }
     #buttonMenu button{
-        width: calc(var(--p) * 40);
-        height: calc(var(--p) * 40);
-        font-size: calc(var(--p) * 18);
+        width: calc(var(--p) * 48);
+        height: calc(var(--p) * 48);
+        font-size: calc(var(--p) * 22);
     }
 
     /* ----- cards -----
@@ -624,7 +652,10 @@
         line-height: calc(var(--p) * 38);
     }
     #caramelName{
-        font-size: calc(var(--p) * 26);
+        font-size: calc(var(--p) * 24);
+    }
+    #caramelSize{
+        font-size: calc(var(--p) * 14);
     }
     .productSize{
         font-size: calc(var(--p) * 15);
@@ -653,7 +684,8 @@
         width: calc(var(--p) * 40);
         height: calc(var(--p) * 40);
         right: calc(var(--p) * 18);
-        bottom: calc(var(--p) * 36);
+        top: calc(var(--p) * 316);     /* same top as .price */
+        bottom: auto;
     }
     .menuMainBtn i{
         font-size: calc(var(--p) * 18);
@@ -691,7 +723,8 @@
         width: calc(var(--p) * 42);
         height: calc(var(--p) * 42);
         right: calc(var(--p) * 24);
-        bottom: calc(var(--p) * 34);
+        top: calc(var(--p) * 315);     /* centered on the price (price is 40 tall at 316) */
+        bottom: auto;
     }
 
     /* previous / next drink arrows + dots (only in view 1) */
@@ -754,7 +787,7 @@
 
     /* "More favorites coming soon!" only shows in view 1 */
     #menuSoon{
-        top: calc(var(--p) * 722);
+        top: calc(100dvh - var(--p) * 58);
         font-size: calc(var(--p) * 22);
         letter-spacing: calc(var(--p) * 1);
         line-height: calc(var(--p) * 30);
@@ -878,5 +911,76 @@
         top: calc(var(--p) * 16);
         right: calc(var(--p) * 16);
         width: calc(var(--p) * 38);
+    }
+
+    /* ====================== MENU ITEM POPUP (phone) ======================
+       On the phone the popup is a stacked card (like Talk to Us / Rate Us):
+       picture on top, name + price, then description + "Got It!".
+       It is 335 wide and scrolls if the screen is very short.
+       ===================================================================== */
+    #itemPopupCard{
+        width: calc(var(--p) * 335);
+        height: auto;
+        max-height: 94dvh;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "img  img"
+            "name price"
+            "desc btn";
+        column-gap: calc(var(--p) * 12);
+        align-items: center;
+        padding: calc(var(--p) * 24) calc(var(--p) * 22) calc(var(--p) * 22);
+        border-radius: calc(var(--p) * 14);
+        --ph: calc(var(--p) * 200);                      /* picture height */
+    }
+    #itemPopupCard[data-kind="drink"]{
+        --ph: calc(var(--p) * 250);
+    }
+    #popImg{
+        position: static;
+        grid-area: img;
+        width: 100%;
+        height: var(--ph);
+        margin-bottom: calc(var(--p) * 6);
+        filter: drop-shadow(0 calc(var(--p) * 8) calc(var(--p) * 8) rgba(0, 0, 0, 0.4));
+    }
+    #popNameRow{
+        position: static;
+        grid-area: name;
+        gap: calc(var(--p) * 5);
+        min-width: 0;
+    }
+    #popName{
+        font-size: calc(var(--p) * 30);
+        line-height: calc(var(--p) * 36);
+    }
+    #popSize{
+        font-size: calc(var(--p) * 13);
+    }
+    #popPrice{
+        position: static;
+        grid-area: price;
+        font-size: calc(var(--p) * 28);
+        line-height: calc(var(--p) * 36);
+    }
+    #popDesc{
+        position: static;
+        grid-area: desc;
+        width: auto;
+        font-size: calc(var(--p) * 14);
+        line-height: calc(var(--p) * 22);
+        margin-top: calc(var(--p) * 2);
+    }
+    #popGotIt{
+        position: static;
+        grid-area: btn;
+        align-self: end;
+        width: calc(var(--p) * 108);
+        height: calc(var(--p) * 44);
+        margin-top: calc(var(--p) * 8);
+        border-radius: calc(var(--p) * 10);
+        font-size: calc(var(--p) * 17);
     }
 }

@@ -857,7 +857,8 @@
         width: calc(var(--t) * 50);
         height: calc(var(--t) * 50);
         right: calc(var(--t) * 24);
-        bottom: calc(var(--t) * 24);
+        top: calc(var(--t) * 345);      /* centered on the price (price is 36 tall at 352) */
+        bottom: auto;
     }
     .menuMainBtn i{
         font-size: calc(var(--t) * 20);
@@ -1013,5 +1014,48 @@
         top: calc(var(--t) * 34);
         right: calc(var(--t) * 38);
         width: calc(var(--t) * 70);
+    }
+
+    /* ====================== MENU ITEM POPUP (tablet) ======================
+       Same layout as desktop, scaled to the tablet frame (still capped to the
+       screen width / height by --pu in style.css).
+       ===================================================================== */
+    #itemPopupCard{
+        --base: calc(var(--t) * 0.85);
+    }
+
+    /* ================= HAMBURGER -> X (tablet, same look as phone) =================
+       The X used to sit BEHIND the slide-in panel, so it was hidden.
+       Now it is above the panel and turns into a yellow circle like the phone.
+       (phone.css has its own sizes for under 600px.)
+       ================================================================================ */
+    #hamburger{
+        z-index: 9999;               /* above the slide-in panel */
+        transition: height .3s ease, margin-top .3s ease, border-radius .3s ease,
+                    background-color .25s ease, box-shadow .25s ease;
+    }
+    @media (min-width: 600px){
+        #navBar.open #hamburger{
+            height: calc(var(--t) * 71);                 /* same as width = a real circle */
+            margin-top: calc(var(--t) * 36.5);           /* keeps the center where the bars were */
+            border-radius: 50%;
+            background: #F5C542;
+            box-shadow: 0 0 0 calc(var(--t) * 8) #F5C542;
+        }
+        #navBar.open #hamburger span{
+            width: calc(var(--t) * 40);
+            background: #302000;
+        }
+        #navBar.open #hamburger span:nth-child(1){
+            transform: translateY(calc(var(--t) * 33)) rotate(40deg);
+        }
+        #navBar.open #hamburger span:nth-child(3){
+            transform: translateY(calc(var(--t) * -33)) rotate(-40deg);
+        }
+        #navBar.open #hamburger:hover,
+        #navBar.open #hamburger:active{
+            background: #FFD65A;
+            box-shadow: 0 0 0 calc(var(--t) * 10) #FFD65A, 0 calc(var(--t) * 4) calc(var(--t) * 12) rgba(0, 0, 0, 0.35);
+        }
     }
 }

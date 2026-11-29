@@ -474,7 +474,7 @@
                     <div class="menubottom">
                         <div class="productnameDiv">
                             <h1 class="productName" id="caramelName">Caramel Macchiato</h1>
-                            <h6 class="productSize">22oz</h6>
+                            <h6 class="productSize" id="caramelSize">22oz</h6>
                         </div>
                         <p class="productP">Iced coffee with a sweet caramel flavor</p>
                         <h1 class="price">₱49.00</h1>
@@ -524,6 +524,18 @@
             <label id="rateCommentLabel" for="rateComment">Comments/Suggestions:</label>
             <textarea id="rateComment" placeholder="How can we help you?"></textarea>
             <button id="rateSubmit" type="button">Submit</button>
+        </div>
+    </div>
+    <div id="itemPopup">
+        <div id="itemPopupCard" role="dialog" aria-modal="true" aria-labelledby="popName" data-kind="chicken">
+            <img id="popImg" src="" alt="">
+            <div id="popNameRow">
+                <h2 id="popName"></h2>
+                <span id="popSize"></span>
+            </div>
+            <p id="popDesc"></p>
+            <h2 id="popPrice"></h2>
+            <button id="popGotIt" type="button">Got It!</button>
         </div>
     </div>
 </body>

@@ -1143,3 +1143,167 @@ footer {
     transform: scaleX(-1);
     opacity: .7;
 }
+
+/* ========================= MENU ITEM POPUP (desktop) =========================
+   Built from the Figma frames:  Fried Chicken = 855 x 823,  drinks = 736 x 748.
+   1 "u" = 1 Figma pixel. On desktop 1u = 0.1rem, so it scales with the page.
+   --pu is capped so the popup never gets wider than 92% of the screen or taller
+   than 94% of the screen height.
+   Every number below (--nx, --ny ...) is a Figma coordinate, so you can nudge
+   any piece by changing one number.
+   ============================================================================ */
+.menuMainBtn{
+    cursor: pointer;
+    transition: background-color .2s ease, transform .2s ease;
+}
+.menuMainBtn:hover{
+    background-color: rgba(255, 200, 0, 0.18);
+    transform: scale(1.06);
+}
+.menuMainBtn:focus-visible{
+    outline: 2px solid #FFC800;
+    outline-offset: 3px;
+}
+
+#itemPopup{
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(34, 30, 30, 0.404);
+}
+#itemPopup.show{
+    display: flex;
+    animation: popFade .25s ease;
+}
+#itemPopup.show #itemPopupCard{
+    animation: popIn .4s cubic-bezier(.2, .9, .3, 1.15);
+}
+@keyframes popFade{
+    from{ opacity: 0; }
+    to{ opacity: 1; }
+}
+@keyframes popIn{
+    from{ opacity: 0; transform: translateY(3rem) scale(.92); }
+    to{ opacity: 1; transform: none; }
+}
+
+#itemPopupCard{
+    --base: 0.1rem;                          /* 1u on desktop = 0.1rem (1rem = 10 Figma px) */
+    --pu: min(var(--base), calc(92vw / var(--W)), calc(94dvh / var(--H)));
+
+    /* Fried Chicken frame (855 x 823) - default */
+    --W: 855;  --H: 823;
+    --ix: 145; --iy: 22;  --iw: 523; --ih: 518;      /* picture box */
+    --rot: 0deg;                                      /* picture tilt */
+    --nx: 57;  --ny: 560;  --ns: 64;                  /* name  (left, top, font size) */
+    --px: 659; --py: 580;  --ps: 46;                  /* price (left, top, font size) */
+    --dx: 57;  --dy: 650;  --dw: 560; --ds: 24; --dl: 39;   /* description */
+    --bR: 56;  --bB: 39;   --bW: 140; --bH: 72;       /* "Got It!" (right, bottom, size) */
+
+    position: relative;
+    width: calc(var(--W) * var(--pu));
+    height: calc(var(--H) * var(--pu));
+    border-radius: calc(20 * var(--pu));
+    background: radial-gradient(120% 100% at 50% 80%, #3B2706 0%, #43300A 50%, #5E4513 100%);
+    box-shadow: 0 calc(12 * var(--pu)) calc(34 * var(--pu)) rgba(0, 0, 0, 0.45);
+    color: #FFF4D6;
+}
+/* the 5 drinks (736 x 748) */
+#itemPopupCard[data-kind="drink"]{
+    --W: 736;  --H: 748;
+    --ix: 180; --iy: 22;  --iw: 300; --ih: 480;
+    --rot: -15deg;
+    --nx: 51;  --ny: 500;  --ns: 64;
+    --px: 549; --py: 522;  --ps: 46;
+    --dx: 51;  --dy: 580;  --dw: 330; --ds: 22; --dl: 34;
+    --bR: 46;  --bB: 61;   --bW: 140; --bH: 66;
+}
+
+#popImg{
+    position: absolute;
+    left: calc(var(--ix) * var(--pu));
+    top: calc(var(--iy) * var(--pu));
+    width: calc(var(--iw) * var(--pu));
+    height: calc(var(--ih) * var(--pu));
+    object-fit: contain;
+    transform: rotate(var(--rot));
+    filter: drop-shadow(0 calc(14 * var(--pu)) calc(14 * var(--pu)) rgba(0, 0, 0, 0.4));
+    pointer-events: none;
+}
+#popNameRow{
+    position: absolute;
+    left: calc(var(--nx) * var(--pu));
+    top: calc(var(--ny) * var(--pu));
+    display: flex;
+    align-items: baseline;
+    gap: calc(8 * var(--pu));
+}
+#popName{
+    margin: 0;
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: calc(var(--ns) * var(--pu));
+    line-height: calc(80 * var(--pu));
+    color: #FFF4D6;
+    white-space: nowrap;
+}
+#popSize{
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    font-size: calc(22 * var(--pu));
+    color: #FFF4D6;
+}
+#popSize:empty{
+    display: none;
+}
+#popPrice{
+    position: absolute;
+    left: calc(var(--px) * var(--pu));
+    top: calc(var(--py) * var(--pu));
+    margin: 0;
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: calc(var(--ps) * var(--pu));
+    line-height: calc(50 * var(--pu));
+    color: #FFF4D6;
+    white-space: nowrap;
+}
+#popDesc{
+    position: absolute;
+    left: calc(var(--dx) * var(--pu));
+    top: calc(var(--dy) * var(--pu));
+    width: calc(var(--dw) * var(--pu));
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: calc(var(--ds) * var(--pu));
+    line-height: calc(var(--dl) * var(--pu));
+    color: #FFF4D6;
+}
+#popGotIt{
+    position: absolute;
+    right: calc(var(--bR) * var(--pu));
+    bottom: calc(var(--bB) * var(--pu));
+    width: calc(var(--bW) * var(--pu));
+    height: calc(var(--bH) * var(--pu));
+    border: none;
+    outline: none;
+    border-radius: calc(14 * var(--pu));
+    background-color: #FFC800;
+    color: #000;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: calc(26 * var(--pu));
+    cursor: pointer;
+    transition: background-color .2s ease, transform .2s ease;
+}
+#popGotIt:hover{
+    background-color: #FFD633;
+    transform: scale(1.05);
+}
+#popGotIt:focus-visible{
+    box-shadow: 0 0 0 calc(4 * var(--pu)) rgba(255, 244, 214, 0.7);
+}

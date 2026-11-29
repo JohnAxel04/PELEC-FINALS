@@ -463,6 +463,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
         closeContact();
         closeRate();
+        closeItem();
         setNav(false);
     }
 });
@@ -507,4 +508,72 @@ navBar.addEventListener("click", (e) => {
 // back to desktop size: make sure the panel is closed
 window.addEventListener("resize", () => {
     if (window.innerWidth > 1023) setNav(false);
+});
+
+
+/* ====================== MENU ITEM POPUP (arrow button on a menu card) ======================
+   Click the round arrow button on any menu card -> popup with that item's picture, name,
+   size, description and price (all copied from the card, so editing the card edits the popup).
+   "Got It!", the dark background or Esc closes it.
+   ============================================================================================ */
+const itemPopup = document.getElementById("itemPopup");
+const itemPopupCard = document.getElementById("itemPopupCard");
+const popImg = document.getElementById("popImg");
+const popName = document.getElementById("popName");
+const popSize = document.getElementById("popSize");
+const popDesc = document.getElementById("popDesc");
+const popPrice = document.getElementById("popPrice");
+const popGotIt = document.getElementById("popGotIt");
+
+function openItem(card) {
+    const img = card.querySelector("img");
+
+    // the chicken meal has its own layout, the 5 drinks share one
+    itemPopupCard.dataset.kind = img.id === "chickenItem" ? "chicken" : "drink";
+
+    popImg.src = img.currentSrc || img.src;
+    popName.textContent = card.querySelector(".productName").textContent.trim();
+    popSize.textContent = card.querySelector(".productSize").textContent.trim();
+    popDesc.textContent = card.querySelector(".productP").textContent.trim();
+    popPrice.textContent = card.querySelector(".price").textContent.trim();
+    popImg.alt = popName.textContent;
+
+    itemPopup.classList.add("show");
+    popGotIt.focus({ preventScroll: true });
+}
+
+function closeItem() {
+    itemPopup.classList.remove("show");
+}
+
+document.querySelectorAll(".menuMainBtn").forEach(btn => {
+    const card = btn.closest(".menuItemClass");
+
+    // the buttons are plain divs: make them work with the keyboard too
+    btn.setAttribute("role", "button");
+    btn.setAttribute("tabindex", "0");
+    btn.setAttribute("aria-label", "View " + card.querySelector(".productName").textContent.trim());
+
+    const tryOpen = (e) => {
+        e.stopPropagation();   // don't also trigger the card's own click (tablet row / phone view)
+        // only when the full menu is showing and this card is actually visible
+        if (!mainMenu.classList.contains("moveUpMoreMore")) return;
+        if (parseFloat(getComputedStyle(card).opacity) < 0.5) return;
+        openItem(card);
+    };
+
+    btn.addEventListener("click", tryOpen);
+    btn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            tryOpen(e);
+        }
+    });
+});
+
+popGotIt.addEventListener("click", closeItem);
+
+// click the dark background to close
+itemPopup.addEventListener("click", (e) => {
+    if (e.target === itemPopup) closeItem();
 });
