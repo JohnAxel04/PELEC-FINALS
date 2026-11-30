@@ -22,6 +22,16 @@ const menuItem2 = document.getElementById("menuItem2");
 const mainDesktop = document.getElementById("mainDesktop");
 const buttonMenu = document.getElementById("buttonMenu");
 const exitButton = document.getElementById("exitButton");
+const mainBtnDiv = document.getElementById("mainBtnDiv");
+
+// tablet + phone: the "View Our Menu" fill animation plays on click (desktop uses hover)
+function resetHeroButton() {
+    if (!mainBtnDiv) return;
+    mainBtnDiv.classList.add("noAnim");        // no backwards animation
+    mainBtnDiv.classList.remove("clicked");
+    void mainBtnDiv.offsetWidth;
+    setTimeout(() => mainBtnDiv.classList.remove("noAnim"), 60);
+}
 const upBtnz = document.getElementById("upBtnz");
 const downBtnz = document.getElementById("downBtnz");
 
@@ -161,6 +171,8 @@ exitButton.addEventListener("click", () => {
 
         menuDiv.classList.remove("exitUp");
         menuDiv.style.display = "block";
+        resetHeroButton();
+
         // Reset navigation buttons
         idk = true;
 
@@ -232,6 +244,13 @@ downBtnz.addEventListener("click", () => {
 
 menuBtn.addEventListener("click", function() {
     mainDesktop.style.overflow = "hidden";
+
+    if (isCompact() && mainBtnDiv) {
+        mainBtnDiv.classList.remove("clicked");
+        void mainBtnDiv.offsetWidth;                // restart the animation if it is clicked again
+        mainBtnDiv.classList.add("clicked");
+    }
+
     mainMenu.classList.add("showMenu");               // step 1: only the bumps
 
     const t1 = isCompact() ? 1800 : 1200;             // step 2 delay
@@ -525,13 +544,26 @@ const popDesc = document.getElementById("popDesc");
 const popPrice = document.getElementById("popPrice");
 const popGotIt = document.getElementById("popGotIt");
 
+let popToken = 0;
+
 function openItem(card) {
     const img = card.querySelector("img");
 
     // the chicken meal has its own layout, the 5 drinks share one
     itemPopupCard.dataset.kind = img.id === "chickenItem" ? "chicken" : "drink";
 
+    // hide the old picture first, then show the new one only when it is ready
+    // (before, the previous item's photo stayed on screen for a moment, then jumped to the right one)
+    const token = ++popToken;
+    const reveal = () => { if (token === popToken) popImg.classList.add("ready"); };
+    popImg.classList.remove("ready");
+    popImg.removeAttribute("src");
     popImg.src = img.currentSrc || img.src;
+    if (popImg.decode) {
+        popImg.decode().then(reveal).catch(reveal);
+    } else {
+        popImg.onload = reveal;
+    }
     popName.textContent = card.querySelector(".productName").textContent.trim();
     popSize.textContent = card.querySelector(".productSize").textContent.trim();
     popDesc.textContent = card.querySelector(".productP").textContent.trim();
@@ -545,6 +577,13 @@ function openItem(card) {
 function closeItem() {
     itemPopup.classList.remove("show");
 }
+
+// decode the menu pictures once the page has loaded so the popup opens instantly
+window.addEventListener("load", () => {
+    document.querySelectorAll(".menuItemClass img").forEach(i => {
+        if (i.decode) i.decode().catch(() => {});
+    });
+});
 
 document.querySelectorAll(".menuMainBtn").forEach(btn => {
     const card = btn.closest(".menuItemClass");
