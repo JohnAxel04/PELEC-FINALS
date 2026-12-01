@@ -156,7 +156,7 @@
         top: calc(var(--t) * 732);
         width: calc(var(--t) * 147);
         height: calc(var(--t) * 110);
-        background: url("/images/logo.png") center / contain no-repeat;
+        background: url("images/logo.png") center / contain no-repeat;
     }
     #navItem li{
         display: flex;
@@ -591,9 +591,9 @@
         font-size: calc(var(--t) * 30);
     }
     .fa-brands{
-        width: calc(var(--t) * 31);
-        height: calc(var(--t) * 31);
-        background-color: #fff;
+        background: radial-gradient(circle closest-side, #fff 95%, transparent 96%);
+        width: 1em;
+        height: 1em;
         border: none;
         font-size: calc(var(--t) * 33);
     }
@@ -908,10 +908,10 @@
         width: 100%;
         text-align: center;
         font-family: "Anton", sans-serif;
-        font-size: calc(var(--t) * 40);
+        font-size: calc(var(--t) * 30);
         font-weight: 400;
-        letter-spacing: calc(var(--t) * 1.5);
-        line-height: calc(var(--t) * 48);
+        letter-spacing: calc(var(--t) * 1.2);
+        line-height: calc(var(--t) * 38);
         color: #B8953A;
         transform: translateY(calc(var(--t) * 600 * (1 - max(var(--cur, 0) - 1, 0))));
         opacity: max(var(--cur, 0) - 1, 0);
@@ -1051,6 +1051,10 @@
        ===================================================================== */
     #itemPopupCard{
         --base: calc(var(--t) * 0.85);
+    }
+    /* Fried Chicken popup: same size as the drinks popup */
+    #itemPopupCard[data-kind="chicken"]{
+        --base: calc(var(--t) * 0.75);
     }
 
     /* ================= HAMBURGER -> X (tablet, same look as phone) =================

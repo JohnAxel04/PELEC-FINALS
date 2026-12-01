@@ -551,6 +551,7 @@ function openItem(card) {
 
     // the chicken meal has its own layout, the 5 drinks share one
     itemPopupCard.dataset.kind = img.id === "chickenItem" ? "chicken" : "drink";
+    itemPopupCard.dataset.item = img.id;   // lets the CSS nudge each drink picture on its own
 
     // hide the old picture first, then show the new one only when it is ready
     // (before, the previous item's photo stayed on screen for a moment, then jumped to the right one)
@@ -561,10 +562,14 @@ function openItem(card) {
     popImg.src = img.currentSrc || img.src;
     if (popImg.decode) {
         popImg.decode().then(reveal).catch(reveal);
-    } else {
-        popImg.onload = reveal;
     }
+    popImg.onload = reveal;
+    popImg.onerror = reveal;
+    setTimeout(reveal, 1500);   // safety net: the picture is never left hidden
     popName.textContent = card.querySelector(".productName").textContent.trim();
+    // long names (e.g. Caramel Macchiato) get a smaller font in the popup so they never run into the price
+    if (popName.textContent.length > 14) itemPopupCard.dataset.long = "1";
+    else delete itemPopupCard.dataset.long;
     popSize.textContent = card.querySelector(".productSize").textContent.trim();
     popDesc.textContent = card.querySelector(".productP").textContent.trim();
     popPrice.textContent = card.querySelector(".price").textContent.trim();

@@ -502,11 +502,13 @@ footer {
     margin-top: 3rem;
 }
 .fa-brands{
-    background-color: white;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
+    /* the Facebook glyph is a circle with the "f" cut out; the white sits only behind it.
+       box = exactly the glyph size (1em) so no white ring sticks out */
+    background: radial-gradient(circle closest-side, #fff 95%, transparent 96%);
+    width: 1em;
+    height: 1em;
     font-size: 3.2rem;
+    line-height: 1;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -1056,7 +1058,8 @@ footer {
 #rateTitle{
     font-family: "anton";
     font-weight: 400;
-    font-size: 3rem;
+    font-size: 4.2rem;      /* was 3rem */
+    line-height: 1.1;
     text-align: center;
 }
 #rateSub,
@@ -1138,8 +1141,8 @@ footer {
 }
 #rateSubmit{
     align-self: center;
-    width: 9.6rem;
-    height: 3.6rem;
+    width: 12.5rem;                 /* same as the contact Submit (30% of its box) */
+    height: calc(var(--vh) * 5);    /* same as the contact Submit */
     margin-top: 2.4rem;
     background-color: #FFD447;
     border: none;
@@ -1156,7 +1159,7 @@ footer {
     position: absolute;
     top: 2.2rem;
     right: 2.4rem;
-    width: 4rem;
+    width: 6rem;            /* was 4rem - now the same size as the Talk to Us exit button */
     aspect-ratio: 1 / 1;
     border: none;
     outline: none;
@@ -1248,6 +1251,11 @@ footer {
     --bR: 46;  --bB: 61;   --bW: 140; --bH: 66;
 }
 
+/* long drink names (Caramel Macchiato): smaller name so it never touches the price */
+#itemPopupCard[data-long]{
+    --ns: 48;
+}
+
 #popImg{
     position: absolute;
     left: calc(var(--ix) * var(--pu));
@@ -1255,10 +1263,19 @@ footer {
     width: calc(var(--iw) * var(--pu));
     height: calc(var(--ih) * var(--pu));
     object-fit: contain;
-    transform: rotate(var(--rot));
+    transform: translate(var(--tx, 0%), var(--ty, 0%)) rotate(var(--rot)) scale(var(--sc, 1));
     filter: drop-shadow(0 calc(14 * var(--pu)) calc(14 * var(--pu)) rgba(0, 0, 0, 0.4));
     pointer-events: none;
 }
+/* ---- per-drink picture position (popup) ----
+   --tx / --ty move the picture (% of its own box: negative ty = up, positive tx = right)
+   --sc makes it bigger / smaller. Works on desktop, tablet and phone. */
+#itemPopupCard[data-item="yakuladeImg"]{ --tx: 0%;   --ty: -4%; }
+#itemPopupCard[data-item="dirtyImg"]{    --tx: 10%;  --ty: -3%; }
+#itemPopupCard[data-item="mochaImg"]{    --tx: 12%;  --ty: -3%; }
+#itemPopupCard[data-item="latteImg"]{    --tx: 10%;  --ty: -5%; --sc: 1.2; }
+#itemPopupCard[data-item="caramelImg"]{  --tx: 12%;  --ty: -3%; }
+
 #popNameRow{
     position: absolute;
     left: calc(var(--nx) * var(--pu));
@@ -1359,6 +1376,11 @@ footer {
     cursor: pointer;
     transition: background-color .25s ease, scale .25s ease;
 }
+#submitBtn,
+#rateSubmit{
+    cursor: pointer;
+    transition: background-color .25s ease, scale .25s ease;
+}
 #buttonMenu button{
     transition: background-color .2s ease, scale .2s ease, opacity .2s ease;
 }
@@ -1383,6 +1405,12 @@ footer {
         transform: scale(1.1);
         box-shadow: 0 .35em .8em rgba(0, 0, 0, .35);
     }
+    /* Submit buttons (Talk to Us + Rate Us): gold -> deeper gold + grow */
+    #submitBtn:hover,
+    #rateSubmit:hover{
+        background-color: #E0AC08;
+        scale: 1.1;
+    }
     /* exit buttons: yellow -> red */
     #exitButton:hover,
     #contactExitBtn:hover,
@@ -1405,6 +1433,8 @@ footer {
     transform: scale(.97);
     transition-duration: .1s;
 }
+#submitBtn:active,
+#rateSubmit:active,
 #exitButton:active,
 #contactExitBtn:active,
 #rateExitBtn:active,
@@ -1420,6 +1450,8 @@ footer {
 #navTalkMobile:focus-visible,
 #ttsButton:focus-visible,
 #rateButton:focus-visible,
+#submitBtn:focus-visible,
+#rateSubmit:focus-visible,
 #exitButton:focus-visible,
 #contactExitBtn:focus-visible,
 #rateExitBtn:focus-visible,
@@ -1436,7 +1468,7 @@ footer {
     #talkButton:active, #navTalkMobile:active, #ttsButton:active, #rateButton:active{
         transform: none;
     }
-    #exitButton, #contactExitBtn, #rateExitBtn, #buttonMenu button{
+    #exitButton, #contactExitBtn, #rateExitBtn, #buttonMenu button, #submitBtn, #rateSubmit{
         scale: none !important;
     }
 }
