@@ -621,3 +621,26 @@ popGotIt.addEventListener("click", closeItem);
 itemPopup.addEventListener("click", (e) => {
     if (e.target === itemPopup) closeItem();
 });
+
+/* =====================================================================
+   SMOOTH HERO SCALE
+   Sets --k (0 -> 1) on <html> while the window gets smaller, so the hero
+   (see "SMALL-WINDOW HERO" in style.css) grows gradually instead of
+   jumping. 0 = normal layout, 1 = full small-window layout.
+   Change the 4 numbers to start/finish the growing earlier or later.
+   ===================================================================== */
+(function () {
+    var W_START = 1400, W_END = 1134;   // width:  starts growing at 1400px, finished at 1134px
+    var H_START = 900,  H_END = 720;    // height: starts growing at 900px,  finished at 720px
+
+    function ramp(v, start, end) {      // 0 at "start" ... 1 at "end", eased
+        var t = Math.min(1, Math.max(0, (start - v) / (start - end)));
+        return t * t * (3 - 2 * t);     // smoothstep = soft start and soft finish
+    }
+    function update() {
+        var k = ramp(window.innerWidth, W_START, W_END) * ramp(window.innerHeight, H_START, H_END);
+        document.documentElement.style.setProperty("--k", k.toFixed(4));
+    }
+    update();
+    window.addEventListener("resize", update);
+})();

@@ -1524,17 +1524,23 @@ footer {
 }
 
 /* =====================================================================
-   SMALL-WINDOW HERO (only for windows about 1024-1150px wide and
-   560-720px tall, e.g. a not-maximized laptop browser).
-   Bigger left text + boxes, bigger food, background moved left like
-   in Figma. Any other window size keeps the normal layout.
-   - Change --hs to make the text bigger/smaller (1.2 = 20% bigger).
-   - Change the numbers in the @media line to change which sizes it covers.
+   SMALL-WINDOW HERO  (smooth version)
+   ---------------------------------------------------------------------
+   Before: everything jumped to the bigger layout the moment the window
+   crossed 1150px wide / 720px tall.
+   Now: --k goes smoothly from 0 (normal layout) to 1 (full small-window
+   layout) while the window shrinks, so the text, boxes, food and
+   background grow a little at a time. script.js sets --k on resize
+   (see "SMOOTH HERO SCALE" at the bottom of script.js, where the start
+   and end sizes can be changed).
+   - Change --hs-max to make the text bigger/smaller (1.2 = 20% bigger).
    ===================================================================== */
-@media (min-width: 1024px) and (max-width: 1150px) and (min-height: 560px) and (max-height: 720px) {
+@media (min-width: 1024px) {
 
     :root {
-        --hs: 1.2;          /* text + boxes size multiplier */
+        --k: 0;                                   /* 0 = normal, 1 = small-window (set by script.js) */
+        --hs-max: 1.2;
+        --hs: calc(1 + (var(--hs-max) - 1) * var(--k));
     }
 
     /* ---------- bigger text and boxes (left side) ---------- */
@@ -1557,7 +1563,7 @@ footer {
     }
 
     #h4Hightlight {
-        max-width: 82%;     /* a little wider so the bigger text still sits on 2 lines */
+        max-width: calc(65% + 17% * var(--k));    /* 65% -> 82% so the bigger text still sits on 2 lines */
         padding: 0 calc(1rem * var(--hs)) calc(1rem * var(--hs)) calc(2rem * var(--hs));
         border-bottom-left-radius: calc(1rem * var(--hs));
         border-bottom-right-radius: calc(1rem * var(--hs));
@@ -1586,17 +1592,17 @@ footer {
         font-size: calc(1.44rem * var(--hs));
     }
 
-    /* ---------- background: bigger and moved left (sauces under the text) ---------- */
+    /* ---------- background: grows and slides left (sauces under the text) ---------- */
     #bgPicture {
-        width: 135%;
+        width: calc(100% + 35% * var(--k));       /* 100% -> 135% */
         max-width: none;
         right: 0;
     }
 
-    /* ---------- food: bigger, fully inside the window ---------- */
+    /* ---------- food: grows and moves fully inside the window ---------- */
     #foodPicture {
-        width: 84rem;       /* was 70.5rem */
-        right: 1%;          /* was -2.5% (that cut it off) */
+        width: calc(70.5rem + 13.5rem * var(--k));   /* 70.5rem -> 84rem */
+        right: calc(-2.5% + 3.5% * var(--k));        /* -2.5% -> 1% */
         bottom: 9%;
     }
 }
