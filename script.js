@@ -335,31 +335,56 @@ if (window.innerWidth > 1023) {
         }
     });
 }
-function smoothScrollTo(target, duration = 1500) {
+let scrollRaf = null;
+let scrollTimer = null;
+
+function stopSmoothScroll() {
+    if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = null; }
+    if (scrollTimer) { clearTimeout(scrollTimer); scrollTimer = null; }
+}
+
+function smoothScrollTo(target, duration) {
+    stopSmoothScroll();                       // clicking another link while scrolling: stop the old scroll first
+
     const startPosition = window.scrollY;
-    const targetPosition = target.getBoundingClientRect().top + window.scrollY - 20;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const targetPosition = Math.min(
+        Math.max(target.getBoundingClientRect().top + window.scrollY - 20, 0),
+        maxScroll
+    );
     const distance = targetPosition - startPosition;
-    let startTime = null;
+    if (Math.abs(distance) < 2) return;
 
-    function animation(currentTime) {
-        if (startTime === null) startTime = currentTime;
+    // longer trips take a little longer, short trips stay quick (0.6s - 1.4s)
+    const time = duration || Math.min(1400, Math.max(600, Math.abs(distance) * 0.35));
 
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
+    // gentle ease in-out
+    const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-        const ease = progress < 0.5
-            ? 4 * progress * progress * progress
-            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+    let last = null;
+    let elapsed = 0;
 
-        window.scrollTo(0, startPosition + distance * ease);
+    function animation(now) {
+        if (last === null) last = now;
+        // a slow frame (busy phone / tablet) counts as at most ~1/30s, so the page
+        // never "catches up" with one big sudden jump
+        elapsed += Math.min(now - last, 34);
+        last = now;
 
-        if (progress < 1) {
-            requestAnimationFrame(animation);
-        }
+        const progress = Math.min(elapsed / time, 1);
+        window.scrollTo(0, startPosition + distance * ease(progress));
+
+        if (progress < 1) scrollRaf = requestAnimationFrame(animation);
+        else scrollRaf = null;
     }
 
-    requestAnimationFrame(animation);
+    scrollRaf = requestAnimationFrame(animation);
 }
+
+// the user grabs the page (wheel / touch / keys) -> let them take over
+["wheel", "touchstart", "keydown"].forEach(evt =>
+    window.addEventListener(evt, stopSmoothScroll, { passive: true })
+);
 
 document.querySelectorAll('#navItem a[href^="#"], #loc a[href^="#"]').forEach(link => {
     link.addEventListener("click", function(e) {
@@ -371,11 +396,22 @@ document.querySelectorAll('#navItem a[href^="#"], #loc a[href^="#"]').forEach(li
             return;
         }
 
-        // Otherwise, smoothly scroll to the section
         const target = document.querySelector(this.getAttribute("href"));
+        if (!target) return;
 
-        if (target) {
-            smoothScrollTo(target, 1500);
+        // tablet / phone: the hamburger panel is open. Let it slide away FIRST,
+        // then glide to the section (scrolling while the panel animates made the
+        // page stutter, then rush).  Desktop has no panel, so it starts right away.
+        const panelOpen = navBar && navBar.classList.contains("open");
+        if (panelOpen) {
+            setNav(false);
+            stopSmoothScroll();
+            scrollTimer = setTimeout(() => {
+                scrollTimer = null;
+                smoothScrollTo(target);
+            }, 380);                          // the panel closes in .4s (tablet.css)
+        } else {
+            smoothScrollTo(target);
         }
     });
 });
