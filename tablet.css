@@ -954,7 +954,7 @@
     }
 
     /* thank-you panels + error alert (both popups) */
-    .thanksBox{ gap: calc(var(--t) * 26); padding: calc(var(--t) * 24) 0 calc(var(--t) * 6); }
+    .thanksBox{ justify-content: center; gap: calc(var(--t) * 44); padding: calc(var(--t) * 24) 0 calc(var(--t) * 40); }   /* centered group: the Done button sits right under the card, not stuck at the bottom */
     .thanksIcon{ width: calc(var(--t) * 96); font-size: calc(var(--t) * 44); margin: calc(var(--t) * 24) 0 calc(var(--t) * 36); box-shadow: 0 0 0 calc(var(--t) * 12) rgba(255, 212, 71, .38), 0 0 0 calc(var(--t) * 24) rgba(255, 212, 71, .18); }
     .thanksTitle{ font-size: calc(var(--t) * 56); }
     .thanksText{ font-size: calc(var(--t) * 21); margin-top: calc(var(--t) * 10); max-width: 100%; }
