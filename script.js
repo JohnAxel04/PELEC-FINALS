@@ -7,6 +7,61 @@
    - Talk to Us popup + Rate Us popup
    ====================================================================== */
 
+/* ======================= SCROLL ANIMATIONS =======================
+   Pieces tagged data-reveal="..." in index.html (styles: reveal.css)
+   glide into place every time they scroll into view, and reset once they
+   are fully out of view - so they play again when you scroll back.        */
+(function () {
+    const root = document.documentElement;
+    const items = Array.from(document.querySelectorAll("[data-reveal]"));
+    window.__revealReady = true;               // tells the safety timer in <head> we started
+
+    // animations switched off: nothing was hidden, just clean up
+    if (!root.classList.contains("revealOn")) {
+        items.forEach(el => el.removeAttribute("data-reveal"));
+        return;
+    }
+
+    // Distance from the top of the PAGE to the top of an element.
+    // offsetTop ignores translate/scale, so the animation itself can never
+    // confuse this check (which is what made it flicker / not trigger before).
+    function pageTop(el) {
+        let y = 0;
+        for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+        return y;
+    }
+
+    let queued = false;
+    function check() {
+        queued = false;
+        const vh = window.innerHeight;
+        const scroll = window.scrollY;
+        items.forEach(el => {
+            if (el.offsetParent === null) return;          // not displayed right now
+            const top = pageTop(el) - scroll;
+            const bottom = top + el.offsetHeight;
+            const shown = el.classList.contains("revealed");
+            if (!shown && top < vh * 0.92 && bottom > 0) {
+                el.classList.add("revealed");              // came into view -> play
+            } else if (shown && (top > vh || bottom < 0)) {
+                el.classList.remove("revealed");           // fully out of view -> reset, ready to play again
+            }
+        });
+    }
+    function queueCheck() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(check);
+    }
+
+    window.addEventListener("scroll", queueCheck, { passive: true });
+    window.addEventListener("resize", queueCheck);
+    window.addEventListener("orientationchange", queueCheck);
+    window.addEventListener("load", queueCheck);   // pictures loading can move things
+    queueCheck();
+})();
+
+
 const carousel = document.querySelector("#carousel");
 
 if (carousel) {
@@ -366,17 +421,56 @@ const contactFields = [
     document.getElementById("messageContainer")
 ];
 
+/* ---- error alert (red message at the top of the popup) ---- */
+const alertTimers = new Map();
+function hideAlert(el) {
+    el.hidden = true;
+    clearTimeout(alertTimers.get(el));
+}
+function showAlert(el, title, problems) {
+    el.innerHTML = "";
+    const icon = document.createElement("i");
+    icon.className = "fa-solid fa-triangle-exclamation";
+    const body = document.createElement("div");
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+    body.appendChild(heading);
+    if (problems.length) {
+        const list = document.createElement("ul");
+        problems.forEach(text => {
+            const li = document.createElement("li");
+            li.textContent = text;
+            list.appendChild(li);
+        });
+        body.appendChild(list);
+    }
+    el.append(icon, body);
+    el.hidden = false;
+    el.style.animation = "none";          // restart the pop-in
+    void el.offsetWidth;
+    el.style.animation = "";
+    clearTimeout(alertTimers.get(el));
+    alertTimers.set(el, setTimeout(() => hideAlert(el), 6000));
+}
+document.querySelectorAll(".formAlert").forEach(el => el.addEventListener("click", () => hideAlert(el)));
+
+const contactAlert = document.getElementById("contactAlert");
+const contactThanksName = document.getElementById("contactThanksName");
+const contactThanksEmail = document.getElementById("contactThanksEmail");
 const contactBox = document.getElementById("centerContainer");
 const contactThanksText = document.getElementById("contactThanksText");
 const contactThanksDone = document.getElementById("contactThanksDone");
 
 function openContact() {
     contactBox.classList.remove("sent");   // always start on the form
+    hideAlert(contactAlert);
+    contactFields.forEach(f => f.classList.remove("invalid"));
     contactDiv.classList.add("show");
 }
 
 function closeContact() {
     contactDiv.classList.remove("show");
+    hideAlert(contactAlert);
 }
 
 // both Talk to Us buttons open the same form
@@ -391,19 +485,32 @@ contactDiv.addEventListener("click", (e) => {
 
 // remove the red outline once the person starts typing again
 contactFields.forEach(field => {
-    field.addEventListener("input", () => field.classList.remove("invalid"));
+    field.addEventListener("input", () => {
+        field.classList.remove("invalid");
+        if (!contactFields.some(f => f.classList.contains("invalid"))) hideAlert(contactAlert);
+    });
 });
 
 contactSubmit.addEventListener("click", () => {
-    let allGood = true;
+    // check every field and collect WHAT is wrong so we can tell the person
+    const missingText = ["Your name is missing.", "Your email address is missing.", "Your message is empty."];
+    const problems = [];
 
-    contactFields.forEach(field => {
-        const ok = field.value.trim() !== "" && field.checkValidity();
-        field.classList.toggle("invalid", !ok);
-        if (!ok) allGood = false;
+    contactFields.forEach((field, i) => {
+        const value = field.value.trim();
+        let problem = "";
+        if (value === "") problem = missingText[i];
+        else if (!field.checkValidity()) problem = "That email address doesn't look right (example: name@email.com).";
+        field.classList.toggle("invalid", problem !== "");
+        if (problem) problems.push(problem);
     });
 
-    if (!allGood) return;
+    if (problems.length) {
+        showAlert(contactAlert, "We can't send your message yet:", problems);
+        contactFields.find(f => f.classList.contains("invalid")).focus();
+        return;
+    }
+    hideAlert(contactAlert);
 
     console.log({
         name: contactFields[0].value.trim(),
@@ -415,7 +522,9 @@ contactSubmit.addEventListener("click", () => {
     const sentName = contactFields[0].value.trim();
     const sentEmail = contactFields[1].value.trim();
     contactThanksText.textContent =
-        "Salamat, " + sentName + "! We got your message and will reply to " + sentEmail + " soon.";
+        "Salamat, " + sentName + "! We got your message and will get back to you soon.";
+    contactThanksName.textContent = sentName;
+    contactThanksEmail.textContent = sentEmail;
     contactFields.forEach(field => (field.value = ""));
     contactBox.classList.add("sent");
     contactThanksDone.focus({ preventScroll: true });
@@ -440,6 +549,8 @@ function paintStars(count) {
     });
 }
 
+const rateAlert = document.getElementById("rateAlert");
+const rateThanksScore = document.getElementById("rateThanksScore");
 const rateBox = document.getElementById("rateContainer");
 const rateThanksStars = document.getElementById("rateThanksStars");
 const rateThanksText = document.getElementById("rateThanksText");
@@ -447,11 +558,13 @@ const rateThanksDone = document.getElementById("rateThanksDone");
 
 function openRate() {
     rateBox.classList.remove("sent");   // always start on the form
+    hideAlert(rateAlert);
     rateDiv.classList.add("show");
 }
 
 function closeRate() {
     rateDiv.classList.remove("show");
+    hideAlert(rateAlert);
 }
 
 rateButton.addEventListener("click", openRate);
@@ -467,6 +580,7 @@ rateStarBtns.forEach((btn, i) => {
     btn.addEventListener("click", () => {
         rating = i + 1;
         paintStars(rating);
+        hideAlert(rateAlert);
     });
 });
 rateStarsBox.addEventListener("mouseleave", () => paintStars(rating));
@@ -477,6 +591,7 @@ rateSubmit.addEventListener("click", () => {
         rateStarsBox.classList.remove("shake");
         void rateStarsBox.offsetWidth; // restarts the animation
         rateStarsBox.classList.add("shake");
+        showAlert(rateAlert, "Please choose a star rating first:", ["Tap 1 to 5 stars to tell us how we did."]);
         return;
     }
 
@@ -488,6 +603,7 @@ rateSubmit.addEventListener("click", () => {
     console.log(feedback); // replace with your real submit (form service, backend, etc.)
 
     // build the thank-you panel (stars they picked + a message)
+    hideAlert(rateAlert);
     const sentName = feedback.name;
     rateThanksStars.innerHTML = "";
     for (let i = 0; i < 5; i++) {
@@ -497,8 +613,8 @@ rateSubmit.addEventListener("click", () => {
     }
     rateThanksText.textContent =
         (sentName ? "Salamat, " + sentName + "! " : "Salamat! ") +
-        "Thanks for rating us " + feedback.rating + (feedback.rating === 1 ? " star" : " stars") +
-        ". Your feedback helps us serve you better.";
+        "Thanks for taking the time to rate us. Your feedback helps us serve you better.";
+    rateThanksScore.textContent = feedback.rating + " out of 5";
 
     // reset the form, then show the thank-you panel
     rating = 0;
@@ -536,7 +652,15 @@ function setNav(open) {
 if (hamburger) {
     hamburger.addEventListener("click", (e) => {
         e.stopPropagation();
-        setNav(!navBar.classList.contains("open"));
+        const closing = navBar.classList.contains("open");
+        if (closing) {
+            // clicking the X: pop the yellow circle behind it while the panel closes
+            hamburger.classList.remove("tap");
+            void hamburger.offsetWidth;          // restart the animation
+            hamburger.classList.add("tap");
+            setTimeout(() => hamburger.classList.remove("tap"), 550);
+        }
+        setNav(!closing);
     });
 } else {
     console.warn('The hamburger button (id="hamburger") is missing from the nav in index.html');

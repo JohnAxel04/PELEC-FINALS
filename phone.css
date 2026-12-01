@@ -39,12 +39,6 @@
         position: relative;
         z-index: 9999;               /* above the slide-in panel */
     }
-    #navBar.open #hamburger{
-        background: #F5C542;         /* yellow square so the X stands out */
-    }
-    #navBar.open #hamburger span{
-        background: #302000;         /* dark X lines */
-    }
 
     /* ============================ NAV / HAMBURGER ============================ */
     #navBar{
@@ -62,27 +56,15 @@
         height: calc(var(--p) * 34);
         margin-top: 0;
     }
+    /* phone sizes for the hamburger / X / circle (the circle itself is in tablet.css) */
     #hamburger{
-        transition: height .3s ease, border-radius .3s ease, background-color .25s ease, box-shadow .25s ease;
+        --hb-h: calc(var(--p) * 34);
+        --hb-bar: calc(var(--p) * 4);
+        --hb-circle: calc(var(--p) * 52);
+        --hb-x: calc(var(--p) * 28);
     }
-    #navBar.open #hamburger{
-        height: calc(var(--p) * 44);          /* same as width, so it is a real circle */
-        border-radius: 50%;
-    }
-    #navBar.open #hamburger span{
-        width: calc(var(--p) * 28);
-    }
-    #navBar.open #hamburger span:nth-child(1){
-        transform: translateY(calc(var(--p) * 20)) rotate(40deg);
-    }
-    #navBar.open #hamburger span:nth-child(3){
-        transform: translateY(calc(var(--p) * -20)) rotate(-40deg);
-    }
-
-    #navBar.open #hamburger:hover,
-    #navBar.open #hamburger:active{
-        background: #FFD65A;
-        box-shadow: 0 0 0 calc(var(--p) * 10) #FFD65A, 0 calc(var(--p) * 4) calc(var(--p) * 12) rgba(0, 0, 0, 0.35);
+    #hamburger span{
+        border-radius: calc(var(--p) * 2);
     }
     /* the slide-in panel */
     #navItem{
@@ -873,13 +855,19 @@
         right: calc(var(--p) * 18);
     }
 
-    /* thank-you panels (both popups) */
-    .thanksBox{ padding: calc(var(--p) * 30) 0 calc(var(--p) * 14); }
-    .thanksIcon{ width: calc(var(--p) * 68); font-size: calc(var(--p) * 30); margin-bottom: calc(var(--p) * 16); }
+    /* thank-you panels + error alert (both popups) */
+    .thanksBox{ gap: calc(var(--p) * 16); padding: calc(var(--p) * 14) 0 calc(var(--p) * 6); }
+    .thanksIcon{ width: calc(var(--p) * 60); font-size: calc(var(--p) * 28); margin: calc(var(--p) * 12) 0 calc(var(--p) * 22); box-shadow: 0 0 0 calc(var(--p) * 7) rgba(255, 212, 71, .38), 0 0 0 calc(var(--p) * 14) rgba(255, 212, 71, .18); }
     .thanksTitle{ font-size: calc(var(--p) * 32); }
-    .thanksStars{ font-size: calc(var(--p) * 22); gap: calc(var(--p) * 6); margin-top: calc(var(--p) * 10); }
-    .thanksText{ font-size: calc(var(--p) * 14); margin-top: calc(var(--p) * 10); max-width: 100%; }
-    .thanksDone{ font-size: calc(var(--p) * 16); min-width: calc(var(--p) * 120); padding: calc(var(--p) * 10) calc(var(--p) * 28); margin-top: calc(var(--p) * 20); }
+    .thanksText{ font-size: calc(var(--p) * 14); margin-top: calc(var(--p) * 6); max-width: 100%; }
+    .thanksCard{ padding: calc(var(--p) * 10) calc(var(--p) * 14); border-radius: calc(var(--p) * 10); }
+    .thanksCardLabel{ font-size: calc(var(--p) * 11); margin-bottom: calc(var(--p) * 6); }
+    .thanksRow{ font-size: calc(var(--p) * 14); gap: calc(var(--p) * 6); }
+    .thanksRow i{ width: calc(var(--p) * 24); font-size: calc(var(--p) * 11); }
+    .thanksStars{ font-size: calc(var(--p) * 24); gap: calc(var(--p) * 6); }
+    .thanksScore{ font-size: calc(var(--p) * 14); }
+    .thanksDone{ font-size: calc(var(--p) * 16); min-width: calc(var(--p) * 120); padding: calc(var(--p) * 10) calc(var(--p) * 28); margin-top: 0; }
+    .formAlert{ top: calc(var(--p) * 14); font-size: calc(var(--p) * 14); padding: calc(var(--p) * 10) calc(var(--p) * 14); border-radius: calc(var(--p) * 10); gap: calc(var(--p) * 6); max-width: 92%; }
 
     /* Rate Us */
     #rateContainer{

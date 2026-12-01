@@ -76,31 +76,11 @@
     #hamburger span{
         display: block;
         width: 100%;
-        height: calc(var(--t) * 5);
+        height: var(--hb-bar);
         border-radius: calc(var(--t) * 3);
         background: #5B3D0D;
         transition: transform .4s ease, opacity .2s ease, width .4s ease, background-color .4s ease;
     }
-    /* open state: yellow chip with a dark X, easy to spot */
-    #navBar.open #hamburger{
-        background: #F5C542;
-        border-radius: calc(var(--t) * 10);
-        box-shadow: 0 0 0 calc(var(--t) * 12) #F5C542;   /* makes the chip bigger than the button */
-    }
-    #navBar.open #hamburger span{
-        width: calc(var(--t) * 44);
-        background: #302000;
-    }
-    #navBar.open #hamburger span:nth-child(1){
-        transform: translateY(calc(var(--t) * 24.5)) rotate(40deg);
-    }
-    #navBar.open #hamburger span:nth-child(2){
-        opacity: 0;
-    }
-    #navBar.open #hamburger span:nth-child(3){
-        transform: translateY(calc(var(--t) * -24.5)) rotate(-40deg);
-    }
-
     /* dark layer over the page while the panel is open (click it to close) */
     #navBar::after{
         content: "";
@@ -973,13 +953,19 @@
         right: calc(var(--t) * 39);
     }
 
-    /* thank-you panels (both popups) */
-    .thanksBox{ padding: calc(var(--t) * 10) 0 calc(var(--t) * 40); }
-    .thanksIcon{ width: calc(var(--t) * 110); font-size: calc(var(--t) * 50); margin-bottom: calc(var(--t) * 24); }
-    .thanksTitle{ font-size: calc(var(--t) * 58); }
-    .thanksStars{ font-size: calc(var(--t) * 34); gap: calc(var(--t) * 8); margin-top: calc(var(--t) * 14); }
-    .thanksText{ font-size: calc(var(--t) * 22); margin-top: calc(var(--t) * 16); }
-    .thanksDone{ font-size: calc(var(--t) * 24); min-width: calc(var(--t) * 170); padding: calc(var(--t) * 14) calc(var(--t) * 40); margin-top: calc(var(--t) * 30); }
+    /* thank-you panels + error alert (both popups) */
+    .thanksBox{ gap: calc(var(--t) * 26); padding: calc(var(--t) * 24) 0 calc(var(--t) * 6); }
+    .thanksIcon{ width: calc(var(--t) * 96); font-size: calc(var(--t) * 44); margin: calc(var(--t) * 24) 0 calc(var(--t) * 36); box-shadow: 0 0 0 calc(var(--t) * 12) rgba(255, 212, 71, .38), 0 0 0 calc(var(--t) * 24) rgba(255, 212, 71, .18); }
+    .thanksTitle{ font-size: calc(var(--t) * 56); }
+    .thanksText{ font-size: calc(var(--t) * 21); margin-top: calc(var(--t) * 10); max-width: 100%; }
+    .thanksCard{ padding: calc(var(--t) * 16) calc(var(--t) * 22); border-radius: calc(var(--t) * 16); }
+    .thanksCardLabel{ font-size: calc(var(--t) * 16); margin-bottom: calc(var(--t) * 10); }
+    .thanksRow{ font-size: calc(var(--t) * 21); gap: calc(var(--t) * 10); }
+    .thanksRow i{ width: calc(var(--t) * 34); font-size: calc(var(--t) * 16); }
+    .thanksStars{ font-size: calc(var(--t) * 34); gap: calc(var(--t) * 10); }
+    .thanksScore{ font-size: calc(var(--t) * 21); }
+    .thanksDone{ font-size: calc(var(--t) * 24); min-width: calc(var(--t) * 170); padding: calc(var(--t) * 14) calc(var(--t) * 40); margin-top: 0; }
+    .formAlert{ top: calc(var(--t) * 24); font-size: calc(var(--t) * 21); padding: calc(var(--t) * 16) calc(var(--t) * 22); border-radius: calc(var(--t) * 16); gap: calc(var(--t) * 10); max-width: 92%; }
 
     /* Rate Us */
     #rateContainer{
@@ -1065,38 +1051,67 @@
         --base: calc(var(--t) * 0.75);
     }
 
-    /* ================= HAMBURGER -> X (tablet, same look as phone) =================
-       The X used to sit BEHIND the slide-in panel, so it was hidden.
-       Now it is above the panel and turns into a yellow circle like the phone.
-       (phone.css has its own sizes for under 600px.)
-       ================================================================================ */
+    /* ============================ HAMBURGER -> X ============================
+       Closed : three bars, no circle.
+       Open   : just a yellow X (no circle) - it sits on the dark panel.
+       Click the X to close: a yellow circle pops in behind it for a moment
+       (the circle is the button's ::before) while the panel slides away.
+       The button never changes size, so nothing around it moves.
+       phone.css only changes the sizes (the --hb-* values).
+       ====================================================================== */
     #hamburger{
-        z-index: 9999;               /* above the slide-in panel */
-        transition: height .3s ease, margin-top .3s ease, border-radius .3s ease,
-                    background-color .25s ease, box-shadow .25s ease;
+        --hb-h: calc(var(--t) * 54);        /* button height (the 3 bars)   */
+        --hb-bar: calc(var(--t) * 5);       /* thickness of one bar         */
+        --hb-circle: calc(var(--t) * 84);   /* the circle shown on click    */
+        --hb-x: calc(var(--t) * 40);        /* width of the X lines         */
+        z-index: 9999;                      /* above the slide-in panel     */
+        -webkit-tap-highlight-color: transparent;
     }
-    @media (min-width: 600px){
-        #navBar.open #hamburger{
-            height: calc(var(--t) * 71);                 /* same as width = a real circle */
-            margin-top: calc(var(--t) * 36.5);           /* keeps the center where the bars were */
-            border-radius: 50%;
-            background: #F5C542;
-            box-shadow: 0 0 0 calc(var(--t) * 8) #F5C542;
-        }
-        #navBar.open #hamburger span{
-            width: calc(var(--t) * 40);
-            background: #302000;
-        }
-        #navBar.open #hamburger span:nth-child(1){
-            transform: translateY(calc(var(--t) * 33)) rotate(40deg);
-        }
-        #navBar.open #hamburger span:nth-child(3){
-            transform: translateY(calc(var(--t) * -33)) rotate(-40deg);
-        }
-        #navBar.open #hamburger:hover,
-        #navBar.open #hamburger:active{
-            background: #FFD65A;
-            box-shadow: 0 0 0 calc(var(--t) * 10) #FFD65A, 0 calc(var(--t) * 4) calc(var(--t) * 12) rgba(0, 0, 0, 0.35);
-        }
+    #hamburger::before{
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: var(--hb-circle);
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        background: #F5C542;
+        translate: -50% -50%;
+        scale: 0;                            /* no circle until the X is clicked */
+        opacity: 0;
+        z-index: -1;                         /* behind the bars */
+        pointer-events: none;
+        transition: scale .25s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease;
+    }
+    #navBar.open #hamburger span{
+        width: var(--hb-x);
+        background: #F5C542;                 /* yellow X, visible on the dark panel */
+    }
+    #navBar.open #hamburger span:nth-child(1){
+        transform: translateY(calc((var(--hb-h) - var(--hb-bar)) / 2)) rotate(40deg);
+    }
+    #navBar.open #hamburger span:nth-child(2){
+        opacity: 0;
+    }
+    #navBar.open #hamburger span:nth-child(3){
+        transform: translateY(calc((var(--hb-h) - var(--hb-bar)) / -2)) rotate(-40deg);
+    }
+
+    /* the circle: while the X is pressed, and a quick pop when it is clicked */
+    #navBar.open #hamburger:active::before{
+        scale: 1;
+        opacity: 1;
+    }
+    #navBar.open #hamburger:active span,
+    #navBar #hamburger.tap span{
+        background: #302000;                 /* dark X on the yellow circle */
+    }
+    #hamburger.tap::before{
+        animation: hamburgerPop .5s cubic-bezier(.34, 1.56, .64, 1) both;
+    }
+    @keyframes hamburgerPop{
+        0%   { scale: 0;   opacity: 1; }
+        55%  { scale: 1;   opacity: 1; }
+        100% { scale: 1.1; opacity: 0; }
     }
 }

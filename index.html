@@ -8,6 +8,21 @@
     <link rel="stylesheet" href="tablet.css">
     <link rel="stylesheet" href="phone.css">
     <link rel="stylesheet" href="intro.css">
+    <link rel="stylesheet" href="reveal.css">
+    <!-- scroll animations: hides the tagged pieces until they scroll into view (see reveal.css) -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            // set to true if you want the animations OFF for visitors whose device asks for less motion
+            var RESPECT_REDUCED_MOTION = false;
+            var calm = RESPECT_REDUCED_MOTION && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (calm) return;                                           // nothing hidden, nothing animated
+            root.classList.add("revealOn");
+            setTimeout(function () {   // safety: if script.js never started, show everything
+                if (!window.__revealReady) root.classList.remove("revealOn");
+            }, 4000);
+        })();
+    </script>
     <!-- opening animation: hides the hero pieces now, plays the intro once the page has loaded -->
     <script>
         (function () {
@@ -102,20 +117,20 @@
         <div id="aboutSection">
             <div id="topaboutSection">
                 <div id="aboutHeader">
-                    <h3>About Us</h3>
-                    <h1>The Story Behind the Flavor</h1>
-                    <h5>Our passion for crispy chicken and great service.</h5>
+                    <h3 data-reveal="down">About Us</h3>
+                    <h1 data-reveal="left" data-rv-d="1">The Story Behind the Flavor</h1>
+                    <h5 data-reveal="right" data-rv-d="2">Our passion for crispy chicken and great service.</h5>
                 </div>
                 <div id="aboutMiddle">
-                    <div style="width: 47%;" id="mainLogoContainer">
+                    <div style="width: 47%;" id="mainLogoContainer" data-reveal="left">
                         <img id="mainLogo" src="images/logo.png" alt="">
                     </div>
                     <div id="rightaboutMiddle">
-                        <div>
+                        <div data-reveal="right">
                             <h3>Our History</h3>
                             <p>Bespren Johny’s began during the pandemic as NOD (Nurse on Du-tea), a homemade milk tea business. As it grew, the shop expanded into serving affordable and delicious meals, becoming the food business it is today.</p>
                         </div>
-                        <div>
+                        <div data-reveal="right" data-rv-d="2">
                             <h3>Our Mission</h3>
                             <p>To serve quality and affordable food, bring happiness to every customer, and show that even small acts of kindness and thoughtful compliments can make a big difference.</p>
                         </div>
@@ -128,20 +143,20 @@
                     <button type="button" id="aboutNext" aria-label="Next picture">
                         <svg viewBox="0 0 12 44" fill="none"><path d="M10.5 1C8 12 3 17 1.5 22C3 27 8 32 10.5 43" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
                     </button>
-                    <div id="aboutPicture" data-slide="0">
+                    <div id="aboutPicture" data-slide="0" data-reveal="up">
                         <img src="images/ownerPc.jpg" alt="">
                         <img src="images/storePc.png" alt="">
                     </div>
                 </div>
-                <hr id="divider">
+                <hr id="divider" data-reveal="line">
             </div>
             <div id="bottomaboutSection">
                 <div id="customerReview">
-                    <h3>What Our Customer Say </h3>
-                    <h1>Loved by Our Customers</h1>
-                    <h5>Real feedback from people who love our food.</h5>
+                    <h3 data-reveal="down">What Our Customer Say </h3>
+                    <h1 data-reveal="left" data-rv-d="1">Loved by Our Customers</h1>
+                    <h5 data-reveal="right" data-rv-d="2">Real feedback from people who love our food.</h5>
                 </div>
-                <div id="customerReviewMiddle">
+                <div id="customerReviewMiddle" data-reveal="zoom">
                     <h2>4.6 out of 5</h2>
                     <div id="starContainer">
                         <i class="fa-regular fa-star"></i>
@@ -152,7 +167,7 @@
                     </div>
                     <button id="rateButton">Rate Us</button>
                 </div>
-                <div id="carousel">
+                <div id="carousel" data-reveal="up" data-rv-d="2">
                     <div class="commentBox">
                         <div class="commentBoxTop">
                             <h2>Yuki</h2>
@@ -343,8 +358,8 @@
             </svg>
             <div id="upperFooter">
                 <div id="upperFooterLeft">
-                    <img src="images/logo.png" alt="">
-                    <div id="upperFooterLeftBottom">
+                    <img src="images/logo.png" alt="" data-reveal="left">
+                    <div id="upperFooterLeftBottom" data-reveal="left" data-rv-d="2">
                         <h2>Contact Us</h2>
                         <ul>
                             <li><i style="color: #25D366;" class="fa-solid fa-phone"></i></li>
@@ -355,14 +370,14 @@
                     
                 </div>
                 <div id="upperFooterRight">
-                    <h2>Visit Us</h2>
-                    <p id="visitText">Better living subdivision Brgy. Isabang, Lucena City , Quezon, Philippines 4301</p>
-                    <h2>Opening Hours</h2>
-                    <p id="timeText">8:00am - 5:00pm <em>Monday - Saturday</em></p>
+                    <h2 data-reveal="right">Visit Us</h2>
+                    <p id="visitText" data-reveal="right" data-rv-d="1">Better living subdivision Brgy. Isabang, Lucena City , Quezon, Philippines 4301</p>
+                    <h2 data-reveal="right" data-rv-d="2">Opening Hours</h2>
+                    <p id="timeText" data-reveal="right" data-rv-d="3">8:00am - 5:00pm <em>Monday - Saturday</em></p>
                     <Button id="ttsButton">Talk To Us</Button>
                 </div>
             </div>
-            <div id="bottomFooter">
+            <div id="bottomFooter" data-reveal="up">
                 <h2>Quick Menu</h2>
                 <hr id="firsthr">
                 <ul>
@@ -505,6 +520,7 @@
         </div>
     </div>
     <div id="contactDiv">
+        <div class="formAlert" id="contactAlert" role="alert" hidden></div>
         <div id="centerContainer">
             <button id="contactExitBtn">
                 <img src="images/curve-arrow-svgrepo-com-removebg-preview.png" alt="">
@@ -520,14 +536,22 @@
 
             <!-- shown after a successful submit (the form above is hidden) -->
             <div class="thanksBox" id="contactThanks" role="status" aria-live="polite">
-                <div class="thanksIcon"><i class="fa-solid fa-check"></i></div>
-                <h2 class="thanksTitle">Thank You!</h2>
-                <div class="thanksText" id="contactThanksText">We got your message and will get back to you soon.</div>
+                <div class="thanksTop">
+                    <div class="thanksIcon"><i class="fa-solid fa-check"></i></div>
+                    <h2 class="thanksTitle">Thank You!</h2>
+                    <div class="thanksText" id="contactThanksText">We got your message and will get back to you soon.</div>
+                </div>
+                <div class="thanksCard">
+                    <div class="thanksCardLabel">Message sent by</div>
+                    <div class="thanksRow"><i class="fa-regular fa-user"></i><span id="contactThanksName"></span></div>
+                    <div class="thanksRow"><i class="fa-regular fa-envelope"></i><span id="contactThanksEmail"></span></div>
+                </div>
                 <button type="button" class="thanksDone" id="contactThanksDone">Done</button>
             </div>
         </div>
     </div>
     <div id="rateDiv">
+        <div class="formAlert" id="rateAlert" role="alert" hidden></div>
         <div id="rateContainer" role="dialog" aria-modal="true" aria-labelledby="rateTitle">
             <button id="rateExitBtn" type="button" aria-label="Close">
                 <img src="images/curve-arrow-svgrepo-com-removebg-preview.png" alt="">
@@ -552,10 +576,16 @@
 
             <!-- shown after a successful submit (the form above is hidden) -->
             <div class="thanksBox" id="rateThanks" role="status" aria-live="polite">
-                <div class="thanksIcon"><i class="fa-solid fa-heart"></i></div>
-                <h2 class="thanksTitle">Thank You!</h2>
-                <div class="thanksStars" id="rateThanksStars" aria-hidden="true"></div>
-                <div class="thanksText" id="rateThanksText">Your feedback helps us improve.</div>
+                <div class="thanksTop">
+                    <div class="thanksIcon"><i class="fa-solid fa-heart"></i></div>
+                    <h2 class="thanksTitle">Thank You!</h2>
+                    <div class="thanksText" id="rateThanksText">Your feedback helps us improve.</div>
+                </div>
+                <div class="thanksCard thanksCardCenter">
+                    <div class="thanksCardLabel">Your rating</div>
+                    <div class="thanksStars" id="rateThanksStars" aria-hidden="true"></div>
+                    <div class="thanksScore" id="rateThanksScore"></div>
+                </div>
                 <button type="button" class="thanksDone" id="rateThanksDone">Done</button>
             </div>
         </div>

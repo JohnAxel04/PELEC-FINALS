@@ -1,0 +1,74 @@
+/* =====================================================================
+   SCROLL ANIMATIONS  (items slide / rise in as you scroll down the page)
+   ---------------------------------------------------------------------
+   How it works
+     - index.html puts  data-reveal="left | right | up | down | zoom | line"
+       on the pieces that should animate (and data-rv-d="1|2|3" for a
+       small stagger delay).
+     - a tiny script in <head> adds the class "revealOn" to <html>,
+       which hides those pieces.
+     - script.js checks the scroll position: when a piece comes into view
+       it gets the class "revealed" and glides to its normal place; when it
+       is completely out of view the class is removed again, so it plays
+       AGAIN the next time you scroll to it (up or down).
+     - works the same on desktop, tablet and phone.
+
+   It only uses the separate CSS properties  translate / scale / opacity
+   (never "transform"), so it can't fight with any existing transform or
+   animation (the review carousel, buttons, etc.).
+
+   To tweak: change --rv-ease / --rv-time, or the distances below.
+   ===================================================================== */
+
+:root{
+    --rv-ease: cubic-bezier(.22, 1, .36, 1);   /* fast start, soft landing */
+    --rv-time: 1s;
+}
+
+/* ---------- stagger (set with data-rv-d="1|2|3") ---------- */
+[data-rv-d="1"]{ --rv-delay: .12s; }
+[data-rv-d="2"]{ --rv-delay: .24s; }
+[data-rv-d="3"]{ --rv-delay: .36s; }
+
+/* ---------- 1. the animation itself (while data-reveal is on) ---------- */
+/* !important: some of these elements already have their own "transition"
+   (hover effects) - it is only overridden for the second or so of the reveal */
+html.revealOn [data-reveal]{
+    transition:
+        opacity var(--rv-time) var(--rv-ease) var(--rv-delay, 0s),
+        translate var(--rv-time) var(--rv-ease) var(--rv-delay, 0s),
+        scale var(--rv-time) var(--rv-ease) var(--rv-delay, 0s) !important;
+}
+
+/* ---------- 2. the hidden start positions ----------
+   Sideways distances are a % of the item's own width, so the item is always
+   partly on screen and the browser can still tell when it scrolls into view. */
+html.revealOn [data-reveal]:not(.revealed){
+    opacity: 0;
+}
+html.revealOn [data-reveal="left"]:not(.revealed){
+    translate: -45% 0;                /* flies in from the left */
+}
+html.revealOn [data-reveal="right"]:not(.revealed){
+    translate: 45% 0;                 /* flies in from the right */
+}
+html.revealOn [data-reveal="up"]:not(.revealed){
+    translate: 0 3.5rem;              /* rises from below */
+}
+html.revealOn [data-reveal="down"]:not(.revealed){
+    translate: 0 -2.5rem;             /* drops from above */
+}
+html.revealOn [data-reveal="zoom"]:not(.revealed){
+    translate: 0 2rem;                /* grows in */
+    scale: .86;
+}
+html.revealOn [data-reveal="line"]:not(.revealed){
+    scale: 0 1;                       /* a line that draws out from the middle */
+}
+
+/* phones: a little less travel so it feels snappy on a small screen */
+@media (max-width: 599px){
+    html.revealOn [data-reveal="left"]:not(.revealed){ translate: -32% 0; }
+    html.revealOn [data-reveal="right"]:not(.revealed){ translate: 32% 0; }
+    html.revealOn [data-reveal="up"]:not(.revealed){ translate: 0 2.5rem; }
+}
