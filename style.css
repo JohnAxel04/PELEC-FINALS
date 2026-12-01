@@ -44,8 +44,8 @@ body{
 }
 #heroSection{
     width: 100%;
-    height: 100vh;
-    height: 100dvh;
+    height: min(100vh, 90rem);
+    height: min(100dvh, 90rem); /* capped at 900px so it doesn't stretch on tall windows */
     min-height: 60rem; /* hero content never gets squashed on short, wide screens */
     background: transparent;
     position: relative;
@@ -1521,4 +1521,82 @@ footer {
 }
 @media (prefers-reduced-motion: reduce){
     #mainBtnDiv.clicked{ animation: none !important; }
+}
+
+/* =====================================================================
+   SMALL-WINDOW HERO (only for windows about 1024-1150px wide and
+   560-720px tall, e.g. a not-maximized laptop browser).
+   Bigger left text + boxes, bigger food, background moved left like
+   in Figma. Any other window size keeps the normal layout.
+   - Change --hs to make the text bigger/smaller (1.2 = 20% bigger).
+   - Change the numbers in the @media line to change which sizes it covers.
+   ===================================================================== */
+@media (min-width: 1024px) and (max-width: 1150px) and (min-height: 560px) and (max-height: 720px) {
+
+    :root {
+        --hs: 1.2;          /* text + boxes size multiplier */
+    }
+
+    /* ---------- bigger text and boxes (left side) ---------- */
+    #kainHightlight {
+        padding: calc(2rem * var(--hs)) calc(1.5rem * var(--hs)) 0 calc(2rem * var(--hs));
+        border-top-left-radius: calc(1rem * var(--hs));
+        border-top-right-radius: calc(1rem * var(--hs));
+    }
+    #heroLeft h3 {
+        font-size: calc(3.52rem * var(--hs));
+        letter-spacing: calc(.3rem * var(--hs));
+    }
+
+    #bespren {
+        font-size: calc(5.76rem * var(--hs));
+        gap: calc(.3rem * var(--hs));
+        padding: calc(.5rem * var(--hs)) calc(1.5rem * var(--hs));
+        border-top-right-radius: calc(1rem * var(--hs));
+        border-bottom-right-radius: calc(1rem * var(--hs));
+    }
+
+    #h4Hightlight {
+        max-width: 82%;     /* a little wider so the bigger text still sits on 2 lines */
+        padding: 0 calc(1rem * var(--hs)) calc(1rem * var(--hs)) calc(2rem * var(--hs));
+        border-bottom-left-radius: calc(1rem * var(--hs));
+        border-bottom-right-radius: calc(1rem * var(--hs));
+    }
+    #heroLeft h4 {
+        font-size: calc(2.8rem * var(--hs));
+        letter-spacing: calc(.2rem * var(--hs));
+    }
+
+    #mainBtnDiv {
+        width: calc(23rem * var(--hs));
+        margin: calc(1rem * var(--hs)) 0 calc(.5rem * var(--hs)) 0;
+        border-radius: calc(1rem * var(--hs));
+    }
+    #menuBtn {
+        font-size: calc(1.87rem * var(--hs));
+        padding: calc(1.5rem * var(--hs)) 0;
+        border-radius: calc(1rem * var(--hs));
+    }
+
+    #closeHighlight {
+        margin-top: calc(.5rem * var(--hs));
+        border-radius: calc(.7rem * var(--hs));
+    }
+    #heroLeft p {
+        font-size: calc(1.44rem * var(--hs));
+    }
+
+    /* ---------- background: bigger and moved left (sauces under the text) ---------- */
+    #bgPicture {
+        width: 135%;
+        max-width: none;
+        right: 0;
+    }
+
+    /* ---------- food: bigger, fully inside the window ---------- */
+    #foodPicture {
+        width: 84rem;       /* was 70.5rem */
+        right: 1%;          /* was -2.5% (that cut it off) */
+        bottom: 9%;
+    }
 }

@@ -1,0 +1,119 @@
+/* =====================================================================
+   OPENING ANIMATION  (recreated from the Figma prototype recording)
+   ---------------------------------------------------------------------
+   What happens (about 1.2s total, desktop + tablet + phone):
+     - the background + sauces are already there
+     - the food basket flies in from the top-right corner
+     - the nav bar drops down from the top
+     - the translucent boxes slide in from the sides
+         "Kain," + "Fresh Fried Chicken" box  -> from the LEFT
+         "Bespren" + opening hours box        -> from the RIGHT
+     - "Kain," and "Bespren" text drops down from above
+     - "Fresh Fried Chicken", the button and the hours rise from below
+
+   How it works:
+     index.html adds the class "introWait" to <html> straight away
+     (everything animated is hidden), then swaps it for "introGo" once
+     the page has loaded, which plays the animation.
+
+   It uses the separate CSS properties `translate` and `opacity`
+   (NOT `transform`), so it never fights with your existing transforms
+   (navBar translateX(-50%), foodPicture rotate, button pop, etc.)
+   and leaves nothing behind when it finishes.
+
+   To tweak: change --intro-ease / --intro-delay, or the numbers in the
+   @keyframes at the bottom.
+   ===================================================================== */
+
+    :root {
+        --intro-ease: cubic-bezier(.22, 1, .36, 1);   /* fast start, soft landing */
+        --intro-delay: .3s;                           /* pause before anything moves */
+    }
+
+    /* ---------- 1. hidden until the page has loaded ---------- */
+    html.introWait #navBar,
+    html.introWait #foodPicture,
+    html.introWait #kainHightlight,
+    html.introWait #kainHightlight h3,
+    html.introWait #bespren,
+    html.introWait #bespren h1,
+    html.introWait #h4Hightlight,
+    html.introWait #h4Hightlight h4,
+    html.introWait #mainBtnDiv,
+    html.introWait #closeHighlight,
+    html.introWait #closeHighlight p {
+        opacity: 0;
+    }
+
+    /* ---------- 2. play ---------- */
+    /* "backwards" = stays hidden during its delay, and leaves NO leftover
+       styles after the animation ends (so hover/click effects keep working) */
+
+    html.introGo #foodPicture {
+        animation: introFood 1.61s var(--intro-ease) var(--intro-delay) backwards;
+    }
+    html.introGo #navBar {
+        animation: introNav 0.91s var(--intro-ease) calc(var(--intro-delay) + 0.63s) backwards;
+    }
+
+    /* boxes from the left */
+    html.introGo #kainHightlight {
+        animation: introFromLeft 1.19s var(--intro-ease) calc(var(--intro-delay) + 0.28s) backwards;
+    }
+    html.introGo #h4Hightlight {
+        animation: introFromLeft 1.19s var(--intro-ease) calc(var(--intro-delay) + 0.42s) backwards;
+    }
+
+    /* boxes from the right */
+    html.introGo #bespren {
+        animation: introFromRight 1.19s var(--intro-ease) calc(var(--intro-delay) + 0.35s) backwards;
+    }
+    html.introGo #closeHighlight {
+        animation: introFromRight 1.19s var(--intro-ease) calc(var(--intro-delay) + 0.56s) backwards;
+    }
+
+    /* text dropping down from above */
+    html.introGo #kainHightlight h3 {
+        animation: introDrop 1.12s var(--intro-ease) calc(var(--intro-delay) + 0.42s) backwards;
+    }
+    html.introGo #bespren h1 {
+        animation: introDrop 1.26s var(--intro-ease) calc(var(--intro-delay) + 0.42s) backwards;
+    }
+
+    /* text + button rising from below */
+    html.introGo #h4Hightlight h4 {
+        animation: introRise 1.12s var(--intro-ease) calc(var(--intro-delay) + 0.56s) backwards;
+    }
+    html.introGo #mainBtnDiv {
+        animation: introRise 1.12s var(--intro-ease) calc(var(--intro-delay) + 0.63s) backwards;
+    }
+    html.introGo #closeHighlight p {
+        animation: introRise 1.12s var(--intro-ease) calc(var(--intro-delay) + 0.70s) backwards;
+    }
+
+    /* ---------- 3. keyframes ---------- */
+    @keyframes introFood {
+        0%   { translate: 65% -120%; opacity: 0; }
+        12%  { opacity: 1; }
+        100% { translate: 0 0;       opacity: 1; }
+    }
+    @keyframes introNav {
+        0%   { translate: 0 -220%; opacity: 0; }
+        100% { translate: 0 0;     opacity: 1; }
+    }
+    @keyframes introFromLeft {
+        0%   { translate: -40vw 0; opacity: 0; }
+        100% { translate: 0 0;     opacity: 1; }
+    }
+    @keyframes introFromRight {
+        0%   { translate: 40vw 0;  opacity: 0; }
+        100% { translate: 0 0;     opacity: 1; }
+    }
+    @keyframes introDrop {
+        0%   { translate: 0 -22vh; opacity: 0; }
+        100% { translate: 0 0;     opacity: 1; }
+    }
+    @keyframes introRise {
+        0%   { translate: 0 14vh;  opacity: 0; }
+        100% { translate: 0 0;     opacity: 1; }
+    }

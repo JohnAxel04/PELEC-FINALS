@@ -7,6 +7,23 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="tablet.css">
     <link rel="stylesheet" href="phone.css">
+    <link rel="stylesheet" href="intro.css">
+    <!-- opening animation: hides the hero pieces now, plays the intro once the page has loaded -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add("introWait");
+            function go() {
+                if (root.classList.contains("introGo")) return;
+                requestAnimationFrame(function () {
+                    root.classList.remove("introWait");
+                    root.classList.add("introGo");
+                });
+            }
+            window.addEventListener("load", go);
+            setTimeout(go, 3000); // safety: never leave the page hidden if something loads slowly
+        })();
+    </script>
     <!-- <script>
         function fitDesktop() {
             const scale = window.innerWidth / 1440;
