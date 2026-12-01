@@ -1183,11 +1183,16 @@ footer {
    ============================================================================ */
 .menuMainBtn{
     cursor: pointer;
-    transition: background-color .2s ease, transform .2s ease;
+    box-sizing: border-box;
+    transform-origin: center center;
+    transition: background-color .2s ease, scale .2s ease;   /* "scale" (not transform) so the button never shifts position */
 }
-.menuMainBtn:hover{
-    background-color: rgba(255, 200, 0, 0.18);
-    transform: scale(1.06);
+@media (hover: hover){
+    .menuMainBtn:hover{
+        background-color: rgba(255, 200, 0, 0.18);
+        scale: 1.06;
+        transform: none;   /* nothing may move the button up on hover */
+    }
 }
 .menuMainBtn:focus-visible{
     outline: 2px solid #FFC800;
