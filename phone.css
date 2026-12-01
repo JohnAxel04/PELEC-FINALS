@@ -873,6 +873,14 @@
         right: calc(var(--p) * 18);
     }
 
+    /* thank-you panels (both popups) */
+    .thanksBox{ padding: calc(var(--p) * 30) 0 calc(var(--p) * 14); }
+    .thanksIcon{ width: calc(var(--p) * 68); font-size: calc(var(--p) * 30); margin-bottom: calc(var(--p) * 16); }
+    .thanksTitle{ font-size: calc(var(--p) * 32); }
+    .thanksStars{ font-size: calc(var(--p) * 22); gap: calc(var(--p) * 6); margin-top: calc(var(--p) * 10); }
+    .thanksText{ font-size: calc(var(--p) * 14); margin-top: calc(var(--p) * 10); max-width: 100%; }
+    .thanksDone{ font-size: calc(var(--p) * 16); min-width: calc(var(--p) * 120); padding: calc(var(--p) * 10) calc(var(--p) * 28); margin-top: calc(var(--p) * 20); }
+
     /* Rate Us */
     #rateContainer{
         width: calc(var(--p) * 335);

@@ -917,7 +917,7 @@ footer {
     margin-top: 30rem;
     right: 4.5rem;
     transform: translateY(100%);
-    transition: transform .5s ease, background-color .25s ease, scale .25s ease;
+    transition: transform .5s ease, background-color .25s ease, box-shadow .25s ease;
     z-index: 50;
     cursor: pointer;
 }
@@ -1417,11 +1417,17 @@ footer {
         scale: 1.1;
     }
     /* exit buttons: yellow -> red */
-    #exitButton:hover,
     #contactExitBtn:hover,
     #rateExitBtn:hover{
         background-color: #C92D3D;
         scale: 1.1;
+    }
+    /* MENU exit button: it slides with a "transform", and the "scale" property would
+       multiply that slide distance (it made the button jump up on hover).
+       So it "grows" with a ring instead - no transform/scale involved at all. */
+    #exitButton:hover{
+        background-color: #C92D3D;
+        box-shadow: 0 0 0 .25rem #C92D3D;
     }
     /* menu up / down buttons (not while disabled) */
     #buttonMenu button:not(:disabled):hover{
@@ -1440,11 +1446,14 @@ footer {
 }
 #submitBtn:active,
 #rateSubmit:active,
-#exitButton:active,
 #contactExitBtn:active,
 #rateExitBtn:active,
 #buttonMenu button:not(:disabled):active{
     scale: .95;
+}
+/* menu exit button: press = ring shrinks back (no scale, see hover note above) */
+#exitButton:active{
+    box-shadow: 0 0 0 .1rem #C92D3D;
 }
 #buttonMenu button:disabled{
     cursor: default;
@@ -1610,4 +1619,103 @@ footer {
         right: calc(-2.5% + 3.5% * var(--k));        /* -2.5% -> 1% */
         bottom: 9%;
     }
+}
+
+/* =========================== THANK-YOU PANELS ===========================
+   Shown inside the Talk to Us + Rate Us popups after a successful submit.
+   script.js adds the class "sent" to the popup container: the form is hidden
+   and .thanksBox takes its place.  Opening the popup again removes "sent".
+   ======================================================================== */
+.thanksBox{
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #352000;
+    padding: 1rem 0 2rem;
+}
+#centerContainer.sent > *:not(.thanksBox):not(#contactExitBtn),
+#rateContainer.sent > *:not(.thanksBox):not(#rateExitBtn){
+    display: none;
+}
+#centerContainer.sent > .thanksBox,
+#rateContainer.sent > .thanksBox{
+    display: flex;
+}
+.thanksIcon{
+    width: 6.5rem;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background-color: #FFD447;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #352000;
+    box-shadow: 0 .3rem .8rem rgba(0, 0, 0, .25);
+    margin-bottom: 1.4rem;
+}
+.sent .thanksIcon{
+    animation: thanksPop .6s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.thanksTitle{
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: 3.4rem;
+    line-height: 1.1;
+    color: #352000;
+}
+.thanksStars{
+    display: flex;
+    gap: .5rem;
+    margin-top: .8rem;
+    font-size: 2rem;
+    color: #FFC800;
+}
+.thanksStars:empty{
+    display: none;
+}
+.thanksText{
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    margin-top: .9rem;
+    max-width: 90%;
+    overflow-wrap: anywhere;
+}
+.thanksDone{
+    margin-top: 1.8rem;
+    min-width: 9rem;
+    padding: .9rem 2.4rem;
+    border: none;
+    outline: none;
+    border-radius: .6rem;
+    background-color: #FFD447;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 1.44rem;
+    color: #352000;
+    cursor: pointer;
+    box-shadow: 0 .3rem .5rem rgba(0, 0, 0, 0.527);
+    transition: background-color .25s ease, scale .25s ease;
+}
+.thanksDone:active{
+    scale: .96;
+}
+.thanksDone:focus-visible{
+    outline: 2px solid #352000;
+    outline-offset: 3px;
+}
+@media (hover: hover){
+    .thanksDone:hover{
+        background-color: #E0AC08;
+        scale: 1.06;
+    }
+}
+@keyframes thanksPop{
+    0%   { scale: 0;   opacity: 0; }
+    100% { scale: 1;   opacity: 1; }
 }

@@ -775,7 +775,7 @@
         margin: 0;
         background-color: #F2D15B;
         transform: translateY(100dvh);
-        transition: transform .5s ease, background-color .25s ease, scale .25s ease;
+        transition: transform .5s ease, background-color .25s ease, box-shadow .25s ease;
     }
     #exitButton.upUp{
         transform: none;
@@ -972,6 +972,14 @@
         top: calc(var(--t) * 37);
         right: calc(var(--t) * 39);
     }
+
+    /* thank-you panels (both popups) */
+    .thanksBox{ padding: calc(var(--t) * 10) 0 calc(var(--t) * 40); }
+    .thanksIcon{ width: calc(var(--t) * 110); font-size: calc(var(--t) * 50); margin-bottom: calc(var(--t) * 24); }
+    .thanksTitle{ font-size: calc(var(--t) * 58); }
+    .thanksStars{ font-size: calc(var(--t) * 34); gap: calc(var(--t) * 8); margin-top: calc(var(--t) * 14); }
+    .thanksText{ font-size: calc(var(--t) * 22); margin-top: calc(var(--t) * 16); }
+    .thanksDone{ font-size: calc(var(--t) * 24); min-width: calc(var(--t) * 170); padding: calc(var(--t) * 14) calc(var(--t) * 40); margin-top: calc(var(--t) * 30); }
 
     /* Rate Us */
     #rateContainer{

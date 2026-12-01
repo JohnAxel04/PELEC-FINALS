@@ -517,6 +517,14 @@
             <p>Message</p>
             <textarea id="messageContainer" name="msg" type="text" placeholder="How can we help you?"></textarea>
             <button id="submitBtn">Submit</button>
+
+            <!-- shown after a successful submit (the form above is hidden) -->
+            <div class="thanksBox" id="contactThanks" role="status" aria-live="polite">
+                <div class="thanksIcon"><i class="fa-solid fa-check"></i></div>
+                <h2 class="thanksTitle">Thank You!</h2>
+                <div class="thanksText" id="contactThanksText">We got your message and will get back to you soon.</div>
+                <button type="button" class="thanksDone" id="contactThanksDone">Done</button>
+            </div>
         </div>
     </div>
     <div id="rateDiv">
@@ -541,6 +549,15 @@
             <label id="rateCommentLabel" for="rateComment">Comments/Suggestions:</label>
             <textarea id="rateComment" placeholder="How can we help you?"></textarea>
             <button id="rateSubmit" type="button">Submit</button>
+
+            <!-- shown after a successful submit (the form above is hidden) -->
+            <div class="thanksBox" id="rateThanks" role="status" aria-live="polite">
+                <div class="thanksIcon"><i class="fa-solid fa-heart"></i></div>
+                <h2 class="thanksTitle">Thank You!</h2>
+                <div class="thanksStars" id="rateThanksStars" aria-hidden="true"></div>
+                <div class="thanksText" id="rateThanksText">Your feedback helps us improve.</div>
+                <button type="button" class="thanksDone" id="rateThanksDone">Done</button>
+            </div>
         </div>
     </div>
     <div id="itemPopup">

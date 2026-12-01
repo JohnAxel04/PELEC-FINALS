@@ -366,7 +366,12 @@ const contactFields = [
     document.getElementById("messageContainer")
 ];
 
+const contactBox = document.getElementById("centerContainer");
+const contactThanksText = document.getElementById("contactThanksText");
+const contactThanksDone = document.getElementById("contactThanksDone");
+
 function openContact() {
+    contactBox.classList.remove("sent");   // always start on the form
     contactDiv.classList.add("show");
 }
 
@@ -406,9 +411,16 @@ contactSubmit.addEventListener("click", () => {
         message: contactFields[2].value.trim()
     }); // replace with your real submit (form service, backend, etc.)
 
+    // show the thank-you panel instead of just closing
+    const sentName = contactFields[0].value.trim();
+    const sentEmail = contactFields[1].value.trim();
+    contactThanksText.textContent =
+        "Salamat, " + sentName + "! We got your message and will reply to " + sentEmail + " soon.";
     contactFields.forEach(field => (field.value = ""));
-    closeContact();
+    contactBox.classList.add("sent");
+    contactThanksDone.focus({ preventScroll: true });
 });
+contactThanksDone.addEventListener("click", closeContact);
 
 
 /* ========================= RATE US POPUP ========================= */
@@ -428,7 +440,13 @@ function paintStars(count) {
     });
 }
 
+const rateBox = document.getElementById("rateContainer");
+const rateThanksStars = document.getElementById("rateThanksStars");
+const rateThanksText = document.getElementById("rateThanksText");
+const rateThanksDone = document.getElementById("rateThanksDone");
+
 function openRate() {
+    rateBox.classList.remove("sent");   // always start on the form
     rateDiv.classList.add("show");
 }
 
@@ -469,13 +487,28 @@ rateSubmit.addEventListener("click", () => {
     };
     console.log(feedback); // replace with your real submit (form service, backend, etc.)
 
-    // reset and close
+    // build the thank-you panel (stars they picked + a message)
+    const sentName = feedback.name;
+    rateThanksStars.innerHTML = "";
+    for (let i = 0; i < 5; i++) {
+        const star = document.createElement("i");
+        star.className = (i < feedback.rating ? "fa-solid" : "fa-regular") + " fa-star";
+        rateThanksStars.appendChild(star);
+    }
+    rateThanksText.textContent =
+        (sentName ? "Salamat, " + sentName + "! " : "Salamat! ") +
+        "Thanks for rating us " + feedback.rating + (feedback.rating === 1 ? " star" : " stars") +
+        ". Your feedback helps us serve you better.";
+
+    // reset the form, then show the thank-you panel
     rating = 0;
     paintStars(0);
     document.getElementById("rateName").value = "";
     document.getElementById("rateComment").value = "";
-    closeRate();
+    rateBox.classList.add("sent");
+    rateThanksDone.focus({ preventScroll: true });
 });
+rateThanksDone.addEventListener("click", closeRate);
 
 // Esc key closes whichever popup is open
 document.addEventListener("keydown", (e) => {
