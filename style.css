@@ -73,6 +73,17 @@ body{
     cursor: pointer;
     width: 10%;
     max-width: 9%;
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1), filter .3s ease;
+}
+/* logo hover: small pop + tilt with a soft yellow glow (only on devices that really hover) */
+@media (hover: hover){
+    #navBar img:hover{
+        transform: scale(1.12) rotate(-4deg);
+        filter: drop-shadow(0 0 .6rem rgba(245, 197, 66, .55));
+    }
+    #navBar img:active{
+        transform: scale(.96);
+    }
 }
 #navBar ul{
     display: flex;

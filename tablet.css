@@ -47,7 +47,7 @@
         max-width: none;
         height: auto;
         margin-top: calc(var(--t) * 19);
-        transition: opacity .3s ease;
+        transition: opacity .3s ease, transform .3s cubic-bezier(.22, 1, .36, 1), filter .3s ease;
     }
     #navBar.open img{
         opacity: 0;
