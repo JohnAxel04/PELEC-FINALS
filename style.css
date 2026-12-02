@@ -15,7 +15,7 @@
 }
 html {
     font-size: calc(max(100vw, 1024px) / 144);
-    scroll-behavior: smooth;
+    scroll-behavior: auto;   /* the smooth scroll is done by script.js - the browser's own smooth scroll fought with it (delay, then a sudden fast jump) */
     overflow-y: auto;
 }
 
@@ -70,6 +70,7 @@ body{
     z-index: 999;
 }
 #navBar img{
+    cursor: pointer;
     width: 10%;
     max-width: 9%;
 }

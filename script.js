@@ -417,6 +417,15 @@ document.querySelectorAll('#navItem a[href^="#"], #loc a[href^="#"]').forEach(li
 });
 
 
+// navbar logo: same as pressing "Home" (glides back to the hero section; on tablet / phone it also closes the panel)
+const navLogo = document.querySelector("#navBar img");
+if (navLogo) {
+    navLogo.addEventListener("click", () => {
+        const homeLink = document.querySelector('#navItem a[href="#heroSection"]');
+        if (homeLink) homeLink.click();
+    });
+}
+
 /* ===================== PHONE: ABOUT PICTURE SLIDER ===================== */
 const aboutPicture = document.getElementById("aboutPicture");
 const aboutPrev = document.getElementById("aboutPrev");
