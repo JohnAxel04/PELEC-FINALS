@@ -1,3 +1,5 @@
 # Bespren Johny's FC
 
-[![Website Preview](images/bfjcSc.png)](https://besprenjohnysfriedchicken.vercel.app)
+<a href="https://besprenjohnysfriedchicken.vercel.app">
+  <img src="images/bfjcSc.png" width="100%" alt="Bespren Johny's FC Website Preview">
+</a>
