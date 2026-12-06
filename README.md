@@ -1,5 +1,3 @@
 # Bespren Johny's FC
 
-A food business website project.
-
-🌐 **Live Website:** [Visit Website]([https://besprenjohnysfriedchicken.vercel.app])
+[![Website Preview](images/website-preview.png)](https://your-vercel-link.vercel.app)
