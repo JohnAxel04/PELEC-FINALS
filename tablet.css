@@ -454,11 +454,6 @@
         font-size: calc(var(--t) * 47);
         margin-top: calc(var(--t) * 11);
     }
-    /* last star is only partly "filled" (4.6 out of 5) */
-    #starContainer i:last-child{
-        -webkit-mask-image: linear-gradient(to right, #000 62%, rgba(0, 0, 0, 0.25) 62%);
-        mask-image: linear-gradient(to right, #000 62%, rgba(0, 0, 0, 0.25) 62%);
-    }
     #rateButton{
         width: calc(var(--t) * 168);
         max-width: none;
@@ -476,7 +471,6 @@
     /* the carousel now sits in the normal flow, right under the button */
     #carousel{
         position: relative;
-        bottom: auto;
         left: 0;
         align-self: flex-start;
         width: max-content;

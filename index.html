@@ -159,11 +159,15 @@
                 <div id="customerReviewMiddle" data-reveal="zoom">
                     <h2>4.6 out of 5</h2>
                     <div id="starContainer">
-                        <i class="fa-regular fa-star"></i>
-                        <i class="fa-regular fa-star"></i>
-                        <i class="fa-regular fa-star"></i>
-                        <i class="fa-regular fa-star"></i>
-                        <i class="fa-regular fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <!-- last star: faded star underneath, full-colour star on top cut to 60% (4.6 out of 5) -->
+                        <span class="starPartial">
+                            <i class="fa-solid fa-star starFade"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
                     </div>
                     <button id="rateButton">Rate Us</button>
                 </div>
